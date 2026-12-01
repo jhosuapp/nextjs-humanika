@@ -25,6 +25,13 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [
+      // PROVISIONAL (2026-11-30): maqueta estática del tablero de Compensar,
+      // se borra en unos días junto con `public/compensar.html`.
+      { source: "/compensar", destination: "/compensar.html" },
+    ];
+  },
 };
 
 export default nextConfig;
