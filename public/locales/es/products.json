@@ -1562,7 +1562,7 @@
     "analitica-de-espacios": {
       "title": "Humanika – Analítica de video con visión computacional",
       "shortTitle": "Analítica de video",
-      "description": "Software que analiza video de comercios, fábricas y espacios públicos para medir afluencia, ocupación, tiempos de permanencia e interacciones, detectar eventos operativos y estimar reacciones del público a partir de señales visuales. Presenta métricas agregadas en tableros para decidir con datos.",
+      "description": "Software que analiza video de comercios, fábricas y espacios públicos para medir afluencia, ocupación, tiempos de permanencia e interacciones, detectar eventos operativos y estimar reacciones del público mediante señales visuales.",
       "cardLine": "Conteo, ocupación y afluencia por zonas en tableros.",
       "features": [
         "Conteo y medición de ocupación",

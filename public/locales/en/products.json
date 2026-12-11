@@ -1562,7 +1562,7 @@
     "analitica-de-espacios": {
       "title": "Humanika – Video Analytics with Computer Vision",
       "shortTitle": "Video Analytics",
-      "description": "Software that analyzes video from stores, factories and public spaces to measure foot traffic, occupancy, dwell time and interactions, detect operational events and estimate audience reactions from visual signals. It presents aggregated metrics in dashboards for data-driven decisions.",
+      "description": "Software that analyzes video from stores, factories and public spaces to measure foot traffic, occupancy, dwell time and interactions, detect operational events and estimate audience reactions from visual signals.",
       "cardLine": "Counts, occupancy and foot traffic by zone, in dashboards.",
       "features": [
         "People counting and occupancy measurement",
