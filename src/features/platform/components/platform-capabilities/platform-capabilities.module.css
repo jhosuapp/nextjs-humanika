@@ -1,0 +1,68 @@
+@reference "tailwindcss";
+
+.section {
+  @apply mx-auto w-[90%] pt-20 lg:pt-32;
+  max-width: var(--limit-width);
+}
+
+.header {
+  @apply mb-12 lg:mb-20;
+}
+
+.deck {
+  @apply m-0 list-none p-0;
+}
+
+.slot {
+  @apply sticky m-0 flex items-start pb-6;
+  top: calc(var(--h-header) + 1.25rem);
+}
+
+.card {
+  @apply grid w-full overflow-hidden rounded-3xl p-7 md:p-10 lg:grid-cols-2 lg:p-16;
+  height: min(76svh, 38rem);
+  grid-template-rows: auto 1fr;
+  box-shadow: 0 -14px 40px -30px rgba(0, 22, 67, 0.4);
+}
+
+@media (min-width: 1024px) {
+  .card {
+    grid-template-rows: 1fr;
+  }
+}
+
+.card[data-tone='0'] {
+  background: #e3f5fd;
+  color: #001643;
+}
+
+.card[data-tone='1'] {
+  background: #e9eef7;
+  color: #001643;
+}
+
+.card[data-tone='2'] {
+  background: #c9f7ee;
+  color: #001643;
+}
+
+.copy {
+  @apply flex flex-col gap-4 lg:justify-between lg:gap-8;
+}
+
+.title {
+  @apply m-0 font-semibold;
+  font-size: clamp(1.7rem, 3.4vw, 3.2rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.text {
+  @apply m-0 max-w-md text-base leading-relaxed lg:text-lg;
+  text-wrap: pretty;
+}
+
+.visual {
+  @apply min-h-0;
+}

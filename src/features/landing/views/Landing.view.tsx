@@ -44,3 +44,4 @@ const LandingView = ({ t, data }: LandingViewProps): JSX.Element => {
 };
 
 export { LandingView };
+export type { LandingViewProps };

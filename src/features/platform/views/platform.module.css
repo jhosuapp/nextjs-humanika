@@ -1,0 +1,14 @@
+@reference "tailwindcss";
+
+.page {
+  @apply w-full;
+}
+
+.section {
+  @apply mx-auto w-[90%] py-20 lg:py-32;
+  max-width: var(--limit-width);
+}
+
+.header {
+  @apply mb-12 lg:mb-20;
+}

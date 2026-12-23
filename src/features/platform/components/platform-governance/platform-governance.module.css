@@ -1,0 +1,41 @@
+@reference "tailwindcss";
+
+.section {
+  @apply w-full overflow-hidden py-20 lg:py-32;
+  background: var(--bg-section);
+}
+
+.inner {
+  @apply mx-auto w-[90%];
+  max-width: var(--limit-width);
+}
+
+.grid {
+  @apply m-0 mt-12 grid list-none gap-4 p-0 md:grid-cols-2 lg:mt-20 lg:gap-5;
+  perspective: 1300px;
+}
+
+.card {
+  @apply flex flex-col gap-3 rounded-2xl p-7 lg:p-10;
+  min-height: 15rem;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  color: var(--text-secondary);
+}
+
+.icon {
+  @apply mb-auto text-3xl;
+  color: var(--primary);
+}
+
+.title {
+  @apply m-0 mt-6 text-2xl font-semibold;
+  letter-spacing: -0.025em;
+}
+
+.text {
+  @apply m-0 leading-relaxed;
+  text-wrap: pretty;
+  color: var(--text-muted);
+}

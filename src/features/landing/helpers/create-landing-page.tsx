@@ -1,17 +1,22 @@
+import type { ComponentType } from "react";
 import { useTranslation } from "next-i18next/pages";
 
 import type { LandingStaticData } from "@/src/features/landing/types/landing.types";
-import { LandingView } from "@/src/features/landing/views/Landing.view";
+import { LandingView, type LandingViewProps } from "@/src/features/landing/views/Landing.view";
 import { buildBreadcrumbJsonLd } from "@/src/shared/helpers/seo/build-breadcrumb-json-ld";
 import { PageLayout } from "@/src/shared/layouts/page-layout/PageLayout";
 import { PageTransition } from "@/src/shared/layouts/pageTransition/PageTransition";
 
 /**
- * Builds the page component for a landing. `getStaticProps` must stay in each
+ * Builds the page component for a landing. Pass a `View` for pages with their
+ * own design (/plataforma, /nosotros); SEO and data stay the same. `getStaticProps` must stay in each
  * `pages/<namespace>/index.tsx`: Next only strips it (and its server-only
  * imports such as `fs`) from the client bundle when it's defined in the page.
  */
-const createLandingPage = (data: LandingStaticData) => {
+const createLandingPage = (
+  data: LandingStaticData,
+  View: ComponentType<LandingViewProps> = LandingView,
+) => {
   const { namespace } = data;
 
   const LandingPage = () => {
@@ -31,7 +36,7 @@ const createLandingPage = (data: LandingStaticData) => {
         jsonLd={jsonLd}
       >
         <PageTransition>
-          <LandingView t={t} data={data} />
+          <View t={t} data={data} />
         </PageTransition>
       </PageLayout>
     );

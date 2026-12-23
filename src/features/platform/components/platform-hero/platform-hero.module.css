@@ -1,0 +1,45 @@
+@reference "tailwindcss";
+
+.hero {
+  @apply mx-auto flex w-[90%] flex-col pt-7 lg:pt-9;
+  max-width: var(--limit-width);
+  height: calc(100svh - var(--h-header));
+  min-height: 40rem;
+}
+
+.head {
+  @apply grid shrink-0 gap-4 lg:grid-cols-2 lg:items-center lg:gap-16;
+  color: var(--text-secondary);
+}
+
+.intro {
+  @apply flex flex-col gap-3 lg:gap-4;
+}
+
+.description {
+  @apply m-0 text-[0.95rem] leading-relaxed;
+  text-wrap: pretty;
+  color: var(--text-muted);
+}
+
+.stage {
+  @apply relative mt-6 min-h-0 flex-1 overflow-hidden rounded-3xl lg:mt-8;
+  background: var(--stage-bg);
+}
+
+.channels {
+  @apply flex shrink-0 justify-between gap-x-2 whitespace-nowrap px-1 py-3.5 text-[0.68rem] font-semibold sm:text-xs lg:text-sm;
+  color: var(--text-muted);
+}
+
+/* Phones: the copy needs more room, so the stage keeps a minimum height. */
+@media (max-width: 1023px) {
+  .hero {
+    height: auto;
+    min-height: calc(100svh - var(--h-header));
+  }
+
+  .stage {
+    min-height: 19rem;
+  }
+}
