@@ -55,8 +55,8 @@ const Spotlight = ({
     };
   }, [reduce]);
 
-  if (reduce) return null;
-
+  // Always rendered (it stays transparent): returning null here would break
+  // hydration, since the server doesn't know the motion preference.
   return (
     <span
       ref={ref}

@@ -51,13 +51,25 @@ const BotEmbedInner = ({ t }: Props): JSX.Element => {
 
 const BotEmbed = ({ t }: Props): JSX.Element => {
   const [armed, setArmed] = useState(false);
+  const [isVideoReady, setIsVideoReady] = useState(false);
+
+  // The poster paints first; the looping video (~470 KB) waits for the page load.
+  useEffect(() => {
+    const showVideo = () => setIsVideoReady(true);
+    if (document.readyState === 'complete') {
+      const id = setTimeout(showVideo, 0);
+      return () => clearTimeout(id);
+    }
+    window.addEventListener('load', showVideo, { once: true });
+    return () => window.removeEventListener('load', showVideo);
+  }, []);
 
   return (
     <div className={styles.wrapper}>
       <div className={`${styles.frame} gl-gradient-box`}>
         <video
           className={styles.previewVideo}
-          src={VIDEOS.defaultWait}
+          src={isVideoReady ? VIDEOS.defaultWait : undefined}
           // First frame as a light WebP so the hero paints before the video loads.
           poster="/images/bot-poster.webp"
           autoPlay
@@ -73,7 +85,6 @@ const BotEmbed = ({ t }: Props): JSX.Element => {
             type="button"
             className={styles.playBtn}
             onClick={() => setArmed(true)}
-            aria-label={t('idle.ctaStart') as string}
           >
             <FontAwesomeIcon icon={faPlay} aria-hidden="true" />
             <span>{ t('wakeWords.initBot') }</span>
