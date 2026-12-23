@@ -31,19 +31,21 @@
   @apply absolute inset-0 block h-full w-full;
 }
 
-/* Digits are painted from attributes, so they are not text of the page. */
+/* Digits are painted from attributes, so they are not text of the page. The
+   masks are as tall as the figures, flush with the corner of the screen. */
 .counter {
-  @apply absolute bottom-0 left-0 flex px-5 pb-2 text-white lg:px-8 lg:pb-4;
-  font-size: clamp(4rem, 11vw, 9rem);
-  line-height: 1.1;
-  font-weight: 500;
-  letter-spacing: -0.04em;
+  --figure: 0.78em;
+  @apply absolute bottom-0 left-0 flex text-white;
+  font-size: clamp(5rem, 8.4vw, 10rem);
+  line-height: var(--figure);
+  font-weight: 400;
+  letter-spacing: 0;
   font-variant-numeric: tabular-nums;
 }
 
 .wheel {
   @apply block overflow-hidden;
-  height: 1.1em;
+  height: var(--figure);
 }
 
 .leave,
@@ -54,11 +56,11 @@
 
 .leave {
   @apply overflow-hidden;
-  height: 1.1em;
+  height: var(--figure);
 }
 
 .strip > span::before {
   @apply block;
-  height: 1.1em;
+  height: var(--figure);
   content: attr(data-digit);
 }

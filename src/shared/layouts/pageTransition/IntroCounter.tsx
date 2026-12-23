@@ -4,33 +4,34 @@ import type { JSX } from 'react';
 import { clamp01 } from './h-window';
 import styles from './page-transition.module.css';
 import type { CurtainValues } from './usePageCurtain';
+import { useCounterDigits } from './useCounterDigits';
 
-const UNITS = [100, 10, 1] as const;
 const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
+/** Way out, in fractions of the fold: it starts, and each figure follows. */
+const LEAVE = { from: 0.3, step: 0.09, duration: 0.5 } as const;
 
-type WheelProps = {
-  unit: (typeof UNITS)[number];
-  count: MotionValue<number>;
-  fold: MotionValue<number>;
+const easeInOutExpo = (t: number): number => {
+  if (t <= 0 || t >= 1) return clamp01(t);
+  return t < 0.5 ? 2 ** (20 * t - 10) / 2 : 1 - 2 ** (10 - 20 * t) / 2;
 };
 
-/** Odometer wheel: it only turns while the one on its right goes from 9 to 0. */
-const Wheel = ({ unit, count, fold }: WheelProps): JSX.Element => {
-  const y = useTransform(count, (value) => {
-    const roll = unit === 1 ? value % 1 : clamp01((value % unit) - (unit - 1));
-    const digit = (Math.floor(value / unit) % 10) + roll;
-    return `${(-digit / DIGITS.length) * 100}%`;
+type FigureProps = { order: number; digit: MotionValue<number>; fold: MotionValue<number> };
+
+/** One figure of the counter, inside its own mask. */
+const Figure = ({ order, digit, fold }: FigureProps): JSX.Element => {
+  const y = useTransform(digit, (value) => `${(-value / DIGITS.length) * 100}%`);
+  // The figures drop out of the screen, the first one on the left.
+  const leave = useTransform(fold, (value) => {
+    const progress = clamp01((value - LEAVE.from - order * LEAVE.step) / LEAVE.duration);
+    return `${easeInOutExpo(progress) * 105}%`;
   });
-  // The three figures leave upwards, one after another, as the bar folds.
-  const wait = (2 - Math.log10(unit)) * 0.12;
-  const leave = useTransform(fold, (value) => `${-110 * clamp01((value - wait) / 0.5) ** 2}%`);
 
   return (
     <span className={styles.wheel}>
       <motion.span className={styles.leave} style={{ y: leave }}>
         <motion.span className={styles.strip} style={{ y }}>
-          {DIGITS.map((digit, index) => (
-            <span key={index} data-digit={digit} />
+          {DIGITS.map((value, index) => (
+            <span key={index} data-digit={value} />
           ))}
         </motion.span>
       </motion.span>
@@ -38,13 +39,13 @@ const Wheel = ({ unit, count, fold }: WheelProps): JSX.Element => {
   );
 };
 
-/** Loading percentage, 000 → 100. */
+/** Loading percentage, 000 → 100 (reference: the preloader of lusion.co). */
 const IntroCounter = ({ fill, fold }: Pick<CurtainValues, 'fill' | 'fold'>): JSX.Element => {
-  const count = useTransform(fill, (value) => value * 100);
+  const digits = useCounterDigits(fill);
   return (
     <div className={styles.counter}>
-      {UNITS.map((unit) => (
-        <Wheel key={unit} unit={unit} count={count} fold={fold} />
+      {digits.map((digit, order) => (
+        <Figure key={order} order={order} digit={digit} fold={fold} />
       ))}
     </div>
   );
