@@ -13,6 +13,7 @@ import { CaseStudiesSection } from '../components/case-studies-section/CaseStudi
 import { AudienceDoors } from '../components/audience-doors/AudienceDoors';
 
 import styles from './home.module.css';
+import { ContactStage } from '@/src/shared/components/stage/ContactStage';
 import { MetaPartner } from '@/src/shared/components/meta-partner/MetaPartner';
 
 type HomeViewProps = { t: ITranslations; tBot: ITranslations };
@@ -30,6 +31,7 @@ const HomeView = ({ t, tBot }: HomeViewProps): JSX.Element => {
       <IntegrationsGrid t={t} />
       {/* <CaseStudiesSection t={t} /> */}
       <FaqSection t={t} />
+      <ContactStage t={t} page="home" />
     </MainContent>
   );
 };

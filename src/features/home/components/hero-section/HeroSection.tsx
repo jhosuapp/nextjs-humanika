@@ -2,6 +2,7 @@ import type { JSX } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { BotEmbed } from '../bot-embed/BotEmbed';
 import { Text } from '@/src/shared/components/text/Text';
+import { HumanikaBackdrop } from '@/src/shared/components/stage/HumanikaBackdrop';
 import { Container } from '../container/Container';
 import { Button } from '@/src/shared/components/button/Button';
 import { WrapperMotion } from '@/src/shared/components/wrapper-motion/WrapperMotion';
@@ -34,6 +35,7 @@ const HeroSection = ({ t, tbot }: HeroSectionProps):JSX.Element => {
           transition={{ duration: 18, ease: 'easeInOut', repeat: Infinity }}
         />
       </div>
+      <HumanikaBackdrop className={ styles.heroSection__pieces } />
       <Container className={ styles.heroSection__wrapper } padding='md'>
         <article className={ styles.heroSection__bot }>
           <WrapperMotion heroOrder={0}>
