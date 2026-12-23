@@ -63,7 +63,7 @@
   "footer": {
     "heading": "Footer",
     "brand": {
-      "name": "150%",
+      "name": "Humanika",
       "tagline": "AI agents for businesses and public institutions, connected to each organization’s knowledge and processes.",
       "homeAria": "{{name}} home"
     },
@@ -91,7 +91,7 @@
       }
     },
     "bottom": {
-      "copyright": "© {{year}} Humanika, a 150 Percent initiative. All rights reserved.",
+      "copyright": "© {{year}} Humanika, a 150 Por Ciento brand. All rights reserved.",
       "socialsAria": "Social media",
       "legalsAria": "Legal links",
       "legal": {

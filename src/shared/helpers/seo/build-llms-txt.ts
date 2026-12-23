@@ -1,4 +1,4 @@
-import { SITE_PARENT_ORG, SITE_URL, WHATSAPP_NUMBER } from "@/src/config/site";
+import { SITE_PARENT_ORG, SITE_PARENT_ORG_URL, SITE_URL, WHATSAPP_NUMBER } from "@/src/config/site";
 
 type Link = { title: string; path: string; description?: string };
 type Section = { title: string; links: Link[] };
@@ -29,7 +29,7 @@ const buildLlmsTxt = ({ summary, facts, sections, optional }: LlmsTxtInput): str
     `> ${summary}`,
     [
       ...facts,
-      `Humanika es una iniciativa de ${SITE_PARENT_ORG}.`,
+      `Humanika (Humanika by 150%) es la marca de soluciones AI-First de ${SITE_PARENT_ORG}: ${SITE_PARENT_ORG_URL}`,
       `Contacto comercial: WhatsApp +${WHATSAPP_NUMBER} · ${SITE_URL}`,
     ]
       .map((fact) => `- ${fact}`)

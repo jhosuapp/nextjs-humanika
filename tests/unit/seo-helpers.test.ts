@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { SITE_URL } from "@/src/config/site";
-import { absoluteUrl, ORGANIZATION_ID } from "@/src/shared/helpers/seo/absolute-url";
+import { absoluteUrl, ORGANIZATION_ID, PARENT_ORGANIZATION } from "@/src/shared/helpers/seo/absolute-url";
 import { buildArticleJsonLd } from "@/src/shared/helpers/seo/build-article-json-ld";
 import { buildBreadcrumbJsonLd } from "@/src/shared/helpers/seo/build-breadcrumb-json-ld";
 import { buildCollectionJsonLd } from "@/src/shared/helpers/seo/build-collection-json-ld";
@@ -56,7 +56,11 @@ describe("buildArticleJsonLd", () => {
       about: "Corona México",
       authorIsParentOrg: true,
     });
-    expect(node.author).toEqual({ "@type": "Organization", name: "150 Por Ciento" });
+    expect(node.author).toEqual(PARENT_ORGANIZATION);
+    expect(PARENT_ORGANIZATION).toMatchObject({
+      "@id": "https://150porciento.com/#organization",
+      name: "150 Por Ciento",
+    });
     expect(node.about).toEqual({ "@type": "Organization", name: "Corona México" });
   });
 });

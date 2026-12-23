@@ -13,7 +13,7 @@
  * Exits 1 on any failure.
  */
 const BASE = (process.env.BASE_URL ?? "http://localhost:3005").replace(/\/$/, "");
-const SITE_URL = "https://humanika.co";
+const SITE_URL = "https://www.humanika.co";
 
 const failures = [];
 const fail = (where, message) => failures.push(`${where} → ${message}`);

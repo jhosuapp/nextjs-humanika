@@ -33,9 +33,9 @@ const FooterNav = ({ t }: FooterNavProps) => {
       >
         {nav.columns.map((column) => (
           <div key={column.key} className={styles.column}>
-            <h3 className={styles.columnTitle}>
+            <p className={styles.columnTitle}>
               {t(`footer.nav.${column.key}.title`)}
-            </h3>
+            </p>
             <ul className={styles.list}>
               {column.links.map((link) => (
                 <li key={link.key} className={styles.listItem}>

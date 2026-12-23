@@ -8,13 +8,13 @@
  *
  * Run it AFTER a production deploy: it reads the live sitemap, and the key
  * file (public/<key>.txt) must already be reachable on the site.
- * Env: SITE_URL (default https://humanika.co), INDEXNOW_KEY (default: the
+ * Env: SITE_URL (default https://www.humanika.co), INDEXNOW_KEY (default: the
  * key file found in public/).
  */
 import fs from "node:fs";
 import path from "node:path";
 
-const SITE_URL = (process.env.SITE_URL ?? "https://humanika.co").replace(/\/$/, "");
+const SITE_URL = (process.env.SITE_URL ?? "https://www.humanika.co").replace(/\/$/, "");
 const ENDPOINT = "https://api.indexnow.org/indexnow";
 const SEND = process.argv.includes("--send");
 

@@ -1,5 +1,8 @@
-import { SITE_PARENT_ORG } from "@/src/config/site";
-import { absoluteUrl, ORGANIZATION_ID } from "@/src/shared/helpers/seo/absolute-url";
+import {
+  absoluteUrl,
+  ORGANIZATION_ID,
+  PARENT_ORGANIZATION,
+} from "@/src/shared/helpers/seo/absolute-url";
 
 type ArticleJsonLdInput = {
   /** BlogPosting for blog articles, Article for case studies. */
@@ -45,9 +48,7 @@ const buildArticleJsonLd = ({
     datePublished,
     dateModified: dateModified ?? datePublished,
     inLanguage,
-    author: authorIsParentOrg
-      ? { "@type": "Organization", name: SITE_PARENT_ORG }
-      : { "@id": ORGANIZATION_ID },
+    author: authorIsParentOrg ? PARENT_ORGANIZATION : { "@id": ORGANIZATION_ID },
     publisher: { "@id": ORGANIZATION_ID },
     ...(about ? { about: { "@type": "Organization", name: about } } : {}),
   };

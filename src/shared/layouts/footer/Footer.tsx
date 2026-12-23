@@ -9,10 +9,7 @@ type FooterProps = { t: ITranslations };
 
 const Footer = ({ t }: FooterProps) => {
   return (
-    <footer className={styles.footer} aria-labelledby="footer-heading">
-      <h2 id="footer-heading" className="sr-only">
-        {t('footer.heading')}
-      </h2>
+    <footer className={styles.footer} aria-label={t('footer.heading') as string}>
       <div className={styles.glow} aria-hidden="true" />
 
       <div className={styles.divider} aria-hidden="true" />

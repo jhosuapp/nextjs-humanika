@@ -24,7 +24,10 @@ export default function BlogPage() {
       description: t("seo.description") as string,
       inLanguage: "es-CO",
       items: getSortedArticles().map((article) => ({
-        name: t(`${article.slug}:seo.title`) as string,
+        name: ["titleLead", "titleAccent", "titleTrail"]
+          .map((key) => t(`${article.slug}:hero.${key}`) as string)
+          .join("")
+          .trim(),
         path: `/blog/${article.slug}`,
       })),
     }),

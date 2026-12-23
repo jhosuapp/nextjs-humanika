@@ -11,10 +11,10 @@ import {
   SITE_OG_IMAGE_HEIGHT,
   SITE_OG_IMAGE_TYPE,
   SITE_OG_IMAGE_WIDTH,
-  SITE_PARENT_ORG,
   SITE_URL,
   WHATSAPP_NUMBER,
 } from "@/src/config/site";
+import { PARENT_ORGANIZATION } from "@/src/shared/helpers/seo/absolute-url";
 
 // Audience is Colombia-first: es → es_CO (OG) / es-CO (schema.org, BCP 47).
 const OG_LOCALE_MAP: Record<string, string> = {
@@ -91,7 +91,7 @@ const PageLayout = ({
         logo: SITE_LOGO,
         image: SITE_OG_IMAGE,
         description: SITE_DESCRIPTION,
-        parentOrganization: { "@type": "Organization", name: SITE_PARENT_ORG },
+        parentOrganization: PARENT_ORGANIZATION,
         sameAs: [SITE_LINKEDIN],
         areaServed: { "@type": "Country", name: "Colombia" },
         knowsAbout: KNOWS_ABOUT,
@@ -122,7 +122,7 @@ const PageLayout = ({
       <Head>
         <title>{title}</title>
         <meta name="description" content={description} />
-        <link rel="canonical" href={canonicalUrl} />
+        {!hasNoIndex && <link rel="canonical" href={canonicalUrl} />}
 
         <meta property="og:site_name" content={SITE_NAME} />
         <meta property="og:locale" content={ogLocale} />

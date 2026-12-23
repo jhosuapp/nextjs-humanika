@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
 import { useRouter } from 'next/router';
@@ -20,6 +20,17 @@ type NavDropdownProps = {
   variant: 'desktop' | 'mobile';
   onNavigate: (href: string) => void;
 };
+
+const PANEL_OPEN = {
+  desktop: { opacity: 1, y: 0, visibility: 'visible' },
+  mobile: { height: 'auto', opacity: 1, visibility: 'visible' },
+} as const;
+
+// `visibility: hidden` also takes the closed links out of the tab order.
+const PANEL_CLOSED = {
+  desktop: { opacity: 0, y: -8, transitionEnd: { visibility: 'hidden' } },
+  mobile: { height: 0, opacity: 0, transitionEnd: { visibility: 'hidden' } },
+} as const;
 
 const NavDropdown = ({ item, variant, onNavigate }: NavDropdownProps) => {
   const reduce = useReducedMotion();
@@ -74,33 +85,29 @@ const NavDropdown = ({ item, variant, onNavigate }: NavDropdownProps) => {
         />
       </button>
 
-      <AnimatePresence initial={false}>
-        {open ? (
-          <motion.ul
-            className={`${styles.panel} ${isMobile ? styles.panelMobile : ''}`}
-            initial={isMobile ? { height: 0, opacity: 0 } : { opacity: 0, y: -8 }}
-            animate={isMobile ? { height: 'auto', opacity: 1 } : { opacity: 1, y: 0 }}
-            exit={isMobile ? { height: 0, opacity: 0 } : { opacity: 0, y: -8 }}
-            transition={{ duration: reduce ? 0.12 : DURATION.fast, ease: EASE }}
-          >
-            {children.map((child) => {
-              const active = currentPath === child.href;
-              return (
-                <li key={child.label} className={styles.panelItem}>
-                  <a
-                    href={child.href}
-                    className={`${styles.panelLink} ${active ? styles.linkActive : ''}`}
-                    aria-current={active ? 'true' : undefined}
-                    onClick={(event) => handleChildClick(event, child.href)}
-                  >
-                    {child.label}
-                  </a>
-                </li>
-              );
-            })}
-          </motion.ul>
-        ) : null}
-      </AnimatePresence>
+      {/* Always in the markup (hidden while closed) so crawlers find the links. */}
+      <motion.ul
+        className={`${styles.panel} ${isMobile ? styles.panelMobile : ''}`}
+        initial={false}
+        animate={open ? PANEL_OPEN[variant] : PANEL_CLOSED[variant]}
+        transition={{ duration: reduce ? 0.12 : DURATION.fast, ease: EASE }}
+      >
+        {children.map((child) => {
+          const active = currentPath === child.href;
+          return (
+            <li key={child.label} className={styles.panelItem}>
+              <a
+                href={child.href}
+                className={`${styles.panelLink} ${active ? styles.linkActive : ''}`}
+                aria-current={active ? 'true' : undefined}
+                onClick={(event) => handleChildClick(event, child.href)}
+              >
+                {child.label}
+              </a>
+            </li>
+          );
+        })}
+      </motion.ul>
     </div>
   );
 };

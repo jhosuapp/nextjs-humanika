@@ -28,10 +28,10 @@ const CaseStudyDetailView = ({
   // (blog-style layout); the related-cases section is appended below it.
   if (entry.content) {
     return (
-      <>
+      <main id="main-content">
         <ArticleRenderer t={t} content={entry.content} />
         <CaseRelated t={t} entry={entry} />
-      </>
+      </main>
     );
   }
 
@@ -41,7 +41,7 @@ const CaseStudyDetailView = ({
   }) as string[];
 
   return (
-    <div className={styles.page}>
+    <main id="main-content" className={styles.page}>
       <Container padding="xl">
         <header className={styles.hero}>
           <Text
@@ -149,7 +149,7 @@ const CaseStudyDetailView = ({
       </Container>
 
       <CaseRelated t={t} entry={entry} />
-    </div>
+    </main>
   );
 };
 

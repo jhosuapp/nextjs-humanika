@@ -57,7 +57,9 @@ export default function ArticlePage({ slug }: ArticlePageProps) {
       jsonLd={jsonLd}
     >
       <PageTransition>
-        <ArticleRenderer t={t} content={article.content} />
+        <main id="main-content">
+          <ArticleRenderer t={t} content={article.content} />
+        </main>
       </PageTransition>
     </PageLayout>
   );

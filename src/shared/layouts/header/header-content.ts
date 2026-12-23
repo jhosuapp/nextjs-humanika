@@ -20,7 +20,7 @@ type HeaderStaticData = {
 };
 
 const headerStaticData: HeaderStaticData = {
-  brand: { name: "150%", mark: "L" },
+  brand: { name: "Humanika", mark: "L" },
   nav: [
     { key: "bot", href: "/" },
     { key: "platform", href: "/plataforma" },

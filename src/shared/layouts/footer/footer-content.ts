@@ -34,7 +34,7 @@ type FooterStaticData = {
 };
 
 const footerStaticData: FooterStaticData = {
-  brand: { name: "150%", mark: "L" },
+  brand: { name: "Humanika", mark: "L" },
   nav: {
     // Three short columns on one row: site pages, resources, parent company.
     columns: [
@@ -59,15 +59,15 @@ const footerStaticData: FooterStaticData = {
       {
         key: "company",
         links: [
-          { key: "site", href: "https://150porciento.com/", external: true },
+          { key: "site", href: "https://150porciento.com/es/", external: true },
           {
             key: "services",
-            href: "https://150porciento.com/digital-agency-services/",
+            href: "https://150porciento.com/es/servicios-desarrollo-software/",
             external: true,
           },
           {
             key: "contact",
-            href: "https://150porciento.com/contact-us/",
+            href: "https://150porciento.com/es/contacto/",
             external: true,
           },
         ],

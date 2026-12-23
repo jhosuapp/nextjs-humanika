@@ -1,4 +1,4 @@
-import { SITE_NAME, SITE_URL } from "@/src/config/site";
+import { SITE_URL } from "@/src/config/site";
 
 type ProductJsonLdInput = {
   slug: string;
@@ -36,7 +36,6 @@ const buildProductJsonLd = ({
       applicationCategory: "BusinessApplication",
       applicationSubCategory: category,
       operatingSystem: "Web",
-      brand: { "@type": "Brand", name: SITE_NAME },
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
     {

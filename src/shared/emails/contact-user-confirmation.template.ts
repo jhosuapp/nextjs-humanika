@@ -1,4 +1,4 @@
-import { WHATSAPP_URL } from "@/src/config/site";
+import { SITE_URL, WHATSAPP_URL } from "@/src/config/site";
 import {
   EMAIL_LOGO_CID,
   humanikaLogoAttachment,
@@ -12,8 +12,6 @@ type EmailPayload = {
   text: string;
   attachments: ReturnType<typeof humanikaLogoAttachment>[];
 };
-
-const SITE_URL = "https://humanika.co";
 
 export function buildUserConfirmationEmail({
   name,
@@ -33,7 +31,7 @@ export function buildUserConfirmationEmail({
     "",
     "— El equipo de 150%",
     "",
-    "© 2026 Humanika, una iniciativa de 150 Por Ciento. Todos los derechos reservados.",
+    "© 2026 Humanika, una marca de 150 Por Ciento. Todos los derechos reservados.",
   ].join("\n");
 
   const html = `<!doctype html>
@@ -129,7 +127,7 @@ export function buildUserConfirmationEmail({
                   <a href="mailto:valerio@150porciento.com" style="color:#17f1d1;text-decoration:none;">valerio@150porciento.com</a>
                 </p>
                 <p style="margin:0;font-size:12px;line-height:18px;color:#aab6d3;mso-line-height-rule:exactly;">
-                  © 2026 Humanika, una iniciativa de 150 Por Ciento. Todos los derechos reservados.
+                  © 2026 Humanika, una marca de 150 Por Ciento. Todos los derechos reservados.
                 </p>
               </td>
             </tr>
