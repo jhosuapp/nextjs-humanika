@@ -2,6 +2,7 @@ import { motion, useTransform } from 'framer-motion';
 import type { JSX, ReactNode } from 'react';
 
 import { clamp01 } from './h-window';
+import styles from './page-transition.module.css';
 import type { CurtainValues } from './usePageCurtain';
 
 /** From here down the window is smaller than the screen. */
@@ -25,7 +26,7 @@ const PageDepth = ({ open, children }: PageDepthProps): JSX.Element => {
     typeof window === 'undefined' ? '50% 50vh' : `50% ${window.scrollY + window.innerHeight / 2}px`,
   );
   return (
-    <motion.div style={{ transform, transformOrigin }}>
+    <motion.div className={styles.depth} style={{ transform, transformOrigin }}>
       {children}
     </motion.div>
   );

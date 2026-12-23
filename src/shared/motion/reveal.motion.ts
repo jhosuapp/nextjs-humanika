@@ -24,7 +24,12 @@ export const revealVariants = ({
   isCard = false,
 }: RevealOptions = {}): Variants => {
   const transition = { duration, ease: REVEAL.ease, delay };
-  if (reduce) return { hidden: { opacity: 0 }, visible: { opacity: 1, transition } };
+  if (reduce) {
+    // Explicit rest: the HTML was served moved and tilted, and only values that
+    // are named here get written over it.
+    const still = { y: 0, rotateX: 0 };
+    return { hidden: { opacity: 0, ...still }, visible: { opacity: 1, ...still, transition } };
+  }
   if (!isCard) {
     return { hidden: { opacity: 0, y }, visible: { opacity: 1, y: 0, transition } };
   }

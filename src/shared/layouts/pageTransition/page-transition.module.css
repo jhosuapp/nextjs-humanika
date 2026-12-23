@@ -6,6 +6,14 @@
   overflow-x: clip;
 }
 
+/* Reduced motion: the curtain only fades, so the page must never be left in the
+   pulled back pose. In CSS because it has to win over the served inline style. */
+@media (prefers-reduced-motion: reduce) {
+  .depth {
+    transform: none !important;
+  }
+}
+
 .overlay {
   @apply pointer-events-none fixed inset-0 z-[9998] overflow-hidden;
   /* Safety net: if the scripts never run, the page still shows up.
