@@ -1,8 +1,9 @@
 {
   "hero": {
-    "titleLead": "We built ",
-    "titleAccent": "150%",
-    "titleTrail": " for businesses",
+    "eyebrow": "AI-First solutions",
+    "titleLead": "AI agents for ",
+    "titleAccent": "businesses and public institutions",
+    "titleTrail": " ",
     "subtitle": "Smart avatars for web, WhatsApp, training, sales and BTL experiences.",
     "primaryCta": "Request a demo",
     "secondaryCta": "Get consulting"
@@ -194,6 +195,10 @@
       "vs-tools": {
         "question": "What makes Humanika different from tools like ChatGPT or Claude?",
         "answer": "Tools like ChatGPT or Claude generate answers. Humanika helps organizations turn that potential into concrete solutions for training, knowledge, service, sales and operations. We design digital workers aligned with real business processes, goals and needs."
+      },
+      "agentic-ai": {
+        "question": "What is agentic AI and how is it different from a chatbot?",
+        "answer": "A chatbot answers questions. An AI agent also acts: it checks your systems, records information, books appointments, hands over to a person when needed and follows a process from start to finish."
       }
     }
   },

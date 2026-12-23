@@ -196,6 +196,7 @@ const homeStaticData: HomeStaticData = {
   faq: {
     items: [
       { id: "digital-worker" },
+      { id: "agentic-ai" },
       { id: "implementation-time" },
       { id: "replaces-people" },
       { id: "integrations" },

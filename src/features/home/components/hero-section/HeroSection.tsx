@@ -42,6 +42,16 @@ const HeroSection = ({ t, tbot }: HeroSectionProps):JSX.Element => {
         </article>
         <article className={ styles.heroSection__content }>
             <Text
+              tag='p'
+              variant='description_xs'
+              className={ styles.heroSection__eyebrow }
+              delay={{ enter: 0.52, exit: 0.15 }}
+              immediate
+            >
+              <span className='gl-dot' aria-hidden='true' />
+              {t('hero.eyebrow') as string}
+            </Text>
+            <Text
               tag='h1'
               variant='title_small'
               color='secondary'
@@ -53,7 +63,7 @@ const HeroSection = ({ t, tbot }: HeroSectionProps):JSX.Element => {
               {/* {t('hero.titleLead') as string}<strong className='gl-degradete-text font-semibold'>{t('hero.titleAccent') as string}</strong>{t('hero.titleTrail') as string} */}
             </Text>
             <Text
-              tag='h2'
+              tag='p'
               variant='subtitle_small'
               color='muted'
               delay={{ enter: 0.55, exit: 0.13 }}
@@ -61,16 +71,6 @@ const HeroSection = ({ t, tbot }: HeroSectionProps):JSX.Element => {
               immediate
             >
               {t('hero.subtitle') as string}
-            </Text>
-            <Text
-              tag='p'
-              variant='description'
-              color='muted'
-              delay={{ enter: 0.57, exit: 0.12 }}
-              weight='normal'
-              immediate
-            >
-              {t('hero.subtitle_small') as string}
             </Text>
             <WrapperMotion delay={{ enter: 0.59, exit: 0.11 }} immediate>
               <div className={ styles.heroSection__buttons }>

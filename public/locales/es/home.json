@@ -1,12 +1,12 @@
 {
   "hero": {
-    "titleLead": "Convierta el conocimiento y los sistemas de su organización en ",
-    "titleAccent": "capacidad operativa con inteligencia artificial.",
+    "eyebrow": "Soluciones AI-First",
+    "titleLead": "Agentes de IA para ",
+    "titleAccent": "empresas y entidades públicas",
     "titleTrail": " ",
-    "subtitle": "Colaboradores digitales disponibles en web, WhatsApp, voz y humanos digitales.",
-    "subtitle_small": "Diseñamos e implementamos soluciones de IA conectadas al conocimiento, los sistemas y los procesos de su organización para ayudar a sus equipos a atender, aprender y operar mejor.",
+    "subtitle": "Soluciones AI-First: diseñamos agentes de IA que atienden por WhatsApp, web y voz, automatizan procesos y mejoran la experiencia del cliente.",
     "primaryCta": "Solicitar demo",
-    "secondaryCta": "Hablar con un especialista"
+    "secondaryCta": "Agenda una demo"
   },
   "contact": {
     "nameLabel": "Nombre",
@@ -19,7 +19,7 @@
     "phonePlaceholder": "3001234567",
     "phoneExtensionLabel": "Extensión (opcional)",
     "phoneExtensionPlaceholder": "57",
-    "cta": "Solicitar asesoría",
+    "cta": "Agendar demo",
     "ctaSuccess": "Registro exitoso"
   },
   "trustedBy": {
@@ -198,6 +198,10 @@
       "engagement-model": {
         "question": "¿Cómo funciona el modelo de contratación?",
         "answer": "Humanika opera mediante un modelo de implementación inicial y operación continua. Esto nos permite diseñar, poner en marcha y evolucionar colaboradores digitales alineados con las necesidades de cada organización."
+      },
+      "agentic-ai": {
+        "question": "¿Qué es la IA agéntica y en qué se diferencia de un chatbot?",
+        "answer": "Un chatbot responde preguntas. Un agente de IA, además, actúa: consulta sus sistemas, registra información, agenda, escala a una persona cuando hace falta y sigue un proceso de principio a fin. Esa capacidad de actuar es lo que se llama IA agéntica, y es la base de las soluciones AI-First de Humanika."
       },
       "vs-tools": {
         "question": "¿Qué diferencia a Humanika de herramientas como ChatGPT o Claude?",

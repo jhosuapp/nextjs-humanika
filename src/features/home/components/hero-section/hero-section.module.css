@@ -25,6 +25,18 @@
   @apply max-w-lg;
 }
 
+/* Same pill as the landing heroes (landing-hero.module.css). */
+.heroSection__content .heroSection__eyebrow {
+  @apply inline-flex w-fit items-center gap-2.5 rounded-full px-4 py-1.5 m-0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--text-secondary);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
 .heroSection__buttons {
   @apply flex gap-2 md:gap-4 mt-4 md:mt-6 flex-wrap max-w-96;
 }
