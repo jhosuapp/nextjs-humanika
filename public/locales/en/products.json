@@ -1740,9 +1740,12 @@
     "hero": {
       "eyebrow": "Products",
       "title": "AI solutions for every process in your organization",
+      "accent": "every process",
       "description": "Humanika agents that serve people, review documents, support procurement, train teams and analyze spaces. Each works with your organization's approved information and with human review."
     },
-    "familyCount": "{{count}} solutions",
+    "drag": "Drag",
+    "familyCount_one": "{{count}} solution",
+    "familyCount_other": "{{count}} solutions",
     "families": {
       "atencion-ciudadana": "Guidance over chat, voice and kiosks, citizen request management and service quality control.",
       "documentos-tramites": "Manual lookups, document reading, case file pre-validation and automation of internal tasks.",

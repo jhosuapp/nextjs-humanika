@@ -1,0 +1,20 @@
+@reference "tailwindcss";
+
+/* Under the header (z-40), over the cards. Mouse only. */
+.follower {
+  @apply pointer-events-none fixed left-0 top-0 z-30 hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .follower {
+    @apply block;
+  }
+}
+
+.sign {
+  @apply absolute flex h-[4.75rem] w-[4.75rem] items-center justify-center rounded-full text-sm font-medium;
+  left: -2.375rem;
+  top: -2.375rem;
+  color: #fff;
+  background: var(--stage-ink);
+}

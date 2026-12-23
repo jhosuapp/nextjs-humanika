@@ -1,0 +1,52 @@
+@reference "tailwindcss";
+
+.list {
+  --gap: 1.25rem;
+  --per-view: 1.18;
+  --gaps: 0;
+  /* Room above for the tilt of the cards, which the scroller would cut. */
+  @apply m-0 -mt-10 flex list-none overflow-x-auto overflow-y-hidden px-0 pb-3 pt-10;
+  gap: var(--gap);
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+.list > li {
+  @apply shrink-0;
+  flex-basis: calc((100% - var(--gap) * var(--gaps)) / var(--per-view));
+  scroll-snap-align: start;
+}
+
+.list[data-more='true'] {
+  @apply cursor-grab;
+}
+
+.list[data-more='true'] a {
+  cursor: inherit;
+}
+
+.list[data-dragging] {
+  @apply cursor-grabbing select-none;
+  scroll-snap-type: none;
+}
+
+@media (min-width: 768px) {
+  .list {
+    --gap: 1.5rem;
+    --per-view: 2;
+    --gaps: 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .list {
+    --gap: 1.75rem;
+    --per-view: 3;
+    --gaps: 2;
+  }
+}

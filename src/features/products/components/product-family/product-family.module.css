@@ -1,0 +1,58 @@
+@reference "tailwindcss";
+
+.family {
+  @apply relative overflow-x-clip pb-20 lg:pb-28;
+}
+
+.anchor {
+  @apply absolute left-0 top-0;
+}
+
+.band {
+  border-block: 1px solid var(--border-subtle);
+}
+
+.loop {
+  @apply py-5 lg:py-7;
+}
+
+.unit {
+  @apply inline-flex shrink-0 items-center gap-12 whitespace-nowrap font-medium uppercase;
+  font-size: clamp(2rem, 4.4vw, 4.2rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--text-secondary);
+}
+
+.icon {
+  @apply inline-flex items-center justify-center rounded-full;
+  width: 1.05em;
+  height: 1.05em;
+  color: var(--stage-ink);
+  background: rgba(0, 177, 215, 0.18);
+}
+
+.icon svg {
+  width: 0.42em;
+  height: 0.42em;
+}
+
+.inner {
+  @apply mx-auto w-[90%];
+  max-width: var(--limit-width);
+}
+
+.bar {
+  @apply flex flex-col gap-2 py-6 md:flex-row md:items-baseline md:justify-between md:gap-10 lg:pb-10;
+}
+
+.description {
+  @apply m-0 max-w-3xl text-base leading-relaxed;
+  text-wrap: pretty;
+  color: var(--text-muted);
+}
+
+.count {
+  @apply m-0 shrink-0 text-sm font-semibold;
+  color: var(--text-secondary);
+}

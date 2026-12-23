@@ -1740,9 +1740,12 @@
     "hero": {
       "eyebrow": "Productos",
       "title": "Soluciones de IA para cada proceso de su entidad",
+      "accent": "cada proceso",
       "description": "Agentes de Humanika que atienden, revisan documentos, acompañan la contratación, forman equipos y analizan espacios. Cada uno trabaja con la información autorizada de su organización y con revisión humana."
     },
-    "familyCount": "{{count}} soluciones",
+    "drag": "Drag",
+    "familyCount_one": "{{count}} solución",
+    "familyCount_other": "{{count}} soluciones",
     "families": {
       "atencion-ciudadana": "Orientación por chat, voz y tótems, gestión de PQRSD y control de calidad del servicio.",
       "documentos-tramites": "Consulta de manuales, lectura de documentos, prevalidación de expedientes y automatización de tareas internas.",
