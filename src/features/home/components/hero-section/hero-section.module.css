@@ -6,7 +6,14 @@
 }
 
 .heroSection__wrapper {
-  @apply relative items-center flex-col-reverse lg:!flex-row gap-10 !pb-28;
+  @apply relative !grid grid-cols-1 items-center justify-items-center gap-10 !pb-28;
+}
+
+/* Fixed places: neither side moves when the other one arrives. */
+@media (min-width: 1024px) {
+  .heroSection__wrapper {
+    grid-template-columns: minmax(0, 50%) minmax(0, 570px);
+  }
 }
 
 /* Keeps the copy readable over the pieces. */
@@ -31,11 +38,11 @@
 }
 
 .heroSection__bot {
-  @apply w-full md:w-1/2;
+  @apply w-full md:w-1/2 lg:w-full lg:col-start-1 lg:row-start-1;
 }
 
 .heroSection__content {
-  @apply w-full md:w-1/2 flex flex-col justify-center gap-4 max-w-[570px];
+  @apply w-full md:w-1/2 lg:w-full lg:col-start-2 lg:row-start-1 flex flex-col justify-center gap-4 max-w-[570px];
 }
 
 .heroSection__content h2 {

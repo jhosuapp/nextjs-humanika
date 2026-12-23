@@ -36,12 +36,9 @@ const HeroSection = ({ t, tbot }: HeroSectionProps):JSX.Element => {
         />
       </div>
       <HumanikaBackdrop className={ styles.heroSection__pieces } />
+      {/* Copy first, as phones show it: slow ones paint the page while it is
+          still arriving, and the frame would jump down when the copy lands. */}
       <Container className={ styles.heroSection__wrapper } padding='md'>
-        <article className={ styles.heroSection__bot }>
-          <WrapperMotion heroOrder={0}>
-            <BotEmbed t={tbot} />
-          </WrapperMotion>
-        </article>
         <article className={ styles.heroSection__content }>
             <Text
               tag='p'
@@ -83,6 +80,11 @@ const HeroSection = ({ t, tbot }: HeroSectionProps):JSX.Element => {
                 />
               </div>
             </WrapperMotion>
+        </article>
+        <article className={ styles.heroSection__bot }>
+          <WrapperMotion heroOrder={0}>
+            <BotEmbed t={tbot} />
+          </WrapperMotion>
         </article>
       </Container>
     </section>
