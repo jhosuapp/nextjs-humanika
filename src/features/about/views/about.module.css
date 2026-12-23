@@ -1,0 +1,5 @@
+@reference "tailwindcss";
+
+.page {
+  @apply w-full;
+}

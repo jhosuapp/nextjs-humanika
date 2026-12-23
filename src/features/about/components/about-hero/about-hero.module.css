@@ -1,0 +1,65 @@
+@reference "tailwindcss";
+
+.hero {
+  @apply relative w-full;
+  height: 200svh;
+}
+
+.pin {
+  @apply sticky w-full;
+  top: var(--h-header);
+  height: calc(100svh - var(--h-header));
+  min-height: 38rem;
+}
+
+.stage {
+  @apply relative h-full overflow-hidden;
+  background: var(--stage-bg);
+  color: var(--stage-ink);
+}
+
+/* Copy on the left, centred vertically; the letter builds up on the right. */
+.stage::after {
+  content: '';
+  @apply pointer-events-none absolute inset-0 hidden lg:block;
+  background: var(--stage-veil);
+}
+
+.copy {
+  @apply relative z-10 mx-auto flex h-full w-[90%] flex-col items-start justify-center gap-4 lg:gap-6;
+  max-width: var(--limit-width);
+}
+
+.title {
+  max-width: 17ch;
+}
+
+.description {
+  @apply m-0 max-w-lg text-[0.95rem] leading-relaxed lg:text-base;
+  text-wrap: pretty;
+  color: var(--stage-muted);
+}
+
+/* Phones: no room side by side, so the letter goes under the copy. */
+@media (max-width: 1023px) {
+  .hero {
+    height: 160svh;
+  }
+
+  .copy {
+    @apply justify-start pt-9;
+  }
+
+  .scene {
+    top: auto;
+    bottom: 0;
+    height: 44%;
+    mask-image: linear-gradient(0deg, #000 84%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    height: auto;
+  }
+}

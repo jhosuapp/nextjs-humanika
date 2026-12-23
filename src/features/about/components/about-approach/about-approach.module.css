@@ -1,0 +1,31 @@
+@reference "tailwindcss";
+
+.section {
+  @apply mx-auto w-[90%] py-20 lg:py-36;
+  max-width: 1400px;
+}
+
+.list {
+  @apply m-0 mt-14 list-none p-0 lg:mt-28;
+}
+
+.item {
+  @apply grid gap-5 border-0 border-t border-solid py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] lg:gap-16 lg:py-20;
+  border-color: var(--border-subtle);
+}
+
+.title {
+  @apply m-0 text-xl font-semibold lg:text-2xl;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--text-secondary);
+}
+
+.text {
+  @apply m-0 font-medium;
+  font-size: clamp(1.5rem, 3.1vw, 2.9rem);
+  line-height: 1.22;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+  color: var(--text-secondary);
+}
