@@ -26,12 +26,12 @@ const TrustedByStrip = ({ t }: TrustedByStripProps) => {
         variant="description_xs"
         color="primary"
         weight="semibold"
-        delay={{ enter: revealDelay(0), exit: 0 }}
+        delay={revealDelay(0)}
         className={styles.label}
       >
         {label}
       </Text>
-      <WrapperMotion delay={{ enter: revealDelay(1), exit: 0 }} fadeUpTertiary>
+      <WrapperMotion delay={revealDelay(1)}>
         <div className={styles.rows}>
           {rows.map((row, rowIndex) => (
             <Marquee

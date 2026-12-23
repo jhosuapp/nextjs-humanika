@@ -17,7 +17,6 @@ import { getFeaturedCaseStudies } from '@/src/features/case-studies/data/case-st
 import { Container } from '../container/Container';
 import { SectionHeader } from '@/src/shared/components/section-header/SectionHeader';
 import styles from './case-studies-section.module.css';
-import { fadeUpTertiaryMotion } from '@/src/shared/motion/fadeUp.motion';
 import { REVEAL } from '@/src/shared/helpers/motion-variants';
 import { WrapperMotion } from '@/src/shared/components/wrapper-motion/WrapperMotion';
 
@@ -44,13 +43,12 @@ const CaseStudiesSection = ({ t }: CaseStudiesSectionProps) => {
             const ns = item.slug;
 
             return (
-              <WrapperMotion key={ns} fadeUpTertiary delay={{ enter: 0, exit: 0 }} classNameSecondary='h-full'>
+              <WrapperMotion key={ns}  classNameSecondary='h-full'>
                 <StaggerItem className={styles.cell}>
                   <CustomLink to={`/casos-de-exito/${ns}`} className={styles.cardLink}>
                     <motion.article
                       className={`${styles.card} gl-gradient-box`}
                       whileHover={reduce ? undefined : { y: -4 }}
-                      {...fadeUpTertiaryMotion(0, 0)}
                     >
                       <Spotlight size={240} color="rgba(0, 177, 215, 0.1)" />
                       <span className={styles.accent} aria-hidden="true" />

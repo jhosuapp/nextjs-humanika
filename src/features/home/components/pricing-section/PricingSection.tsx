@@ -26,8 +26,6 @@ const PricingSection = ({ t }: Props) => {
             tag="h2"
             variant="title_small"
             color="secondary"
-            delay={{ enter: 0, exit: 0 }}
-            immediate
           >
             {t('pricing.titleLead')}
           </Text>
@@ -35,8 +33,6 @@ const PricingSection = ({ t }: Props) => {
             tag="h2"
             variant="subtitle"
             color="secondary"
-            delay={{ enter: 0, exit: 0 }}
-            immediate
           >
             <strong className='gl-degradete-text'>{t('pricing.price')}</strong>
           </Text>
@@ -46,8 +42,6 @@ const PricingSection = ({ t }: Props) => {
           tag="p"
           variant="description"
           color="muted"
-          delay={{ enter: 0, exit: 0 }}
-          immediate
         >
           {t('pricing.description')}
         </Text>
@@ -67,14 +61,12 @@ const PricingSection = ({ t }: Props) => {
 
       </FadeIn>
 
-      <WrapperMotion className={styles.footnote__wrapper} delay={{ enter: 0.15, exit: 0 }} fadeUpTertiary>
+      <WrapperMotion className={styles.footnote__wrapper} delay={0.15}>
         <Text
           className={styles.footnote}
           tag="p"
           variant="description_small"
           color="muted"
-          delay={{ enter: 0, exit: 0 }}
-          immediate
         >
             {t('pricing.notePrefix')}
               <strong className={styles.noteEmphasis}>{t('pricing.noteEmphasis')}</strong>

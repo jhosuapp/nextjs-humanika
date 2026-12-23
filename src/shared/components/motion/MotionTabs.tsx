@@ -88,7 +88,7 @@ const MotionTabs = <K extends string>({
   };
 
   return (
-    <WrapperMotion delay={{ enter: 0, exit: 0 }} fadeUpTertiary>
+    <WrapperMotion >
       <div className={cn(styles.root, className)}>
         {/* Desktop tablist (hidden on mobile via CSS) */}
         <div role="tablist" className={cn(styles.list, listClassName)}>

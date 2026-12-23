@@ -29,8 +29,7 @@ const CaseStudiesView = ({ t }: CaseStudiesViewProps): JSX.Element => {
             variant="description_xs"
             color="primary"
             weight="semibold"
-            delay={{ enter: 0.53, exit: 0.14 }}
-            immediate
+            heroOrder={0}
           >
             {t('hero.eyebrow') as string}
           </Text>
@@ -40,8 +39,7 @@ const CaseStudiesView = ({ t }: CaseStudiesViewProps): JSX.Element => {
             variant="title"
             color="secondary"
             weight="bold"
-            delay={{ enter: 0.54, exit: 0.13 }}
-            immediate
+            heroOrder={1}
           >
             {t('hero.title') as string}
           </Text>
@@ -51,8 +49,7 @@ const CaseStudiesView = ({ t }: CaseStudiesViewProps): JSX.Element => {
             variant="description"
             color="muted"
             weight="normal"
-            delay={{ enter: 0.56, exit: 0.12 }}
-            immediate
+            heroOrder={2}
           >
             {t('hero.description') as string}
           </Text>
@@ -66,7 +63,7 @@ const CaseStudiesView = ({ t }: CaseStudiesViewProps): JSX.Element => {
               <WrapperMotion
                 key={ns}
                 className={styles.gridItem}
-                delay={{ enter: revealDelay(index % 3), exit: 0.12 }}
+                delay={revealDelay(index % 3)}
               >
                 <CaseStudyCard
                   href={`/casos-de-exito/${ns}`}

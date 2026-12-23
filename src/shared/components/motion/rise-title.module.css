@@ -1,0 +1,18 @@
+@reference "tailwindcss";
+
+/* No lone word on the last line. */
+.title {
+  text-wrap: balance;
+}
+
+/* Room for accents, descenders and tight letter-spacing inside the clip. */
+.mask {
+  @apply inline-block overflow-hidden align-top;
+  padding: 0.16em 0.05em;
+  margin: -0.16em -0.05em;
+}
+
+.word {
+  @apply inline-block;
+  transform-origin: 0% 100%;
+}

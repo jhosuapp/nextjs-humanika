@@ -23,7 +23,7 @@ const LoginView = ({ t }: LoginViewProps): JSX.Element => {
 
   return (
     <Container className={styles.login} padding="xl">
-      <WrapperMotion className={ styles.login__wrapper } classNameSecondary={ styles.login__wrapper } delay={{ enter: 0.6, exit: 0.16 }} immediate>
+      <WrapperMotion className={ styles.login__wrapper } classNameSecondary={ styles.login__wrapper } heroOrder={0}>
         <form
           onSubmit={handleSubmit(onSubmit)}
           className={`${styles.login__card} gl-gradient-box`}
@@ -35,7 +35,6 @@ const LoginView = ({ t }: LoginViewProps): JSX.Element => {
               variant="title_small"
               color="secondary"
               weight="bold"
-              delay={{ enter: 0.53, exit: 0.15 }}
             >
               {t("title") as string}
             </Text>
@@ -43,7 +42,6 @@ const LoginView = ({ t }: LoginViewProps): JSX.Element => {
               tag="p"
               variant="description"
               color="muted"
-              delay={{ enter: 0.54, exit: 0.14 }}
             >
               {t("subtitle") as string}
             </Text>
@@ -62,8 +60,6 @@ const LoginView = ({ t }: LoginViewProps): JSX.Element => {
                 style="primary"
                 feedback={errors.username?.message}
                 autoComplete="username"
-                delayAnimate={0.55}
-                delayExit={0.15}
                 onChange={onChange}
                 onBlur={onBlur}
                 value={value}
@@ -85,8 +81,6 @@ const LoginView = ({ t }: LoginViewProps): JSX.Element => {
                 style="primary"
                 feedback={errors.password?.message}
                 autoComplete="current-password"
-                delayAnimate={0.56}
-                delayExit={0.14}
                 onChange={onChange}
                 onBlur={onBlur}
                 value={value}
@@ -95,7 +89,7 @@ const LoginView = ({ t }: LoginViewProps): JSX.Element => {
             )}
           />
 
-          <WrapperMotion delay={{ enter: 0.57, exit: 0.13 }} immediate>
+          <WrapperMotion heroOrder={1}>
             <Button
               text={t("cta") as string}
               style="primary"

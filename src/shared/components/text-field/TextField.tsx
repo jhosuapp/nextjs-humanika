@@ -2,7 +2,8 @@ import { InputHTMLAttributes, ReactNode, JSX } from 'react';
 import { motion } from 'framer-motion';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCircleExclamation } from '@fortawesome/free-solid-svg-icons';
-import { fadeUpMotion } from '../../motion/fadeUp.motion';
+import { REVEAL } from '@/src/shared/helpers/motion-variants';
+import { revealVariants } from '@/src/shared/motion/reveal.motion';
 
 import styles from './text-field.module.css';
 
@@ -16,8 +17,6 @@ type CustomProps = {
     childrenIsIcon?: boolean;
     toolTips?: string[];
     
-    delayAnimate?: number;
-    delayExit?: number;
     noAnimate?: boolean;
     classNameParent?: string;
 }
@@ -25,10 +24,17 @@ type CustomProps = {
 export type Props = NativeProps & CustomProps;
 
 
-const TextField = ({ children, childrenIsIcon, feedback, style, toolTips, label, delayAnimate, delayExit, noAnimate, classNameParent = '', ...props }:Props):JSX.Element => {
+const FIELD_REVEAL = {
+    variants: revealVariants(),
+    initial: 'hidden',
+    whileInView: 'visible',
+    viewport: { once: REVEAL.once, amount: REVEAL.amount },
+} as const;
+
+const TextField = ({ children, childrenIsIcon, feedback, style, toolTips, label, noAnimate, classNameParent = '', ...props }:Props):JSX.Element => {
     return (
         <motion.div 
-            {...(!noAnimate ? fadeUpMotion(delayAnimate ?? 0.5, delayExit ?? 0.14) : {})}
+            {...(noAnimate ? {} : FIELD_REVEAL)}
             className={ `${styles.textField} ${styles[`textField--${style}`]} ${feedback && styles.textFieldError} ${classNameParent}` }
         >
             {label && <label htmlFor={ props.name }>{ label }</label>}

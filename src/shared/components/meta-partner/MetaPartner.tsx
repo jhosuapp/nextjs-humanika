@@ -8,7 +8,7 @@ import { WrapperMotion } from '../wrapper-motion/WrapperMotion';
 
 const MetaPartner = ():JSX.Element => {
   return (
-    <WrapperMotion fadeUpTertiary delay={{ enter:0, exit: 0 }}>
+    <WrapperMotion>
       <Container padding='xl'>
           <article className={ styles.metaPartner }>
             <Image className={ styles.metaPartner__image } src={'/svg/logo-150.svg'} width={160} height={58} alt='150 Por Ciento' />

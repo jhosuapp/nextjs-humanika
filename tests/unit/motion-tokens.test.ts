@@ -2,23 +2,23 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { EASE, REVEAL, revealDelay } from "@/src/shared/helpers/motion-variants";
+import { EASE_ENTER, REVEAL, revealDelay } from "@/src/shared/helpers/motion-variants";
 import { revealMotion } from "@/src/shared/motion/reveal.motion";
 
 import { ROOT } from "./helpers/site-routes";
 
 describe("REVEAL tokens (single scroll-reveal language)", () => {
   it("defines the agreed values", () => {
-    expect(REVEAL).toMatchObject({ y: 24, duration: 0.6, amount: 0.15, once: true, stagger: 0.08, step: 0.08 });
-    expect(REVEAL.ease).toBe(EASE);
+    expect(REVEAL).toMatchObject({ y: 56, duration: 1.1, amount: 0.15, once: true, stagger: 0.09, step: 0.09 });
+    expect(REVEAL.ease).toBe(EASE_ENTER);
   });
 
   it("revealDelay cascades by REVEAL.step without float noise", () => {
-    expect([0, 1, 2, 3].map(revealDelay)).toEqual([0, 0.08, 0.16, 0.24]);
+    expect([0, 1, 2, 3].map(revealDelay)).toEqual([0, 0.09, 0.18, 0.27]);
   });
 
   it("revealMotion (Text / WrapperMotion on scroll) uses the tokens", () => {
-    const motion = revealMotion(0.16, 0.1) as {
+    const motion = revealMotion(0.16) as {
       initial: { opacity: number; y: number };
       animate: { transition: { duration: number; ease: unknown; delay: number } };
     };

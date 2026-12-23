@@ -37,8 +37,7 @@ const SectionHeader = ({
         variant="description_xs"
         color="primary"
         weight="semibold"
-        delay={{ enter: revealDelay(0), exit: 0 }}
-        fadeUpTertiary
+        delay={revealDelay(0)}
       >
         {eyebrow}
       </Text>
@@ -49,8 +48,7 @@ const SectionHeader = ({
       variant="title_small"
       color="secondary"
       weight="semibold"
-      delay={{ enter: revealDelay(1), exit: 0 }}
-      fadeUpTertiary
+      delay={revealDelay(1)}
     >
       {title}
     </Text>
@@ -60,8 +58,7 @@ const SectionHeader = ({
         tag="p"
         variant="description"
         color="muted"
-        delay={{ enter: revealDelay(2), exit: 0 }}
-        fadeUpTertiary
+        delay={revealDelay(2)}
       >
         {description}
       </Text>

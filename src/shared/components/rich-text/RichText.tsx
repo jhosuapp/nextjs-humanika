@@ -1,7 +1,8 @@
-import { motion, type Variants } from 'framer-motion';
+import { motion } from 'framer-motion';
 import type { JSX } from 'react';
 
 import { REVEAL } from '@/src/shared/helpers/motion-variants';
+import { revealVariants } from '@/src/shared/motion/reveal.motion';
 import { CustomLink } from '@/src/shared/components/custom-link/CustomLink';
 
 import styles from './rich-text.module.css';
@@ -23,17 +24,8 @@ type RichTextProps = {
  * document is NOT revealed as one unit: a tall container may never reach the
  * in-view threshold (legal pages are several screens long).
  */
-const blockVariants: Variants = {
-  hidden: { opacity: 0, y: REVEAL.y },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: REVEAL.duration, ease: REVEAL.ease },
-  },
-};
-
 const blockMotion = {
-  variants: blockVariants,
+  variants: revealVariants(),
   initial: 'hidden',
   whileInView: 'visible',
   viewport: { once: REVEAL.once, amount: REVEAL.amount },

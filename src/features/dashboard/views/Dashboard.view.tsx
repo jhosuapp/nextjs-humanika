@@ -76,7 +76,6 @@ const DashboardView = ({ t, initial }: DashboardViewProps): JSX.Element => {
               variant="title_small"
               color="secondary"
               weight="bold"
-              delay={{ enter: 0.53, exit: 0.15 }}
             >
               {t("title") as string}
             </Text>
@@ -84,13 +83,12 @@ const DashboardView = ({ t, initial }: DashboardViewProps): JSX.Element => {
               tag="p"
               variant="description"
               color="muted"
-              delay={{ enter: 0.54, exit: 0.14 }}
             >
               {t("subtitle") as string}
             </Text>
           </div>
           <div>
-            <WrapperMotion delay={{ enter: 0.55, exit: 0.13 }} immediate>
+            <WrapperMotion heroOrder={0}>
               <Button
                 text={t("logout") as string}
                 style="primary"
@@ -104,7 +102,7 @@ const DashboardView = ({ t, initial }: DashboardViewProps): JSX.Element => {
         </header>
       </FadeIn>
 
-      <WrapperMotion delay={{ enter: 0.56, exit: 0.12 }} immediate>
+      <WrapperMotion heroOrder={1}>
         <ContactsFilters
           t={t}
           search={search}
@@ -117,7 +115,7 @@ const DashboardView = ({ t, initial }: DashboardViewProps): JSX.Element => {
         />
       </WrapperMotion>
 
-      <WrapperMotion delay={{ enter: 0.57, exit: 0.11 }} immediate>
+      <WrapperMotion heroOrder={2}>
         <ContactsStatus
           t={t}
           total={total}
@@ -125,7 +123,7 @@ const DashboardView = ({ t, initial }: DashboardViewProps): JSX.Element => {
         />
       </WrapperMotion>
 
-      <WrapperMotion delay={{ enter: 0.57, exit: 0.11 }} immediate>
+      <WrapperMotion heroOrder={3}>
         <ContactsTable
           t={t}
           items={items}
@@ -134,7 +132,7 @@ const DashboardView = ({ t, initial }: DashboardViewProps): JSX.Element => {
         />
       </WrapperMotion>
 
-      <WrapperMotion delay={{ enter: 0.58, exit: 0.1 }} immediate>
+      <WrapperMotion heroOrder={4}>
         <ContactsPagination
           t={t}
           page={page}

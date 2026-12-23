@@ -49,7 +49,6 @@ const AgenticVideosSection = ({ t }: AgenticVideosSectionProps) => {
             variant='description_small'
             color='primary'
             weight='semibold'
-            fadeUpTertiary
             staggerItem
           >
             {t('agentic.eyebrow')}
@@ -60,7 +59,6 @@ const AgenticVideosSection = ({ t }: AgenticVideosSectionProps) => {
             variant='title_small'
             color='secondary'
             weight='bold'
-            fadeUpTertiary
             staggerItem
           >
             {t('agentic.title')}
@@ -70,7 +68,6 @@ const AgenticVideosSection = ({ t }: AgenticVideosSectionProps) => {
             tag='p'
             variant='description'
             color='muted'
-            fadeUpTertiary
             staggerItem
           >
             {t('agentic.description')}

@@ -2,52 +2,46 @@ import type { JSX } from 'react';
 import { motion } from 'framer-motion';
 
 import { REVEAL } from '@/src/shared/helpers/motion-variants';
+import { useHeroMotion } from '@/src/shared/hooks/useHeroMotion';
 
 import styles from './wrapper-motion.module.css';
-import { fadeUpMotion, fadeUpTertiaryMotion } from '../../motion/fadeUp.motion';
 import { revealMotion } from '../../motion/reveal.motion';
 import { zoomInMotion } from '../../motion/zoomIn.motion';
 
 type WrapperProps = {
   children: React.ReactNode;
-  delay: { enter: number, exit: number };
-  fadeUpTertiary?: boolean;
+  /** On scroll: seconds to wait once it is on screen. */
+  delay?: number;
+  /** Page heroes: plays on mount at this place of the cascade. */
+  heroOrder?: number;
+  /** Small accents: "pop" instead of the shared reveal (on scroll only). */
   zoomIn?: boolean;
-  /** Plays on mount (page heroes, synced with the PageTransition curtain). */
-  immediate?: boolean;
   className?: string;
   classNameSecondary?: string;
 }
 
-/**
- * Two modes:
- * - `immediate` (heroes): the hero choreography presets (fadeUp springs),
- *   timed with the page curtain — unchanged.
- * - On scroll (default): the shared REVEAL language (24px, 0.6s tween), the
- *   same one FadeIn / Stagger / Reveal use, so every section matches.
- * `zoomIn` keeps its "pop" in both modes (badges, small accents).
- */
-const pickMotion = ({ delay, fadeUpTertiary, zoomIn, immediate }: WrapperProps) => {
-  if (zoomIn) return zoomInMotion(delay?.enter, delay?.exit);
-  if (!immediate) return revealMotion(delay?.enter, delay?.exit);
-  return fadeUpTertiary
-    ? fadeUpTertiaryMotion(delay?.enter, delay?.exit)
-    : fadeUpMotion(delay?.enter, delay?.exit);
-};
-
-const WrapperMotion = (props: WrapperProps): JSX.Element => {
-  const { children, immediate, className = '', classNameSecondary = '' } = props;
-  const { initial, animate, exit } = pickMotion(props);
+/** Shared reveal (`REVEAL`) on scroll, or hero block when it has `heroOrder`. */
+const WrapperMotion = ({
+  children,
+  delay = 0,
+  heroOrder,
+  zoomIn,
+  className = '',
+  classNameSecondary = '',
+}: WrapperProps): JSX.Element => {
+  const hero = useHeroMotion();
+  const { animate, ...preset } = zoomIn ? zoomInMotion(delay, 0) : revealMotion(delay);
 
   return (
     <div className={`${styles.wrapperMotion} ${className}`}>
       <motion.div
-        initial={initial}
-        {...(immediate
-          ? { animate }
-          : { whileInView: animate, viewport: { once: REVEAL.once, amount: REVEAL.amount } }
-        )}
-        exit={exit}
+        {...(heroOrder === undefined
+          ? {
+              ...preset,
+              whileInView: animate,
+              viewport: { once: REVEAL.once, amount: REVEAL.amount },
+            }
+          : hero(heroOrder))}
         className={classNameSecondary}
       >
         {children}

@@ -37,8 +37,7 @@ const ProductsCatalogView = ({ t }: ProductsCatalogViewProps): JSX.Element => (
             variant="description_xs"
             color="primary"
             weight="semibold"
-            delay={{ enter: 0.53, exit: 0.14 }}
-            immediate
+            heroOrder={0}
           >
             {t('catalog.hero.eyebrow') as string}
           </Text>
@@ -47,8 +46,7 @@ const ProductsCatalogView = ({ t }: ProductsCatalogViewProps): JSX.Element => (
             variant="title"
             color="secondary"
             weight="bold"
-            delay={{ enter: 0.54, exit: 0.13 }}
-            immediate
+            heroOrder={1}
           >
             {t('catalog.hero.title') as string}
           </Text>
@@ -57,8 +55,7 @@ const ProductsCatalogView = ({ t }: ProductsCatalogViewProps): JSX.Element => (
             variant="subtitle_small"
             color="muted"
             weight="normal"
-            delay={{ enter: 0.56, exit: 0.12 }}
-            immediate
+            heroOrder={2}
           >
             {t('catalog.hero.description') as string}
           </Text>

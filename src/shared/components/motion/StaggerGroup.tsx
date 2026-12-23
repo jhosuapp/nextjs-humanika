@@ -8,6 +8,7 @@ import type { ElementType, ReactNode, Ref } from 'react';
 import { useRef } from 'react';
 
 import { REVEAL } from '@/src/shared/helpers/motion-variants';
+import { revealVariants } from '@/src/shared/motion/reveal.motion';
 
 type StaggerGroupProps = {
   children: ReactNode;
@@ -71,17 +72,8 @@ const StaggerItem = ({
   const reduce = useReducedMotion();
   const MotionTag = motion[as as keyof typeof motion] as typeof motion.div;
 
-  const childVariants: Variants = {
-    hidden: reduce ? { opacity: 0 } : { opacity: 0, y },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: REVEAL.duration, ease: REVEAL.ease },
-    },
-  };
-
   return (
-    <MotionTag className={className} variants={childVariants}>
+    <MotionTag className={className} variants={revealVariants({ reduce: !!reduce, y, isCard: true })}>
       {children}
     </MotionTag>
   );

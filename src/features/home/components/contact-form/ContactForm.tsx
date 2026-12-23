@@ -45,9 +45,6 @@ const ContactForm = ({ t }: ContactFormProps):JSX.Element => {
                 feedback={ errors.name?.message }
                 maxLength={100}
 
-                delayAnimate={0.57}
-                delayExit={0.15}
-
                 onChange={onChange}
                 onBlur={onBlur}
                 value={value}
@@ -71,9 +68,6 @@ const ContactForm = ({ t }: ContactFormProps):JSX.Element => {
                 style="primary"
                 feedback={ errors.company?.message }
                 maxLength={100}
-
-                delayAnimate={0.57}
-                delayExit={0.15}
 
                 onChange={onChange}
                 onBlur={onBlur}
@@ -99,9 +93,6 @@ const ContactForm = ({ t }: ContactFormProps):JSX.Element => {
                 feedback={ errors.email?.message }
                 maxLength={100}
 
-                delayAnimate={0.57}
-                delayExit={0.15}
-
                 onChange={onChange}
                 onBlur={onBlur}
                 value={value}
@@ -126,9 +117,6 @@ const ContactForm = ({ t }: ContactFormProps):JSX.Element => {
                   minLength={1}
                   maxLength={3}
                   onKeyDown={(e) => allowOnlyNumbers(e, { separateThousands: true })}
-
-                  delayAnimate={0.57}
-                  delayExit={0.15}
                   classNameParent={ styles.contactForm__extension }
 
                   onChange={onChange}
@@ -155,9 +143,6 @@ const ContactForm = ({ t }: ContactFormProps):JSX.Element => {
                   maxLength={10}
                   onKeyDown={(e) => allowOnlyNumbers(e, { separateThousands: true })}
 
-                  delayAnimate={0.57}
-                  delayExit={0.15}
-
                   onChange={onChange}
                   onBlur={onBlur}
                   value={value}
@@ -168,7 +153,7 @@ const ContactForm = ({ t }: ContactFormProps):JSX.Element => {
           />
         </div>
 
-        <WrapperMotion delay={{ enter: 0.57, exit: 0.15 }} immediate>
+        <WrapperMotion delay={0.57}>
           <Button
             text={`${mutation.isSuccess ? t('contact.ctaSuccess') as string : t('contact.cta') as string}`}
             style="primary"

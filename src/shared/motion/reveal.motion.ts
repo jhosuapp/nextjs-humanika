@@ -1,24 +1,48 @@
+import type { Variants } from "framer-motion";
+
 import { REVEAL } from "@/src/shared/helpers/motion-variants";
 
 import { PartialMotionVariants } from "../interfaces/motion.interface";
 
-/**
- * Scroll reveal as motion props (initial / animate / exit), built from the
- * shared `REVEAL` tokens. Used by WrapperMotion (and so by `Text`) whenever an
- * element appears on scroll, so text reveals match FadeIn / Stagger / Reveal.
- */
-export const revealMotion = (
-  delayAnimate = 0,
-  delayExit = 0,
-): PartialMotionVariants => ({
-  initial: { opacity: 0, y: REVEAL.y },
-  animate: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: REVEAL.duration, ease: REVEAL.ease, delay: delayAnimate },
-  },
-  exit: {
-    opacity: 0,
-    transition: { duration: 0.2, delay: delayExit },
-  },
-});
+type RevealOptions = {
+  reduce?: boolean;
+  delay?: number;
+  y?: number;
+  duration?: number;
+  /** Member of a collection: it also unfolds in 3D. */
+  isCard?: boolean;
+};
+
+const PERSPECTIVE = 1200;
+
+/** Scroll reveal as `hidden` / `visible` variants, from the `REVEAL` tokens. */
+export const revealVariants = ({
+  reduce = false,
+  delay = 0,
+  y = REVEAL.y,
+  duration = REVEAL.duration,
+  isCard = false,
+}: RevealOptions = {}): Variants => {
+  const transition = { duration, ease: REVEAL.ease, delay };
+  if (reduce) return { hidden: { opacity: 0 }, visible: { opacity: 1, transition } };
+  if (!isCard) {
+    return { hidden: { opacity: 0, y }, visible: { opacity: 1, y: 0, transition } };
+  }
+  return {
+    hidden: { opacity: 0, y: y * 1.5, rotateX: REVEAL.tilt, transformPerspective: PERSPECTIVE },
+    visible: {
+      opacity: 1,
+      y: 0,
+      rotateX: 0,
+      transition,
+      // Drops the leftover perspective(), so no stacking context stays behind.
+      transitionEnd: { transformPerspective: 0 },
+    },
+  };
+};
+
+/** The same reveal as motion props (initial / animate), for single elements. */
+export const revealMotion = (delay = 0): PartialMotionVariants => {
+  const { hidden, visible } = revealVariants({ delay });
+  return { initial: hidden, animate: visible } as PartialMotionVariants;
+};

@@ -135,7 +135,6 @@ const FaqSection = ({ t }: Props) => {
             tag="p" 
             variant="description_small" 
             color="muted"
-            delay={{ enter: 0, exit: 0 }}
           >
             {t('faq.stillHaveQuestion')}
           </Text>

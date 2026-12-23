@@ -1,7 +1,8 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { useCallback, useEffect, useState } from 'react';
 
-import { DURATION, EASE } from '@/src/shared/helpers/motion-variants';
+import { EASE_ENTER, HERO } from '@/src/shared/helpers/motion-variants';
+import { useLoaderStore } from '@/src/shared/stores/loader.store';
 import type { ITranslations } from '@/src/shared/interfaces/i18n.interface';
 import { SCHEDULER_URL } from '@/src/config/site';
 import { Button } from '@/src/shared/components/button/Button';
@@ -18,6 +19,7 @@ type HeaderProps = { t: ITranslations };
 
 const Header = ({ t }: HeaderProps) => {
   const reduce = useReducedMotion();
+  const isReady = useLoaderStore((state) => state.isReady);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -47,9 +49,10 @@ const Header = ({ t }: HeaderProps) => {
       className={styles.header}
       data-scrolled={scrolled}
       data-menu-open={menuOpen}
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: DURATION.base, ease: EASE }}
+      initial={{ y: '0%' }}
+      // Painted from the server; drops in once, when the first-load intro opens.
+      animate={isReady && !reduce ? { y: ['-100%', '0%'] } : { y: '0%' }}
+      transition={{ duration: HERO.duration, ease: EASE_ENTER, delay: HERO.delay }}
     >
       <a href="#main-content" className={styles.skipLink}>
         {t('header.skipLink')}

@@ -53,16 +53,15 @@ const ProcessStepsSection = ({ t }: Props) => {
             variant="title_small"
             color="secondary"
             weight="semibold"
-            delay={{ enter: revealDelay(0), exit: 0 }}
+            delay={revealDelay(0)}
             className="text-center"
-            fadeUpTertiary
           >
             {t('process.titleLead') as string}
             {/* <strong className="gl-degradete-text font-semibold"> */}
               {t('process.titleAccent') as string}
             {/* </strong> */}
           </Text>
-          <WrapperMotion delay={{ enter:0, exit: 0 }} fadeUpTertiary>
+          <WrapperMotion>
             <div className={styles.track}>
               <div className={styles.lineRail} aria-hidden="true" />
               <motion.div
@@ -72,18 +71,16 @@ const ProcessStepsSection = ({ t }: Props) => {
                 animate={inView || reduce ? { '--p': 1 } : undefined}
                 transition={{ duration: 1.6, ease: 'easeInOut' }}
               />
-              {!reduce && (
-                <motion.span
-                  className={styles.comet}
-                  aria-hidden="true"
-                  initial={{ left: '12.5%', opacity: 0 }}
-                  animate={inView ? { left: '87.5%', opacity: [0, 1, 1, 0] } : undefined}
-                  transition={{
-                    left: { duration: 1.8, ease: 'easeInOut' },
-                    opacity: { duration: 1.8, ease: 'easeInOut', times: [0, 0.08, 0.85, 1] },
-                  }}
-                />
-              )}
+              <motion.span
+                className={styles.comet}
+                aria-hidden="true"
+                initial={{ left: '12.5%', opacity: 0 }}
+                animate={inView && !reduce ? { left: '87.5%', opacity: [0, 1, 1, 0] } : undefined}
+                transition={{
+                  left: { duration: 1.8, ease: 'easeInOut' },
+                  opacity: { duration: 1.8, ease: 'easeInOut', times: [0, 0.08, 0.85, 1] },
+                }}
+              />
               {homeStaticData.process.steps.map((step, i) => (
                 <ProcessStep
                   key={step.id}
@@ -102,9 +99,8 @@ const ProcessStepsSection = ({ t }: Props) => {
             variant="description_small"
             color="muted"
             weight="semibold"
-            delay={{ enter: revealDelay(0), exit: 0 }}
+            delay={revealDelay(0)}
             className="text-center"
-            fadeUpTertiary
           >
             {t('process.description')}
           </Text>

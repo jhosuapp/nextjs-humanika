@@ -33,9 +33,7 @@ const AudienceTabsSection = ({ t }: Props) => {
               tag="p" 
               variant="description_xs" 
               color="secondary"
-              delay={{ enter: 0.1, exit: 0.4 }}
-              fadeUpTertiary
-              immediate
+              delay={0.1}
             >
               <strong className='gl-degradete-text font-semibold'>{t(`audience.${tabItem.key}.label`)}</strong>
             </Text>
@@ -43,9 +41,7 @@ const AudienceTabsSection = ({ t }: Props) => {
               tag="h3" 
               variant="subtitle_small" 
               color="secondary"
-              delay={{ enter: 0.2, exit: 0.3 }}
-              fadeUpTertiary
-              immediate
+              delay={0.2}
             >
               {t(`audience.${tabItem.key}.title`)}
             </Text>
@@ -53,27 +49,23 @@ const AudienceTabsSection = ({ t }: Props) => {
               tag="p" 
               variant="description" 
               color="muted"
-              delay={{ enter: 0.3, exit: 0.2 }}
-              fadeUpTertiary
-              immediate
+              delay={0.3}
             >
               {t(`audience.${tabItem.key}.description`)}
             </Text>
             <ul className={styles.bullets}>
               {bullets.map((bullet, index) => (
-                <WrapperMotion
-                  key={bullet}
-                  delay={{ enter: 0.4 + index * 0.1, exit: 0.1 }}
-                  fadeUpTertiary
-                  immediate
-                >
-                  <li className={styles.bullet}>
+                <li key={bullet}>
+                  <WrapperMotion
+                    delay={0.4 + index * 0.1}
+                    classNameSecondary={styles.bullet}
+                  >
                     {bullet}
-                  </li>
-                </WrapperMotion>
+                  </WrapperMotion>
+                </li>
               ))}
             </ul>
-            <WrapperMotion delay={{ enter: 0.5, exit: 0.1 }} fadeUpTertiary immediate>
+            <WrapperMotion delay={0.5}>
               <p className={styles.availability}>
                 <span className={styles.availabilityLabel}>
                   {t('audience.availableOn')}
@@ -106,8 +98,7 @@ const AudienceTabsSection = ({ t }: Props) => {
             variant="description_xs"
             color="primary"
             weight="semibold"
-            delay={{ enter: revealDelay(0), exit: 0 }}
-            fadeUpTertiary
+            delay={revealDelay(0)}
           >
             {t('audience.eyebrow')}
           </Text>
@@ -116,8 +107,7 @@ const AudienceTabsSection = ({ t }: Props) => {
             variant="title_small"
             color="secondary"
             weight="bold"
-            delay={{ enter: revealDelay(1), exit: 0 }}
-            fadeUpTertiary
+            delay={revealDelay(1)}
           >
             <strong className='gl-degradete-text font-bold'>{t('audience.title_strong')}</strong> {t('audience.title')}
           </Text>
@@ -125,8 +115,7 @@ const AudienceTabsSection = ({ t }: Props) => {
             tag="p"
             variant="description"
             color="muted"
-            delay={{ enter: revealDelay(2), exit: 0 }}
-            fadeUpTertiary
+            delay={revealDelay(2)}
           >
             {t('audience.description')}
           </Text>

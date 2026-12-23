@@ -27,8 +27,7 @@ const ArticleHero = ({ t, tKey = 'hero', image }: ArticleHeroProps): JSX.Element
             variant="description_xs"
             color="primary"
             weight="semibold"
-            delay={{ enter: 0.53, exit: 0.14 }}
-            immediate
+            heroOrder={0}
           >
             {t(`${tKey}.eyebrow`) as string}
           </Text>
@@ -38,8 +37,7 @@ const ArticleHero = ({ t, tKey = 'hero', image }: ArticleHeroProps): JSX.Element
             variant="title"
             color="secondary"
             weight="bold"
-            delay={{ enter: 0.54, exit: 0.13 }}
-            immediate
+            heroOrder={1}
           >
             {t(`${tKey}.titleLead`) as string}
             <strong className="gl-degradete-text font-bold">
@@ -50,13 +48,12 @@ const ArticleHero = ({ t, tKey = 'hero', image }: ArticleHeroProps): JSX.Element
 
           <WrapperMotion
             className={styles.dividerWrap}
-            delay={{ enter: 0.55, exit: 0.12 }}
-            immediate
+            heroOrder={2}
           >
             <span className={styles.divider} aria-hidden="true" />
           </WrapperMotion>
 
-          <WrapperMotion delay={{ enter: 0.56, exit: 0.12 }} immediate>
+          <WrapperMotion heroOrder={3}>
             <ArticleMeta t={t} tKey={tKey} />
           </WrapperMotion>
 
@@ -76,8 +73,7 @@ const ArticleHero = ({ t, tKey = 'hero', image }: ArticleHeroProps): JSX.Element
                   variant={'description'}
                   color="muted"
                   weight={index === 0 ? 'semibold' : 'normal'}
-                  delay={{ enter: 0.57 + index * 0.01, exit: 0.11 }}
-                  immediate
+                  heroOrder={4}
                 >
                   {paragraph}
                 </Text>
@@ -89,8 +85,7 @@ const ArticleHero = ({ t, tKey = 'hero', image }: ArticleHeroProps): JSX.Element
         {image ? (
           <WrapperMotion
             className={styles.heroMediaWrap}
-            delay={{ enter: 0.61, exit: 0.1 }}
-            immediate
+            heroOrder={5}
           >
             <figure className={styles.heroMedia}>
               <Image

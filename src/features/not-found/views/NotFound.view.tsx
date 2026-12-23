@@ -20,13 +20,13 @@ const NotFoundView = ({ t }: NotFoundViewProps): JSX.Element => (
   <MainContent className={styles.page}>
     <Container padding="xl">
       <div className={styles.content}>
-        <Text tag="p" variant="description_xs" color="primary" weight="semibold" delay={{ enter: 0.53, exit: 0.14 }} immediate>
+        <Text tag="p" variant="description_xs" color="primary" weight="semibold" heroOrder={0}>
           {t('notFound.eyebrow') as string}
         </Text>
-        <Text tag="h1" variant="title" color="secondary" weight="bold" delay={{ enter: 0.54, exit: 0.13 }} immediate>
+        <Text tag="h1" variant="title" color="secondary" weight="bold" heroOrder={1}>
           {t('notFound.title') as string}
         </Text>
-        <Text tag="p" variant="subtitle_small" color="muted" weight="normal" delay={{ enter: 0.56, exit: 0.12 }} immediate>
+        <Text tag="p" variant="subtitle_small" color="muted" weight="normal" heroOrder={2}>
           {t('notFound.description') as string}
         </Text>
         <nav className={styles.links} aria-label={t('notFound.title') as string}>

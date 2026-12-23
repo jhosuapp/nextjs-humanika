@@ -10,8 +10,8 @@ import type { ProductEntry } from "@/src/features/products/types/product.types";
 import { Container } from "@/src/features/home/components/container/Container";
 import { Button } from "@/src/shared/components/button/Button";
 import { useLenisStore } from "@/src/shared/stores/lenis.store";
-import { fadeUpMotion } from "@/src/shared/motion/fadeUp.motion";
-import { zoomInMotion } from "@/src/shared/motion/zoomIn.motion";
+import { HeroItem } from "@/src/shared/components/motion/HeroItem";
+import { RiseTitle } from "@/src/shared/components/motion/RiseTitle";
 import { pushDataLayer } from "@/src/shared/helpers/data-layer";
 import { CustomLink } from "@/src/shared/components/custom-link/CustomLink";
 
@@ -24,18 +24,6 @@ type ProductHeroProps = {
   name: string;
   demoUrl: string;
   useCaseId: string;
-};
-
-// Same choreography as the home hero: enter cascades top→bottom right after
-// the PageTransition curtain (~0.52s); exit cascades bottom→top (lower blocks
-// leave first, the eyebrow/visual last) using the shared fadeUp spring.
-const MOTION = {
-  category: fadeUpMotion(0.52, 0.15),
-  title: fadeUpMotion(0.53, 0.14),
-  description: fadeUpMotion(0.55, 0.13),
-  actions: fadeUpMotion(0.57, 0.12),
-  media: fadeUpMotion(0.54, 0.15),
-  badge: zoomInMotion(0.9, 0.11),
 };
 
 const ProductHero = ({
@@ -77,7 +65,7 @@ const ProductHero = ({
         <div className={styles.wrapper}>
           <div className={styles.content}>
             {/* Category links to its family in the catalog (brief). */}
-            <motion.div className={styles.categoryWrap} {...MOTION.category}>
+            <HeroItem className={styles.categoryWrap} order={0}>
               <CustomLink
                 to={`/productos#${entry.category}`}
                 className={styles.category}
@@ -86,20 +74,20 @@ const ProductHero = ({
                 <span className="gl-dot" aria-hidden="true" />
                 {category}
               </CustomLink>
-            </motion.div>
+            </HeroItem>
 
-            <motion.h1 className={styles.title} {...MOTION.title}>
+            <RiseTitle as="h1" className={styles.title} heroOrder={1}>
               <span className={`${styles.brand} gl-degradete-text`}>
                 Humanika –{" "}
               </span>
               {name}
-            </motion.h1>
+            </RiseTitle>
 
-            <motion.p className={styles.description} {...MOTION.description}>
+            <HeroItem as="p" className={styles.description} order={2}>
               {t(`items.${entry.slug}.description`) as string}
-            </motion.p>
+            </HeroItem>
 
-            <motion.div className={styles.actions} {...MOTION.actions}>
+            <HeroItem className={styles.actions} order={3}>
               <Button
                 text={t("ui.demoCta") as string}
                 style="primary"
@@ -121,10 +109,10 @@ const ProductHero = ({
                 {t("ui.useCaseCta") as string}
                 <FontAwesomeIcon icon={faArrowDown} aria-hidden="true" />
               </a>
-            </motion.div>
+            </HeroItem>
           </div>
 
-          <motion.figure className={styles.media} {...MOTION.media}>
+          <HeroItem as="figure" className={styles.media} order={2}>
             <div className={styles.frame}>
               <Image
                 src={entry.image}
@@ -137,7 +125,7 @@ const ProductHero = ({
               <span className={styles.overlay} aria-hidden="true" />
             </div>
 
-            <motion.figcaption className={styles.badge} {...MOTION.badge}>
+            <HeroItem as="figcaption" className={styles.badge} order={5}>
               <span className={styles.badgeIcon} aria-hidden="true">
                 <span className="gl-dot" />
               </span>
@@ -145,8 +133,8 @@ const ProductHero = ({
                 <strong>{t("ui.agentBadge") as string}</strong>
                 <span>{category}</span>
               </span>
-            </motion.figcaption>
-          </motion.figure>
+            </HeroItem>
+          </HeroItem>
         </div>
       </Container>
     </section>

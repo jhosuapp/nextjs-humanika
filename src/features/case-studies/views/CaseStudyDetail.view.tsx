@@ -50,8 +50,7 @@ const CaseStudyDetailView = ({
             variant="description_xs"
             color="primary"
             weight="semibold"
-            delay={{ enter: 0.53, exit: 0.14 }}
-            immediate
+            heroOrder={0}
           >
             {t('hero.eyebrow') as string}
           </Text>
@@ -62,8 +61,7 @@ const CaseStudyDetailView = ({
             variant="title"
             color="secondary"
             weight="bold"
-            delay={{ enter: 0.54, exit: 0.13 }}
-            immediate
+            heroOrder={1}
           >
             {t('hero.title') as string}
           </Text>
@@ -74,13 +72,12 @@ const CaseStudyDetailView = ({
             variant="subtitle_small"
             color="muted"
             weight="normal"
-            delay={{ enter: 0.56, exit: 0.12 }}
-            immediate
+            heroOrder={2}
           >
             {t('hero.description') as string}
           </Text>
 
-          <WrapperMotion delay={{ enter: 0.58, exit: 0.11 }} immediate>
+          <WrapperMotion heroOrder={3}>
             <ul className={styles.tags}>
               {categories.map((category) => (
                 <li key={category} className={styles.tag}>
@@ -93,8 +90,7 @@ const CaseStudyDetailView = ({
 
         <WrapperMotion
           className={styles.mediaWrap}
-          delay={{ enter: 0.61, exit: 0.1 }}
-          immediate
+          heroOrder={4}
         >
           <figure className={styles.media}>
             <Image

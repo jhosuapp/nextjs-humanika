@@ -6,6 +6,7 @@ import { faQuoteLeft } from "@fortawesome/free-solid-svg-icons";
 import type { ITranslations } from "@/src/shared/interfaces/i18n.interface";
 import type { ProductEntry } from "@/src/features/products/types/product.types";
 import { Container } from "@/src/features/home/components/container/Container";
+import { RiseTitle } from "@/src/shared/components/motion/RiseTitle";
 import { FadeIn } from "@/src/shared/components/motion/FadeIn";
 import { Parallax } from "@/src/shared/components/motion/Parallax";
 import { revealDelay } from '@/src/shared/helpers/motion-variants';
@@ -41,9 +42,7 @@ const ProductUseCase = ({ t, entry, id }: ProductUseCaseProps): JSX.Element => (
           <FadeIn>
             <p className={styles.eyebrow}>{t("ui.useCaseEyebrow") as string}</p>
           </FadeIn>
-          <FadeIn delay={revealDelay(1)}>
-            <h2 className={styles.title}>{t("ui.useCaseTitle") as string}</h2>
-          </FadeIn>
+          <RiseTitle className={styles.title} delay={revealDelay(1)}>{t("ui.useCaseTitle") as string}</RiseTitle>
           <FadeIn delay={revealDelay(2)}>
             <blockquote className={styles.quote}>
               <FontAwesomeIcon

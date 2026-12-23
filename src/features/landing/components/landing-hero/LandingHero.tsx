@@ -8,7 +8,8 @@ import type { ITranslations } from '@/src/shared/interfaces/i18n.interface';
 import { Container } from '@/src/features/home/components/container/Container';
 import { Button } from '@/src/shared/components/button/Button';
 import { CustomLink } from '@/src/shared/components/custom-link/CustomLink';
-import { fadeUpMotion } from '@/src/shared/motion/fadeUp.motion';
+import { HeroItem } from '@/src/shared/components/motion/HeroItem';
+import { RiseTitle } from '@/src/shared/components/motion/RiseTitle';
 import { pushDataLayer } from '@/src/shared/helpers/data-layer';
 
 import styles from './landing-hero.module.css';
@@ -18,14 +19,6 @@ type LandingHeroProps = {
   namespace: string;
   demoUrl: string;
   secondaryHref: string;
-};
-
-// Same entrance/exit choreography as the home and product heroes.
-const MOTION = {
-  eyebrow: fadeUpMotion(0.52, 0.15),
-  title: fadeUpMotion(0.53, 0.14),
-  description: fadeUpMotion(0.55, 0.13),
-  actions: fadeUpMotion(0.57, 0.12),
 };
 
 const LandingHero = ({
@@ -53,17 +46,17 @@ const LandingHero = ({
 
       <Container className={styles.container}>
         <div className={styles.content}>
-          <motion.p className={styles.eyebrow} {...MOTION.eyebrow}>
+          <HeroItem as="p" className={styles.eyebrow} order={0}>
             <span className="gl-dot" aria-hidden="true" />
             {t('hero.eyebrow') as string}
-          </motion.p>
-          <motion.h1 className={styles.title} {...MOTION.title}>
+          </HeroItem>
+          <RiseTitle as="h1" className={styles.title} heroOrder={1}>
             {t('hero.title') as string}
-          </motion.h1>
-          <motion.p className={styles.description} {...MOTION.description}>
+          </RiseTitle>
+          <HeroItem as="p" className={styles.description} order={2}>
             {t('hero.description') as string}
-          </motion.p>
-          <motion.div className={styles.actions} {...MOTION.actions}>
+          </HeroItem>
+          <HeroItem className={styles.actions} order={3}>
             <Button
               text={t('hero.primaryCta') as string}
               style="primary"
@@ -76,7 +69,7 @@ const LandingHero = ({
               {t('hero.secondaryCta') as string}
               <FontAwesomeIcon icon={faArrowRightLong} aria-hidden="true" />
             </CustomLink>
-          </motion.div>
+          </HeroItem>
         </div>
       </Container>
     </section>

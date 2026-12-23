@@ -36,7 +36,7 @@ const HeroSection = ({ t, tbot }: HeroSectionProps):JSX.Element => {
       </div>
       <Container className={ styles.heroSection__wrapper } padding='md'>
         <article className={ styles.heroSection__bot }>
-          <WrapperMotion delay={{ enter: 0.52, exit: 0.15 }} immediate>
+          <WrapperMotion heroOrder={0}>
             <BotEmbed t={tbot} />
           </WrapperMotion>
         </article>
@@ -45,8 +45,7 @@ const HeroSection = ({ t, tbot }: HeroSectionProps):JSX.Element => {
               tag='p'
               variant='description_xs'
               className={ styles.heroSection__eyebrow }
-              delay={{ enter: 0.52, exit: 0.15 }}
-              immediate
+              heroOrder={0}
             >
               <span className='gl-dot' aria-hidden='true' />
               {t('hero.eyebrow') as string}
@@ -55,9 +54,8 @@ const HeroSection = ({ t, tbot }: HeroSectionProps):JSX.Element => {
               tag='h1'
               variant='title_small'
               color='secondary'
-              delay={{ enter: 0.53, exit: 0.14 }}
+              heroOrder={0}
               weight='semibold'
-              immediate
             >
               {t('hero.titleLead') as string}<strong className='gl-degradete-text font-semibold'>{t('hero.titleAccent') as string}</strong>
               {/* {t('hero.titleLead') as string}<strong className='gl-degradete-text font-semibold'>{t('hero.titleAccent') as string}</strong>{t('hero.titleTrail') as string} */}
@@ -66,13 +64,12 @@ const HeroSection = ({ t, tbot }: HeroSectionProps):JSX.Element => {
               tag='p'
               variant='subtitle_small'
               color='muted'
-              delay={{ enter: 0.55, exit: 0.13 }}
+              heroOrder={1}
               weight='medium'
-              immediate
             >
               {t('hero.subtitle') as string}
             </Text>
-            <WrapperMotion delay={{ enter: 0.59, exit: 0.11 }} immediate>
+            <WrapperMotion heroOrder={2}>
               <div className={ styles.heroSection__buttons }>
                 <Button
                   text={t('hero.secondaryCta') as string}
