@@ -1,54 +1,51 @@
 import type { JSX } from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowRightLong, faBuilding, faLandmark } from '@fortawesome/free-solid-svg-icons';
 
 import type { ITranslations } from '@/src/shared/interfaces/i18n.interface';
-import { CustomLink } from '@/src/shared/components/custom-link/CustomLink';
-import { SectionHeader } from '@/src/shared/components/section-header/SectionHeader';
-import { StaggerGroup, StaggerItem } from '@/src/shared/components/motion/StaggerGroup';
-import { Spotlight } from '@/src/shared/components/spotlight/Spotlight';
-import { REVEAL } from '@/src/shared/helpers/motion-variants';
-import { Container } from '../container/Container';
+import { RollCard } from '@/src/shared/components/stage/RollCard';
+import { StageHeader } from '@/src/shared/components/stage/StageHeader';
+import { StageSection } from '@/src/shared/components/stage/StageSection';
 
 import styles from './audience-doors.module.css';
 
 type AudienceDoorsProps = { t: ITranslations };
 
-/** The two audiences Humanika serves, each leading to its own hub page. */
+/** Who Humanika works for. The first two have their own page; the others lead
+ *  to the work that proves them. `photo` names the picture and its depth map. */
 const DOORS = [
-  { key: 'business', href: '/empresas', icon: faBuilding },
-  { key: 'public', href: '/entidades-publicas', icon: faLandmark },
+  { key: 'business', href: '/empresas', photo: 'simulacion-y-evaluacion' },
+  { key: 'public', href: '/entidades-publicas', photo: 'totems-con-avatar' },
+  { key: 'education', href: '/casos-de-exito/cundinamarca', photo: 'formacion-institucional' },
+  { key: 'brands', href: '/casos-de-exito', photo: 'atencion-ciudadana-digital' },
 ] as const;
 
 const AudienceDoors = ({ t }: AudienceDoorsProps): JSX.Element => (
-  <div className={styles.section}>
-    <Container padding="xl">
-      <SectionHeader
-        className={styles.header}
-        titleClassName={styles.headerTitle}
-        title={t('doors.title')}
-        description={t('doors.description')}
-      />
-      <StaggerGroup as="ul" className={styles.grid} stagger={REVEAL.stagger} amount={REVEAL.amount}>
-        {DOORS.map((door) => (
-          <StaggerItem as="li" key={door.key} className={styles.item}>
-            <CustomLink to={door.href} className={`${styles.card} gl-gradient-box gl-card`}>
-              <Spotlight size={360} />
-              <span className={styles.icon} aria-hidden="true">
-                <FontAwesomeIcon icon={door.icon} />
-              </span>
-              <h3 className={styles.title}>{t(`doors.items.${door.key}.title`) as string}</h3>
-              <p className={styles.text}>{t(`doors.items.${door.key}.text`) as string}</p>
-              <span className={styles.cta}>
-                {t(`doors.items.${door.key}.cta`) as string}
-                <FontAwesomeIcon icon={faArrowRightLong} aria-hidden="true" />
-              </span>
-            </CustomLink>
-          </StaggerItem>
-        ))}
-      </StaggerGroup>
-    </Container>
-  </div>
+  <StageSection>
+    <StageHeader
+      layout="split"
+      title={t('doors.title') as string}
+      description={t('doors.description') as string}
+    />
+    <ul className={styles.grid}>
+      {DOORS.map((door, index) => (
+        <li key={door.key}>
+          <RollCard
+            href={door.href}
+            image={`/images/products/${door.photo}.webp`}
+            imageAlt={t(`doors.items.${door.key}.alt`) as string}
+            meta={t(`doors.items.${door.key}.meta`) as string}
+            title={t(`doors.items.${door.key}.title`) as string}
+            titleTag="h3"
+            side={index % 2 ? 1 : -1}
+            sizes="(max-width: 767px) 90vw, 40rem"
+            showcase={{
+              depth: `/images/depth/${door.photo}.webp`,
+              description: t(`doors.items.${door.key}.text`) as string,
+            }}
+          />
+        </li>
+      ))}
+    </ul>
+  </StageSection>
 );
 
 export { AudienceDoors };

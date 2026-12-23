@@ -11,6 +11,8 @@ import styles from './process-steps-section.module.css';
 type ProcessStepProps = {
   index: number;
   active: boolean;
+  /** Last step reached: stands out from the ones already done. */
+  isCurrent: boolean;
   icon: IconDefinition;
   label: string;
 };
@@ -105,12 +107,12 @@ const glowVariants: Variants = {
   },
 };
 
-const ProcessStep = ({ index, active, icon, label }: ProcessStepProps) => {
+const ProcessStep = ({ index, active, isCurrent, icon, label }: ProcessStepProps) => {
   const reduce = useReducedMotion();
   const state = reduce || active ? 'active' : 'inactive';
 
   return (
-    <div className={styles.step}>
+    <div className={styles.step} data-current={isCurrent}>
       <div className={styles.circleWrap}>
         <motion.span
           className={styles.halo}

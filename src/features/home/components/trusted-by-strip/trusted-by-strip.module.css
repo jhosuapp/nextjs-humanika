@@ -1,12 +1,7 @@
 @reference "tailwindcss";
 
 .section {
-  @apply items-center gap-8;
-}
-
-/* The Text wrapper spans the full width, so center the label itself. */
-.label {
-  @apply text-center;
+  @apply items-center;
 }
 
 .rows {

@@ -6,13 +6,38 @@
 }
 
 .sticky {
-  @apply relative flex w-full flex-col items-center justify-center gap-2;
+  @apply relative flex w-full flex-col items-center justify-center gap-2 overflow-hidden;
   min-height: calc(100svh - var(--h-header));
   padding: clamp(1rem, 4vw, 3rem) clamp(1rem, 5vw, 4rem);
 }
 
+/* Desktop: the section holds while the scroll walks the four steps. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .wrapper {
+    height: 210svh;
+  }
+
+  .sticky {
+    position: sticky;
+    top: var(--h-header);
+  }
+}
+
+.photo {
+  @apply absolute inset-0;
+}
+
 .image {
-  @apply absolute !w-full !h-full object-cover;
+  @apply !h-full !w-full object-cover;
+}
+
+.title {
+  @apply m-0 text-center font-medium;
+  font-size: var(--section-title-size);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  color: var(--text-secondary);
 }
 
 .card {
@@ -91,6 +116,11 @@
   height: clamp(56px, 9vw, 72px);
   min-width: clamp(56px, 9vw, 72px);
   min-height: clamp(56px, 9vw, 72px);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.step[data-current='true'] .circleWrap {
+  transform: scale(1.18);
 }
 
 .halo {

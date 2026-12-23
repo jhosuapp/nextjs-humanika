@@ -4,8 +4,6 @@ import { Marquee } from '@/src/shared/components/motion/Marquee';
 import type { ITranslations } from '@/src/shared/interfaces/i18n.interface';
 import { homeStaticData } from '@/src/features/home/data/home-content';
 import { Container } from '../container/Container';
-import { Text } from '@/src/shared/components/text/Text';
-import { revealDelay } from '@/src/shared/helpers/motion-variants';
 
 import styles from './trusted-by-strip.module.css';
 import { WrapperMotion } from '@/src/shared/components/wrapper-motion/WrapperMotion';
@@ -21,17 +19,7 @@ const TrustedByStrip = ({ t }: TrustedByStripProps) => {
 
   return (
     <Container className={styles.section} padding="xl" aria-label={label}>
-      <Text
-        tag="p"
-        variant="description_xs"
-        color="primary"
-        weight="semibold"
-        delay={revealDelay(0)}
-        className={styles.label}
-      >
-        {label}
-      </Text>
-      <WrapperMotion delay={revealDelay(1)}>
+      <WrapperMotion>
         <div className={styles.rows}>
           {rows.map((row, rowIndex) => (
             <Marquee

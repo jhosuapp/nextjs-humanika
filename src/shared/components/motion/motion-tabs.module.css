@@ -88,12 +88,17 @@
 }
 
 /* ---------------------------------------------------------------- */
-/* Desktop single shared panel (cross-fade between tabs)            */
+/* Desktop single shared panel (both tabs share the cell in a swap) */
 /* ---------------------------------------------------------------- */
 .panelWrapper {
-  @apply relative w-full overflow-hidden;
+  @apply relative grid w-full overflow-hidden;
 }
 
 .panel {
-  @apply w-full;
+  @apply relative w-full;
+  grid-area: 1 / 1;
+}
+
+.parked {
+  @apply pointer-events-none invisible absolute inset-0;
 }

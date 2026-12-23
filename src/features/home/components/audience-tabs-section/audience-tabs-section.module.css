@@ -1,94 +1,94 @@
 @reference "tailwindcss";
 
-.bg {
-  background: var(--bg-section);
-}
-
-.section {
-  @apply items-center gap-10;
-}
-
-.header {
-  @apply flex max-w-3xl flex-col items-center gap-3 text-center;
-}
-
-.tabsHost {
+.tabs {
   @apply w-full;
 }
 
+/* Tabs line up with the title, on the left axis of the page. */
+@media (min-width: 1024px) {
+  .tabs [role='tablist'] {
+    @apply self-start;
+  }
+}
+
+/* The card stays still on desktop: only what is inside changes with the tab. */
+.panel,
+.frame {
+  --card-border: 1px solid var(--border-subtle);
+}
+
 .panel {
-  @apply grid w-full items-center gap-10 rounded-2xl p-8 grid-cols-1 lg:grid-cols-2 lg:p-12;
+  @apply grid h-full w-full items-stretch gap-6 rounded-3xl p-3 lg:grid-cols-2 lg:gap-4;
 }
 
-.panelText {
-  @apply flex flex-col gap-4;
+@media (max-width: 1023px) {
+  .panel {
+    background: var(--surface-elevated);
+    border: var(--card-border);
+    box-shadow: var(--shadow-card);
+  }
 }
 
+@media (min-width: 1024px) {
+  .frame {
+    @apply rounded-3xl;
+    background: var(--surface-elevated);
+    border: var(--card-border);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+.copy {
+  @apply flex flex-col justify-center gap-4 p-4 lg:gap-5 lg:p-9;
+}
+
+.title {
+  @apply m-0 font-semibold;
+  font-size: clamp(1.3rem, 1.8vw, 1.7rem);
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  color: var(--text-secondary);
+}
+
+.text {
+  @apply m-0 text-base leading-relaxed;
+  text-wrap: pretty;
+  color: var(--text-muted);
+}
+
+/* Small tiles, like the ones of the integrations. */
 .bullets {
-  @apply flex flex-col gap-2;
+  @apply m-0 grid list-none grid-cols-2 gap-2 p-0 lg:gap-3;
 }
 
 .bullet {
-  @apply text-sm relative pl-5;
+  @apply flex items-center rounded-xl p-3 text-sm font-medium leading-snug lg:px-4;
+  min-height: 3.75rem;
+  background: var(--bg-section);
+  color: var(--text-secondary);
+}
+
+.channels {
+  @apply m-0 text-sm leading-relaxed;
   color: var(--text-muted);
 }
 
-.bullet::before {
-  content: "";
-  @apply absolute left-0 h-2 w-2 rounded-full;
-  top: 0.6em;
-  background: var(--primary);
+.channels b {
+  @apply font-semibold;
+  color: var(--text-secondary);
 }
 
-.availability {
-  @apply mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 rounded-xl border px-3.5 py-2.5 text-sm leading-relaxed;
-  color: var(--text-muted);
-  border-color: var(--border-subtle);
-  background: linear-gradient(
-    160deg,
-    rgba(0, 190, 255, 0.08),
-    rgba(23, 241, 209, 0.04)
-  );
+.media {
+  @apply aspect-[16/10] w-full lg:aspect-auto;
 }
 
-.availabilityLabel {
-  @apply inline-flex items-center gap-1.5 font-semibold;
-  color: var(--primary);
+.photo {
+  @apply h-full w-full;
 }
 
-.availabilityLabel::before {
-  content: "";
-  @apply h-1.5 w-1.5 rounded-full;
-  background: var(--primary);
-  box-shadow: var(--shadow-focus-ring);
-}
-
-.panelMedia {
-  @apply relative w-full overflow-hidden rounded-2xl aspect-[16/10] border;
-  border-color: var(--border-subtle);
-  background: linear-gradient(
-    160deg,
-    rgba(0, 190, 255, 0.1),
-    rgba(23, 241, 209, 0.06)
-  );
-  box-shadow: 0 24px 48px -24px rgba(0, 190, 255, 0.25);
-}
-
-.panelMediaImage {
-  @apply absolute inset-0 h-full w-full object-cover;
-  transition: transform 0.6s ease;
-}
-
-.panelMedia:hover .panelMediaImage {
-  transform: scale(1.04);
-}
-
-.panelMediaOverlay {
-  @apply pointer-events-none absolute inset-0;
-  background: linear-gradient(
-    160deg,
-    rgba(0, 190, 255, 0.12),
-    rgba(8, 14, 26, 0.05) 45%,
-    rgba(8, 14, 26, 0.45)
-  );
+@media (min-width: 1024px) {
+  .media {
+    min-height: 31rem;
+  }
 }

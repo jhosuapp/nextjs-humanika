@@ -1,133 +1,85 @@
-import Image from 'next/image';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { useRef, type JSX } from 'react';
 
-import {
-  MotionTabs,
-  type Tab,
-} from '@/src/shared/components/motion/MotionTabs';
 import type { ITranslations } from '@/src/shared/interfaces/i18n.interface';
-import { homeStaticData } from '@/src/features/home/data/home-content';
-import type { AudienceTabStatic } from '@/src/features/home/data/home-content';
+import { homeStaticData, type AudienceTabStatic } from '@/src/features/home/data/home-content';
+import { MotionTabs, type Tab } from '@/src/shared/components/motion/MotionTabs';
+import { SwapBlock, SwapMedia, SwapTitle } from '@/src/shared/components/motion/Swap';
+import { ParallaxImage } from '@/src/shared/components/stage/ParallaxImage';
+import { StageHeader } from '@/src/shared/components/stage/StageHeader';
+import { StageSection } from '@/src/shared/components/stage/StageSection';
 
 import styles from './audience-tabs-section.module.css';
-import { Container } from '../container/Container';
-import { Text } from '@/src/shared/components/text/Text';
-import { WrapperMotion } from '@/src/shared/components/wrapper-motion/WrapperMotion';
-import { revealDelay } from '@/src/shared/helpers/motion-variants';
 
-type Props = { t: ITranslations };
 type TabKey = AudienceTabStatic['key'];
+type PanelProps = { t: ITranslations; tab: AudienceTabStatic };
 
-const AudienceTabsSection = ({ t }: Props) => {
-  const { audience } = homeStaticData;
-
-  const tabs: ReadonlyArray<Tab<TabKey>> = audience.tabs.map((tabItem) => {
-    const bullets = t(`audience.${tabItem.key}.bullets`, { returnObjects: true }) as string[];
-
-    return {
-      key: tabItem.key,
-      label: t(`audience.${tabItem.key}.label`) as string,
-      content: (
-        <article className={`${styles.panel} gl-gradient-box`}>
-          <div className={styles.panelText}>
-            <Text 
-              tag="p" 
-              variant="description_xs" 
-              color="secondary"
-              delay={0.1}
-            >
-              <strong className='gl-degradete-text font-semibold'>{t(`audience.${tabItem.key}.label`)}</strong>
-            </Text>
-            <Text 
-              tag="h3" 
-              variant="subtitle_small" 
-              color="secondary"
-              delay={0.2}
-            >
-              {t(`audience.${tabItem.key}.title`)}
-            </Text>
-            <Text 
-              tag="p" 
-              variant="description" 
-              color="muted"
-              delay={0.3}
-            >
-              {t(`audience.${tabItem.key}.description`)}
-            </Text>
-            <ul className={styles.bullets}>
-              {bullets.map((bullet, index) => (
-                <li key={bullet}>
-                  <WrapperMotion
-                    delay={0.4 + index * 0.1}
-                    classNameSecondary={styles.bullet}
-                  >
-                    {bullet}
-                  </WrapperMotion>
-                </li>
-              ))}
-            </ul>
-            <WrapperMotion delay={0.5}>
-              <p className={styles.availability}>
-                <span className={styles.availabilityLabel}>
-                  {t('audience.availableOn')}
-                </span>{' '}
-                {t(`audience.${tabItem.key}.channels`)}
-              </p>
-            </WrapperMotion>
-          </div>
-          <div className={styles.panelMedia}>
-            <Image
-              src={tabItem.image}
-              alt={t(`audience.${tabItem.key}.label`) as string}
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className={styles.panelMediaImage}
-            />
-            <span className={styles.panelMediaOverlay} aria-hidden="true" />
-          </div>
-        </article>
-      ),
-    };
-  });
+const Panel = ({ t, tab }: PanelProps): JSX.Element => {
+  const copy = `audience.${tab.key}`;
+  const bullets = t(`${copy}.bullets`, { returnObjects: true }) as string[];
 
   return (
-    <section className={ styles.bg }>
-      <Container id="solutions" className={styles.section} aria-labelledby="audience-title" padding='xl'>
-        <div className={styles.header}>
-          <Text
-            tag="p"
-            variant="description_xs"
-            color="primary"
-            weight="semibold"
-            delay={revealDelay(0)}
-          >
-            {t('audience.eyebrow')}
-          </Text>
-          <Text
-            tag="h2"
-            variant="title_small"
-            color="secondary"
-            weight="bold"
-            delay={revealDelay(1)}
-          >
-            <strong className='gl-degradete-text font-bold'>{t('audience.title_strong')}</strong> {t('audience.title')}
-          </Text>
-          <Text
-            tag="p"
-            variant="description"
-            color="muted"
-            delay={revealDelay(2)}
-          >
-            {t('audience.description')}
-          </Text>
-        </div>
-
-        <MotionTabs<TabKey>
-          tabs={tabs}
-          layoutId="audience-tab-indicator"
-          className={styles.tabsHost}
+    <article className={styles.panel}>
+      <div className={styles.copy}>
+        <SwapTitle className={styles.title}>{t(`${copy}.title`) as string}</SwapTitle>
+        <SwapBlock as="p" order={2} className={styles.text}>
+          {t(`${copy}.description`) as string}
+        </SwapBlock>
+        <ul className={styles.bullets}>
+          {bullets.map((bullet, index) => (
+            <SwapBlock as="li" key={bullet} order={3 + index} className={styles.bullet}>
+              {bullet}
+            </SwapBlock>
+          ))}
+        </ul>
+        <SwapBlock as="p" order={3 + bullets.length} className={styles.channels}>
+          <b>{t('audience.availableOn') as string}</b> {t(`${copy}.channels`) as string}
+        </SwapBlock>
+      </div>
+      <SwapMedia className={styles.media}>
+        <ParallaxImage
+          src={tab.image}
+          alt={t(`${copy}.label`) as string}
+          sizes="(max-width: 1023px) 85vw, 38rem"
+          className={styles.photo}
         />
-      </Container>
-    </section>
+      </SwapMedia>
+    </article>
+  );
+};
+
+/** Five areas in tabs. The panel lies back and stands up while it scrolls in. */
+const AudienceTabsSection = ({ t }: { t: ITranslations }): JSX.Element => {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 0.35'] });
+  const rotateX = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [24, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [0.9, 1]);
+
+  const tabs: ReadonlyArray<Tab<TabKey>> = homeStaticData.audience.tabs.map((tab) => ({
+    key: tab.key,
+    label: t(`audience.${tab.key}.label`) as string,
+    content: <Panel t={t} tab={tab} />,
+  }));
+
+  return (
+    <StageSection id="solutions" tone="soft">
+      <StageHeader
+        layout="split"
+        title={`*${t('audience.title_strong')}* ${t('audience.title')}`}
+        description={t('audience.description') as string}
+      />
+      <div ref={ref}>
+        <motion.div style={{ rotateX, scale, transformPerspective: 1400, transformOrigin: '50% 0%' }}>
+          <MotionTabs<TabKey>
+            tabs={tabs}
+            layoutId="audience-tab-indicator"
+            className={styles.tabs}
+            panelClassName={styles.frame}
+          />
+        </motion.div>
+      </div>
+    </StageSection>
   );
 };
 

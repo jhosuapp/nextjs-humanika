@@ -1,64 +1,33 @@
 import Image from 'next/image';
+import type { JSX } from 'react';
 
-import {
-  StaggerGroup,
-  StaggerItem,
-} from '@/src/shared/components/motion/StaggerGroup';
 import type { ITranslations } from '@/src/shared/interfaces/i18n.interface';
 import { homeStaticData } from '@/src/features/home/data/home-content';
-import { Spotlight } from '@/src/shared/components/spotlight/Spotlight';
-import { REVEAL } from '@/src/shared/helpers/motion-variants';
+import { LockItem } from '@/src/shared/components/stage/LockItem';
+import { StageHeader } from '@/src/shared/components/stage/StageHeader';
+import { StageSection } from '@/src/shared/components/stage/StageSection';
 
 import styles from './integrations-grid.module.css';
-import { Container } from '../container/Container';
-import { Text } from '@/src/shared/components/text/Text';
-import { SectionHeader } from '@/src/shared/components/section-header/SectionHeader';
 
-type IntegrationsGridProps = { t: ITranslations };
-
-const IntegrationsGrid = ({ t }: IntegrationsGridProps) => {
-  const { integrations } = homeStaticData;
-
-  return (
-    <section className={styles.section} aria-labelledby="integrations-title">
-      <Container padding='xl'>
-        <SectionHeader
-          className={styles.head}
-          titleClassName={styles.title}
-          descriptionClassName={styles.description}
-          eyebrow={t('integrations.eyebrow')}
-          title={t('integrations.title')}
-          description={t('integrations.description')}
-        />
-
-        <StaggerGroup className={styles.grid} stagger={REVEAL.stagger} amount={REVEAL.amount}>
-          {integrations.logos.map((logo) => (
-            <StaggerItem key={logo.name}>
-              <div className={`${styles.tile} gl-gradient-box`}>
-                <Spotlight size={200} color="rgba(0, 177, 215, 0.14)" />
-                <Image
-                  src={logo.src}
-                  alt={logo.name}
-                  width={48}
-                  height={48}
-                  unoptimized
-                  className={styles.logo}
-                />
-                <Text
-                  tag="p" 
-                  variant="description_small" 
-                  color="muted"
-                  noMotion
-                >
-                  {logo.name}
-                </Text>
-              </div>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
-      </Container>
-    </section>
-  );
-};
+/** Tools it connects to: small tiles that fly in and lock into two rows. */
+const IntegrationsGrid = ({ t }: { t: ITranslations }): JSX.Element => (
+  <StageSection id="integrations" tone="soft">
+    <StageHeader
+      layout="split"
+      title={t('integrations.title') as string}
+      description={t('integrations.description') as string}
+    />
+    <ul className={styles.grid}>
+      {homeStaticData.integrations.logos.map((logo, index) => (
+        <LockItem key={logo.name} index={index} reach={0.6}>
+          <div className={styles.tile}>
+            <Image src={logo.src} alt="" width={48} height={48} unoptimized className={styles.logo} />
+            <p className={styles.name}>{logo.name}</p>
+          </div>
+        </LockItem>
+      ))}
+    </ul>
+  </StageSection>
+);
 
 export { IntegrationsGrid };

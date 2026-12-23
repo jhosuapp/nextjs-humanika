@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion, type Variants } from 'framer-motion';
 import { useEffect, useState, type ReactNode } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChevronDown } from '@fortawesome/free-solid-svg-icons';
@@ -26,10 +26,23 @@ type MotionTabsProps<K extends string> = {
 
 const DESKTOP_QUERY = '(min-width: 1024px)';
 
+/** The panel that leaves stays below the new one while it is covered. */
+const panelVariants: Variants = {
+  hidden: { zIndex: 1 },
+  visible: { zIndex: 1 },
+  exit: { zIndex: 0, transition: { duration: 0 } },
+};
+
+const accordionVariants: Variants = {
+  hidden: { height: 0, opacity: 0 },
+  visible: { height: 'auto', opacity: 1 },
+};
+
 /**
  * Responsive tabs:
  * - Desktop (lg+): a pill tablist on top + a single shared panel that
- *   cross-fades between tabs.
+ *   swaps between tabs. The panels only carry the `hidden` / `visible` / `exit`
+ *   labels: <SwapTitle>, <SwapBlock> and <SwapMedia> inside them do the motion.
  * - Mobile: an accordion — each label is a trigger and its content expands
  *   directly beneath it, so it reads as "this header controls this content".
  *
@@ -126,27 +139,28 @@ const MotionTabs = <K extends string>({
         {isDesktop ? (
           /* Desktop: single shared panel that cross-fades between tabs */
           <div className={cn(styles.panelWrapper, panelClassName)}>
-            <AnimatePresence mode="wait" initial={false}>
+            <AnimatePresence initial={false}>
               <motion.div
                 key={current.key}
                 role="tabpanel"
                 id={`panel-${current.key}`}
                 aria-labelledby={`tab-${current.key}`}
-                initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduce ? { opacity: 0 } : { opacity: 0, y: -12 }}
-                transition={{ duration: DURATION.fast, ease: EASE }}
+                variants={panelVariants}
+                initial="hidden"
+                animate="visible"
+                exit="exit"
                 className={styles.panel}
               >
                 {current.content}
               </motion.div>
             </AnimatePresence>
-            {/* Inactive tabs stay in the HTML (hidden) so search engines and AI
-                answers can read every audience, not just the default one. */}
+            {/* Inactive tabs stay in the HTML so search engines and AI answers can
+                read every audience. They keep their place, unseen, so their
+                pictures are already loaded when the tab opens. */}
             {tabs
               .filter((tab) => tab.key !== current.key)
               .map((tab) => (
-                <div key={tab.key} className={styles.panel} hidden>
+                <div key={tab.key} className={`${styles.panel} ${styles.parked}`} aria-hidden="true" inert>
                   {tab.content}
                 </div>
               ))}
@@ -188,10 +202,8 @@ const MotionTabs = <K extends string>({
                     aria-hidden={!isActive}
                     inert={!isActive}
                     initial={false}
-                    animate={{
-                      height: isActive ? 'auto' : 0,
-                      opacity: isActive ? 1 : 0,
-                    }}
+                    variants={accordionVariants}
+                    animate={isActive ? 'visible' : 'hidden'}
                     transition={{ duration: reduce ? 0 : DURATION.fast, ease: EASE }}
                     className={styles.accPanel}
                   >

@@ -34,7 +34,6 @@
     "playAria": "Reproducir vista previa"
   },
   "audience": {
-    "eyebrow": "Experiencias Humanika",
     "title_strong": "Colaboradores digitales",
     "title": "listos para trabajar.",
     "description": "Diseñados para ayudar a las organizaciones a capacitar, atender, vender y operar mejor.",
@@ -163,8 +162,7 @@
     "cta": "Solicitar propuesta"
   },
   "integrations": {
-    "eyebrow": "Integraciones",
-    "title": "Se integra con las herramientas que su organización ya utiliza.",
+    "title": "Se integra con las *herramientas* que su organización ya utiliza.",
     "description": "Los colaboradores digitales de Humanika pueden conectarse con plataformas de comunicación, gestión documental, CRM y sistemas empresariales para facilitar el acceso al conocimiento y apoyar procesos de negocio.",
     "cta": "Descubrir integraciones"
   },
@@ -210,18 +208,32 @@
     }
   },
   "doors": {
-    "title": "Soluciones para empresas y para el sector público",
+    "title": "Soluciones para *empresas* y para el *sector público*",
     "description": "Elija su punto de partida y conozca las soluciones pensadas para su tipo de organización.",
     "items": {
       "business": {
         "title": "Empresas",
+        "meta": "Formación • Servicio • Ventas • Operaciones",
         "text": "Colaboradores digitales para formación, conocimiento, servicio, ventas, operaciones y marketing, conectados a sus sistemas.",
-        "cta": "Ver soluciones para empresas"
+        "alt": "Colaboradora conversando con un agente de IA de Humanika en una oficina"
       },
       "public": {
         "title": "Entidades públicas",
+        "meta": "Atención ciudadana • PQRSD • Trámites",
         "text": "Agentes para atención ciudadana, PQRSD, trámites, contratación pública y proyectos MGA, con información autorizada y revisión humana.",
-        "cta": "Ver soluciones para entidades"
+        "alt": "Ciudadana atendida por un agente de IA en el tótem de una entidad pública"
+      },
+      "education": {
+        "title": "Universidades",
+        "meta": "Admisiones • WhatsApp • CRM",
+        "text": "Acompañamiento a cada aspirante por WhatsApp, con CRM y calificación de interesados, como en la campaña de posgrados de la Universidad de Cundinamarca.",
+        "alt": "Persona tomando notas con la ayuda de un agente de IA de Humanika"
+      },
+      "brands": {
+        "title": "Marcas de consumo",
+        "meta": "Fidelización • Promociones • WhatsApp",
+        "text": "Promociones y fidelización por WhatsApp con facturas, códigos, trivias y premios, como en las campañas de Águila, Corona y PepsiCo.",
+        "alt": "Consumidora participando en una promoción por WhatsApp desde su celular"
       }
     }
   }

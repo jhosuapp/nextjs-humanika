@@ -33,7 +33,6 @@
     "playAria": "Play preview"
   },
   "audience": {
-    "eyebrow": "Humanika experiences",
     "title_strong": "AI ready",
     "title": "to operate.",
     "description": "Designed to help organizations train, serve, sell and operate better.",
@@ -115,7 +114,8 @@
       "operate": {
         "label": "Operate and support"
       }
-    }
+    },
+    "description": "Every organization is different. We start by understanding your goals, processes and existing knowledge, and design digital collaborators around real needs."
   },
   "stats": {
     "eyebrow": "Track record and results",
@@ -203,18 +203,32 @@
     }
   },
   "doors": {
-    "title": "Solutions for businesses and the public sector",
+    "title": "Solutions for *businesses* and the *public sector*",
     "description": "Choose your starting point and explore the solutions designed for your type of organization.",
     "items": {
       "business": {
         "title": "Businesses",
+        "meta": "Training • Service • Sales • Operations",
         "text": "Digital collaborators for training, knowledge, service, sales, operations and marketing, connected to your systems.",
-        "cta": "See business solutions"
+        "alt": "Employee talking with a Humanika AI agent at the office"
       },
       "public": {
         "title": "Public institutions",
+        "meta": "Citizen service • Requests • Procedures",
         "text": "Agents for citizen services, requests, procedures, public procurement and MGA projects, with approved information and human review.",
-        "cta": "See public sector solutions"
+        "alt": "Citizen served by an AI agent on a kiosk at a public entity"
+      },
+      "education": {
+        "title": "Universities",
+        "meta": "Admissions • WhatsApp • CRM",
+        "text": "Support for every applicant on WhatsApp, with CRM and lead scoring, as in the graduate admissions campaign of Universidad de Cundinamarca.",
+        "alt": "Person taking notes with the help of a Humanika AI agent"
+      },
+      "brands": {
+        "title": "Consumer brands",
+        "meta": "Loyalty • Promotions • WhatsApp",
+        "text": "Promotions and loyalty on WhatsApp with receipts, codes, trivia and prizes, as in the campaigns for Águila, Corona and PepsiCo.",
+        "alt": "Consumer taking part in a WhatsApp promotion from her phone"
       }
     }
   }

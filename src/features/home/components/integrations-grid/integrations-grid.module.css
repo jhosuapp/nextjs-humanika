@@ -1,54 +1,29 @@
 @reference "tailwindcss";
 
-.section {
-  @apply w-full;
-  background: var(--bg-section);
-}
-
-.head {
-  @apply mx-auto flex max-w-3xl flex-col items-center justify-center gap-4 text-center;
-}
-
-.title {
-  @apply tracking-tight;
-}
-
-.description {
-  @apply max-w-xl mx-auto;
-}
-
 .grid {
-  @apply mt-12 grid w-full gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4;
+  @apply m-0 grid list-none grid-cols-3 gap-3 p-0 sm:grid-cols-4 lg:grid-cols-6 lg:gap-4;
+  perspective: 1200px;
 }
 
 .tile {
-  @apply relative flex aspect-square flex-col items-center justify-center text-center gap-3 overflow-hidden rounded-2xl p-6;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.tile:hover {
-  @apply -translate-y-1;
-  box-shadow: var(--shadow-floating);
+  @apply flex h-full flex-col items-center justify-center gap-3 rounded-2xl p-3 text-center;
+  min-height: clamp(7.5rem, 12vw, 10rem);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
 }
 
 .logo {
-  @apply relative z-10 h-9 w-9 lg:h-12 lg:w-12 object-contain;
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  @apply h-9 w-9 object-contain lg:h-12 lg:w-12;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .tile:hover .logo {
-  @apply scale-110;
+  transform: scale(1.12);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .tile,
-  .logo {
-    transition: none;
-  }
-
-  .tile:hover {
-    transform: none;
-  }
+.name {
+  @apply m-0 text-xs leading-snug lg:text-sm;
+  text-wrap: balance;
+  color: var(--text-muted);
 }
