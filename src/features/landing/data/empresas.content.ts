@@ -30,6 +30,16 @@ const empresasStaticData: LandingStaticData = {
       ],
     },
     { id: "connections", kind: "groups", groups: 2 },
+    {
+      id: "cases",
+      kind: "cases",
+      cases: [
+        { slug: "aguila", photo: "telefonia-ia-bidireccional" },
+        { slug: "corona", photo: "atencion-ciudadana-digital" },
+        { slug: "pepsico", photo: "ensenanza-de-idiomas" },
+      ],
+    },
+    { id: "faqs", kind: "faq" },
   ],
 };
 

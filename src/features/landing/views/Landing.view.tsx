@@ -3,6 +3,7 @@ import type { JSX } from 'react';
 import type { ITranslations } from '@/src/shared/interfaces/i18n.interface';
 import type { LandingSection, LandingStaticData } from '@/src/features/landing/types/landing.types';
 import { buildDemoWhatsappUrl } from '@/src/features/products/helpers/build-demo-whatsapp-url';
+import { FaqColumns, type Faq } from '@/src/shared/components/faq/FaqColumns';
 import { MainContent } from '@/src/shared/components/main-content/MainContent';
 import { BigGroups, type Group } from '@/src/shared/components/stage/BigGroups';
 import { PieceCards, type PieceCard } from '@/src/shared/components/stage/PieceCards';
@@ -10,6 +11,8 @@ import { StageCta } from '@/src/shared/components/stage/StageCta';
 import { StageHeader } from '@/src/shared/components/stage/StageHeader';
 import { StageSection } from '@/src/shared/components/stage/StageSection';
 
+import type { CaseCopy } from '../components/landing-cases/CaseSpotlight';
+import { LandingCases } from '../components/landing-cases/LandingCases';
 import { LandingHero } from '../components/landing-hero/LandingHero';
 
 type LandingViewProps = {
@@ -23,6 +26,11 @@ const SectionBody = ({ t, section }: SectionBodyProps): JSX.Element => {
   const read = (key: string) => t(`sections.${section.id}.${key}`, { returnObjects: true });
 
   if (section.kind === 'groups') return <BigGroups groups={read('groups') as Group[]} />;
+
+  if (section.kind === 'cases') {
+    return <LandingCases cases={section.cases} copy={read('items') as CaseCopy[]} />;
+  }
+  if (section.kind === 'faq') return <FaqColumns items={read('items') as Faq[]} />;
 
   const items = read('items') as Omit<PieceCard, 'icon'>[];
   return (

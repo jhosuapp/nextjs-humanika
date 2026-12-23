@@ -38,6 +38,12 @@ const entidadesPublicasStaticData: LandingStaticData = {
       kind: "cards",
       icons: [faShieldHalved, faUserCheck, faClipboardCheck, faWhatsapp],
     },
+    {
+      id: "cases",
+      kind: "cases",
+      cases: [{ slug: "cundinamarca", photo: "formacion-institucional" }],
+    },
+    { id: "faqs", kind: "faq" },
   ],
 };
 

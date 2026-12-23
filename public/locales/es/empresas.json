@@ -71,6 +71,66 @@
           ]
         }
       ]
+    },
+    "cases": {
+      "title": "Marcas que ya *conversan* con sus clientes",
+      "description": "Tres campañas en WhatsApp en las que participó 150 Por Ciento, la empresa detrás de Humanika.",
+      "items": [
+        {
+          "title": "Cerveza Águila",
+          "meta": "Fidelización • WhatsApp",
+          "text": "Antes y durante el Mundial, los hinchas enviaban su factura, respondían trivias y recibían premios en una sola conversación. La campaña generó millones de interacciones.",
+          "alt": "Hombre sonriente conversa por celular mientras desayuna en su casa"
+        },
+        {
+          "title": "Corona México",
+          "meta": "Promociones • WhatsApp",
+          "text": "Cada corcholata traía un código único que se registraba por WhatsApp. El sistema validaba la participación y entregaba premios según la ubicación de cada persona.",
+          "alt": "Mujer joven sonríe mientras escribe en su celular en una plaza"
+        },
+        {
+          "title": "PepsiCo Colombia",
+          "meta": "Juegos • WhatsApp",
+          "text": "Margarita y De Todito enfrentaron dos sabores de edición limitada en la Copa de Sabores: juegos por WhatsApp que también mostraron qué prefiere el público.",
+          "alt": "Joven con audífonos y celular conversa con un agente de IA en una estación"
+        }
+      ]
+    },
+    "faqs": {
+      "title": "Preguntas sobre *automatización con IA*",
+      "description": "Lo que las empresas nos preguntan antes de poner en marcha su primer agente.",
+      "items": [
+        {
+          "id": "que-es",
+          "question": "¿Qué es la automatización con IA para empresas?",
+          "answer": "Es usar agentes de inteligencia artificial para tareas que hoy ocupan a su equipo: responder consultas, buscar información, registrar datos en un CRM o preparar un documento. A diferencia de una automatización de reglas fijas, el agente entiende lo que la persona escribe con sus propias palabras y pasa el caso a su equipo cuando hace falta."
+        },
+        {
+          "id": "por-donde-empezar",
+          "question": "¿Por qué proceso conviene empezar?",
+          "answer": "Por uno que se repita mucho, que ya tenga la información escrita y cuyo resultado se pueda medir. Por ejemplo, las preguntas de clientes por WhatsApp, la inducción de personal nuevo o las consultas sobre políticas internas. Con ese caso hacemos un piloto, medimos y después ampliamos a otras áreas."
+        },
+        {
+          "id": "herramientas",
+          "question": "¿Con qué herramientas se conecta?",
+          "answer": "Con HubSpot, Moodle, Google Drive, Microsoft 365, SharePoint, Google Ads, Meta Ads y Google Analytics 4, y con otros sistemas por medio de su API. Atiende por chat web, WhatsApp Business, Microsoft Teams y voz. Las integraciones disponibles se confirman en cada proyecto."
+        },
+        {
+          "id": "escalamiento",
+          "question": "¿Qué pasa si el agente no puede resolver un caso?",
+          "answer": "Lo pasa a una persona. Usted define en qué situaciones debe hacerlo, y la conversación queda registrada para que su equipo la revise y continúe la atención."
+        },
+        {
+          "id": "control",
+          "question": "¿Quién controla lo que el agente puede hacer y consultar?",
+          "answer": "Su empresa. Usted decide qué documentos y sistemas usa el agente, y asigna roles para configurar, operar, supervisar o solo consultar. La plataforma registra cada operación, así que se puede revisar qué pasó y cuándo."
+        },
+        {
+          "id": "medicion",
+          "question": "¿Cómo se mide si está funcionando?",
+          "answer": "Un panel muestra las conversaciones por canal, los casos resueltos y los que pasaron a una persona, el desempeño de cada agente y el uso y costo de los modelos de IA. Con esos datos se decide qué ajustar y a qué área ampliar."
+        }
+      ]
     }
   },
   "cta": {

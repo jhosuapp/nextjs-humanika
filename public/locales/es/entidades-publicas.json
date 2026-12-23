@@ -64,6 +64,60 @@
           "text": "WhatsApp, chat web, líneas telefónicas y tótems en las sedes, con derivación a un operador cuando hace falta."
         }
       ]
+    },
+    "cases": {
+      "title": "Un caso en la *educación pública*",
+      "description": "Trabajo de 150 Por Ciento, la empresa detrás de Humanika, con una universidad pública.",
+      "items": [
+        {
+          "title": "Universidad de Cundinamarca: *cifras récord* de inscritos en posgrados",
+          "meta": "Admisiones • WhatsApp • CRM",
+          "text": "Para sus campañas de posgrados de 2025-2 y 2026-1, la universidad acompañó a cada aspirante por WhatsApp, desde la primera pregunta hasta la inscripción.",
+          "alt": "Una servidora pública toma notas junto a un agente de IA en una sesión de formación",
+          "points": [
+            "WhatsApp como canal principal de seguimiento",
+            "Calificación de interesados según programa e intención",
+            "CRM para ordenar cada conversación y priorizar"
+          ],
+          "cta": "Ver el caso"
+        }
+      ]
+    },
+    "faqs": {
+      "title": "Preguntas sobre *IA en el sector público*",
+      "description": "Lo que las entidades nos preguntan antes de implementar un agente.",
+      "items": [
+        {
+          "id": "usos",
+          "question": "¿Para qué sirve la inteligencia artificial en una entidad pública?",
+          "answer": "Para atender a la ciudadanía por chat, WhatsApp o voz, radicar y hacer seguimiento a las PQRSD, revisar los soportes de un trámite, consultar normativa interna y apoyar la contratación y los proyectos de inversión. Humanika tiene 18 soluciones que se pueden implementar por separado."
+        },
+        {
+          "id": "decisiones",
+          "question": "¿El agente toma decisiones en nombre de la entidad?",
+          "answer": "No. El agente recibe, ordena, resume y sugiere. Las decisiones siguen en manos de los funcionarios, que revisan, aprueban y atienden los casos que lo requieren."
+        },
+        {
+          "id": "fuentes",
+          "question": "¿De dónde saca el agente sus respuestas?",
+          "answer": "De las fuentes que la entidad autoriza: manuales, normativa, procedimientos e información de sus trámites. Si una consulta necesita atención humana, pasa la conversación a un operador."
+        },
+        {
+          "id": "pqrsd",
+          "question": "¿Cómo ayuda con las PQRSD?",
+          "answer": "Recibe la solicitud, la radica, la clasifica por tipo y tema y la asigna a la dependencia responsable. También avisa de los vencimientos y permite seguir cada caso hasta su cierre."
+        },
+        {
+          "id": "contratacion",
+          "question": "¿Sirve para contratación pública y proyectos MGA?",
+          "answer": "Sí. En contratación, ayuda a revisar estudios previos y pliegos, arma la matriz de requisitos e indica en qué documento está cada dato. En inversión pública, apoya la formulación y revisión de proyectos con la metodología MGA y señala qué metas del plan de desarrollo aún no tienen proyectos."
+        },
+        {
+          "id": "trazabilidad",
+          "question": "¿Queda registro de lo que hace el agente?",
+          "answer": "Sí. Cada conversación, operación y documento queda registrado, de modo que la entidad puede auditar qué se hizo, cuándo y con qué información."
+        }
+      ]
     }
   },
   "cta": {

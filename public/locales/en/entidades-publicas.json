@@ -64,6 +64,60 @@
           "text": "WhatsApp, web chat, phone lines and on-site kiosks, with handoff to an operator when needed."
         }
       ]
+    },
+    "cases": {
+      "title": "A case in *public education*",
+      "description": "Work by 150 Por Ciento, the company behind Humanika, with a public university.",
+      "items": [
+        {
+          "title": "Universidad de Cundinamarca: *record* graduate enrollment",
+          "meta": "Admissions • WhatsApp • CRM",
+          "text": "For its 2025-2 and 2026-1 graduate campaigns, the university supported each applicant on WhatsApp, from the first question to enrollment.",
+          "alt": "A public servant takes notes next to an AI agent during a training session",
+          "points": [
+            "WhatsApp as the main follow-up channel",
+            "Applicants qualified by program and intent",
+            "A CRM to organize and prioritize every conversation"
+          ],
+          "cta": "See the case"
+        }
+      ]
+    },
+    "faqs": {
+      "title": "Questions about *AI in the public sector*",
+      "description": "What public entities ask us before implementing an agent.",
+      "items": [
+        {
+          "id": "usos",
+          "question": "What can artificial intelligence do for a public entity?",
+          "answer": "Serve citizens by chat, WhatsApp or voice, register and follow up on petitions and complaints (PQRSD), check the documents of a procedure, look up internal regulations, and support procurement and investment projects. Humanika has 18 solutions that can be implemented separately."
+        },
+        {
+          "id": "decisiones",
+          "question": "Does the agent make decisions on behalf of the entity?",
+          "answer": "No. The agent receives, organizes, summarizes and suggests. Decisions stay with public servants, who review, approve and handle the cases that need them."
+        },
+        {
+          "id": "fuentes",
+          "question": "Where do the agent's answers come from?",
+          "answer": "From the sources the entity authorizes: manuals, regulations, procedures and information about its services. If a question needs a person, the agent transfers the conversation to an operator."
+        },
+        {
+          "id": "pqrsd",
+          "question": "How does it help with petitions and complaints (PQRSD)?",
+          "answer": "It receives the request, registers it, classifies it by type and topic, and assigns it to the responsible department. It also warns about deadlines and lets you follow each case until it is closed."
+        },
+        {
+          "id": "contratacion",
+          "question": "Does it work for public procurement and MGA projects?",
+          "answer": "Yes. In procurement, it helps review preliminary studies and tender documents, builds the requirements matrix and shows which document each fact comes from. In public investment, it supports drafting and reviewing projects under the MGA methodology and points out development plan goals that still have no projects."
+        },
+        {
+          "id": "trazabilidad",
+          "question": "Is there a record of what the agent does?",
+          "answer": "Yes. Every conversation, operation and document is logged, so the entity can audit what was done, when and with what information."
+        }
+      ]
     }
   },
   "cta": {

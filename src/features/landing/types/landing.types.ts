@@ -25,7 +25,26 @@ type LandingGroupsSection = {
   groups: number;
 };
 
-type LandingSection = LandingCardsSection | LandingGroupsSection;
+/** Real cases with a link; the copy has one item per case. With a single one
+ *  it is shown large, with its key points. */
+type LandingCasesSection = {
+  id: string;
+  kind: "cases";
+  /** `photo`: file of /images/products (and of its depth map). */
+  cases: { slug: string; photo: string }[];
+};
+
+/** Questions of `sections.<id>.items`; the page also emits them as FAQPage. */
+type LandingFaqSection = {
+  id: string;
+  kind: "faq";
+};
+
+type LandingSection =
+  | LandingCardsSection
+  | LandingGroupsSection
+  | LandingCasesSection
+  | LandingFaqSection;
 
 type LandingStaticData = {
   /** i18n namespace and URL segment ("/<namespace>"). */
@@ -39,6 +58,8 @@ type LandingStaticData = {
 
 export type {
   LandingCardsSection,
+  LandingCasesSection,
+  LandingFaqSection,
   LandingGroupsSection,
   LandingSection,
   LandingStaticData,

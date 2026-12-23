@@ -5,7 +5,7 @@ import type { JSX } from 'react';
 
 import { DURATION, EASE, EASE_ENTER } from '@/src/shared/helpers/motion-variants';
 
-import styles from './faq-section.module.css';
+import styles from './faq.module.css';
 
 type FaqItemProps = {
   id: string;

@@ -71,6 +71,66 @@
           ]
         }
       ]
+    },
+    "cases": {
+      "title": "Brands that already *talk* with their customers",
+      "description": "Three WhatsApp campaigns that 150 Por Ciento, the company behind Humanika, took part in.",
+      "items": [
+        {
+          "title": "Cerveza Águila",
+          "meta": "Loyalty • WhatsApp",
+          "text": "Before and during the World Cup, fans sent their receipt, answered trivia and received prizes in a single conversation. The campaign generated millions of interactions.",
+          "alt": "Smiling man talks on his phone while having breakfast at home"
+        },
+        {
+          "title": "Corona México",
+          "meta": "Promotions • WhatsApp",
+          "text": "Each bottle cap carried a unique code to register on WhatsApp. The system validated every entry and delivered prizes based on each person's location.",
+          "alt": "Young woman smiles while typing on her phone in a square"
+        },
+        {
+          "title": "PepsiCo Colombia",
+          "meta": "Games • WhatsApp",
+          "text": "Margarita and De Todito put two limited-edition flavors head to head in the Copa de Sabores: WhatsApp games that also showed what people prefer.",
+          "alt": "Young woman with earphones and a phone talks to an AI agent at a station"
+        }
+      ]
+    },
+    "faqs": {
+      "title": "Questions about *AI automation*",
+      "description": "What companies ask us before launching their first agent.",
+      "items": [
+        {
+          "id": "que-es",
+          "question": "What is AI automation for companies?",
+          "answer": "It means using artificial intelligence agents for tasks that take up your team's time today: answering questions, finding information, logging data in a CRM or preparing a document. Unlike fixed-rule automation, the agent understands what people write in their own words and hands the case to your team when needed."
+        },
+        {
+          "id": "por-donde-empezar",
+          "question": "Which process should we start with?",
+          "answer": "One that repeats often, already has its information written down and has a result you can measure. For example, customer questions on WhatsApp, onboarding new staff or questions about internal policies. We run a pilot with that case, measure it and then expand to other areas."
+        },
+        {
+          "id": "herramientas",
+          "question": "Which tools does it connect to?",
+          "answer": "HubSpot, Moodle, Google Drive, Microsoft 365, SharePoint, Google Ads, Meta Ads and Google Analytics 4, plus other systems through their API. It works on web chat, WhatsApp Business, Microsoft Teams and voice. Available integrations are confirmed for each project."
+        },
+        {
+          "id": "escalamiento",
+          "question": "What happens if the agent can't resolve a case?",
+          "answer": "It hands it to a person. You define when that should happen, and the conversation is logged so your team can review it and continue."
+        },
+        {
+          "id": "control",
+          "question": "Who controls what the agent can do and access?",
+          "answer": "Your company. You decide which documents and systems the agent uses, and assign roles to configure, operate, supervise or only view. The platform logs every operation, so you can check what happened and when."
+        },
+        {
+          "id": "medicion",
+          "question": "How do we know if it is working?",
+          "answer": "A dashboard shows conversations by channel, cases resolved and cases handed to a person, the performance of each agent, and the usage and cost of the AI models. That data tells you what to adjust and where to expand."
+        }
+      ]
     }
   },
   "cta": {

@@ -87,6 +87,11 @@ describe("landing pages: data ↔ copy", () => {
           if (section.kind === "cards") {
             expect(block.items).toHaveLength(section.icons.length);
             if (section.links) expect(section.links).toHaveLength(section.icons.length);
+          } else if (section.kind === "cases") {
+            expect(block.items).toHaveLength(section.cases.length);
+          } else if (section.kind === "faq") {
+            const ids = block.items.map((item: { id: string }) => item.id);
+            expect(new Set(ids).size).toBe(ids.length);
           } else {
             expect(block.groups).toHaveLength(section.groups);
           }

@@ -1,0 +1,87 @@
+@reference "tailwindcss";
+
+.grid {
+  @apply m-0 grid list-none gap-x-6 gap-y-12 p-0 md:grid-cols-3 lg:gap-x-8;
+  --card-ratio: 20 / 13;
+  --photo-ratio: 1.5385;
+}
+
+.spotlight {
+  @apply grid rounded-3xl p-3 no-underline lg:grid-cols-2;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  color: var(--text-secondary);
+}
+
+.spotlight:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+.media {
+  @apply relative block overflow-hidden rounded-2xl;
+  aspect-ratio: 16 / 10;
+}
+
+@media (min-width: 1024px) {
+  .media {
+    aspect-ratio: auto;
+    min-height: 28rem;
+  }
+}
+
+.photo {
+  @apply object-cover;
+}
+
+.copy {
+  @apply flex flex-col justify-center gap-4 p-4 pt-7 lg:p-12;
+}
+
+.meta {
+  @apply m-0 text-xs font-medium uppercase;
+  letter-spacing: 0.02em;
+}
+
+.title {
+  @apply m-0 font-medium;
+  font-size: clamp(1.4rem, 1.9vw, 1.85rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.text {
+  @apply m-0 text-base leading-relaxed;
+  text-wrap: pretty;
+  color: var(--text-muted);
+}
+
+.points {
+  @apply m-0 flex list-none flex-col gap-2.5 p-0 text-base;
+}
+
+.points li {
+  @apply flex items-baseline gap-3;
+}
+
+.points svg {
+  @apply shrink-0 text-sm;
+  color: var(--primary);
+}
+
+.more {
+  @apply mt-2 inline-flex items-center gap-3 text-base font-semibold;
+}
+
+.more svg {
+  color: var(--primary);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .spotlight:hover .more svg {
+    transform: translateX(8px);
+  }
+}
