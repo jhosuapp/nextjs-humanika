@@ -1,11 +1,12 @@
 {
   "seo": {
-    "title": "Agentes de IA para empresas | Humanika",
-    "description": "Colaboradores digitales de IA para empresas: formación, conocimiento, servicio, ventas y operaciones, conectados a sus sistemas y con revisión humana."
+    "title": "Automatización con IA para empresas y equipos | Humanika",
+    "description": "Automatización con IA para empresas: agentes digitales para formación, conocimiento, servicio, ventas y operaciones, conectados a sus sistemas."
   },
   "hero": {
     "eyebrow": "Empresas",
-    "title": "Colaboradores digitales que trabajan junto a sus equipos",
+    "title": "Automatización con IA para empresas, junto a sus equipos",
+    "titleAccent": "junto a sus equipos",
     "description": "Humanika diseña agentes de IA que forman, responden, venden y operan con el conocimiento y los sistemas de su empresa. Usted define las reglas; el agente las aplica y pasa el caso a una persona cuando hace falta.",
     "primaryCta": "Solicitar una demostración",
     "secondaryCta": "Conocer la plataforma"
@@ -13,8 +14,7 @@
   "moreLabel": "Ver solución",
   "sections": {
     "areas": {
-      "eyebrow": "Áreas",
-      "title": "Un colaborador digital para cada área",
+      "title": "Un *colaborador digital* para cada área",
       "description": "Empiece por el proceso que más le importa y amplíe a otras áreas con la misma plataforma.",
       "items": [
         {
@@ -44,8 +44,7 @@
       ]
     },
     "connections": {
-      "eyebrow": "Integraciones",
-      "title": "Conectado a las herramientas de su equipo",
+      "title": "Conectado a las *herramientas* de su equipo",
       "description": "Las integraciones disponibles se confirman en cada proyecto.",
       "groups": [
         {
@@ -75,7 +74,6 @@
     }
   },
   "cta": {
-    "eyebrow": "Demostración",
     "title": "Pruebe un colaborador digital con un caso de su empresa",
     "description": "Cuéntenos qué proceso quiere mejorar y le mostramos cómo funcionaría con su información y sus canales.",
     "button": "Solicitar una demostración",

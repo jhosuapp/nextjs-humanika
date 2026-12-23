@@ -5,6 +5,7 @@ import {
   faFileContract,
   faFileLines,
   faGraduationCap,
+  faLandmark,
   faPeopleGroup,
   faShieldHalved,
   faUserCheck,
@@ -17,6 +18,7 @@ import type { LandingStaticData } from "@/src/features/landing/types/landing.typ
 const entidadesPublicasStaticData: LandingStaticData = {
   namespace: "entidades-publicas",
   secondaryHref: "/productos",
+  icon: faLandmark,
   sections: [
     {
       id: "families",

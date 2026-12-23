@@ -32,6 +32,8 @@ type LandingStaticData = {
   namespace: string;
   /** Secondary hero link (e.g. "/productos"). */
   secondaryHref: string;
+  /** Icon on top of the hero stack (audience pages). */
+  icon?: IconDefinition;
   sections: LandingSection[];
 };
 

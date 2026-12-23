@@ -5,7 +5,8 @@
   },
   "hero": {
     "eyebrow": "Public sector",
-    "title": "Artificial intelligence serving citizens and your teams",
+    "title": "Artificial intelligence for public institutions, at the service of citizens",
+    "titleAccent": "at the service of citizens",
     "description": "Humanika helps city halls, regional governments and state agencies serve people better, process procedures with less rework and decide with information. Each agent uses the institution's approved information and leaves decisions to its staff.",
     "primaryCta": "Request a demo",
     "secondaryCta": "See all 18 solutions"
@@ -13,8 +14,7 @@
   "moreLabel": "See solutions",
   "sections": {
     "families": {
-      "eyebrow": "Solutions",
-      "title": "Agents for every area of public management",
+      "title": "Agents for every area of *public management*",
       "description": "Six solution families you can implement separately or combine based on your institution's priorities.",
       "items": [
         {
@@ -44,8 +44,7 @@
       ]
     },
     "principles": {
-      "eyebrow": "How we work",
-      "title": "Trustworthy AI for the public sector",
+      "title": "Trustworthy AI for the *public sector*",
       "description": "Four principles we apply in every implementation.",
       "items": [
         {
@@ -68,7 +67,6 @@
     }
   },
   "cta": {
-    "eyebrow": "Demo",
     "title": "See how it would work at your institution",
     "description": "Tell us which procedure or service you want to improve and we'll show you an agent configured with a real case from your institution.",
     "button": "Request a demo",

@@ -1,5 +1,6 @@
 import {
   faBookOpen,
+  faBuilding,
   faChartColumn,
   faGears,
   faGraduationCap,
@@ -13,6 +14,7 @@ import type { LandingStaticData } from "@/src/features/landing/types/landing.typ
 const empresasStaticData: LandingStaticData = {
   namespace: "empresas",
   secondaryHref: "/plataforma",
+  icon: faBuilding,
   sections: [
     {
       id: "areas",

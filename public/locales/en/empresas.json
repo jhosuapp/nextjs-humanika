@@ -1,11 +1,12 @@
 {
   "seo": {
-    "title": "AI agents for business | Humanika",
+    "title": "AI automation for businesses and teams | Humanika",
     "description": "AI digital collaborators for business: training, knowledge, service, sales and operations, connected to your systems and with human review."
   },
   "hero": {
     "eyebrow": "Business",
-    "title": "Digital collaborators that work alongside your teams",
+    "title": "AI automation for businesses, alongside your teams",
+    "titleAccent": "alongside your teams",
     "description": "Humanika designs AI agents that train, answer, sell and operate with your company's knowledge and systems. You set the rules; the agent applies them and hands the case to a person when needed.",
     "primaryCta": "Request a demo",
     "secondaryCta": "Explore the platform"
@@ -13,8 +14,7 @@
   "moreLabel": "See solution",
   "sections": {
     "areas": {
-      "eyebrow": "Areas",
-      "title": "A digital collaborator for every area",
+      "title": "A *digital collaborator* for every area",
       "description": "Start with the process that matters most and expand to other areas on the same platform.",
       "items": [
         {
@@ -44,8 +44,7 @@
       ]
     },
     "connections": {
-      "eyebrow": "Integrations",
-      "title": "Connected to your team's tools",
+      "title": "Connected to your team's *tools*",
       "description": "Available integrations are confirmed for each project.",
       "groups": [
         {
@@ -75,7 +74,6 @@
     }
   },
   "cta": {
-    "eyebrow": "Demo",
     "title": "Try a digital collaborator with a case from your company",
     "description": "Tell us which process you want to improve and we'll show you how it would work with your information and channels.",
     "button": "Request a demo",

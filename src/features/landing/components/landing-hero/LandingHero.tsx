@@ -1,16 +1,13 @@
-import type { JSX } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowRightLong } from '@fortawesome/free-solid-svg-icons';
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
+import { useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { useRef, type JSX } from 'react';
 
 import type { ITranslations } from '@/src/shared/interfaces/i18n.interface';
-import { Container } from '@/src/features/home/components/container/Container';
-import { Button } from '@/src/shared/components/button/Button';
-import { CustomLink } from '@/src/shared/components/custom-link/CustomLink';
 import { HeroItem } from '@/src/shared/components/motion/HeroItem';
-import { RiseTitle } from '@/src/shared/components/motion/RiseTitle';
-import { pushDataLayer } from '@/src/shared/helpers/data-layer';
+import { HumanikaBackdrop } from '@/src/shared/components/stage/HumanikaBackdrop';
+import { IsoTile } from '@/src/shared/components/stage/IsoTile';
+import { SplitTitle } from '@/src/shared/components/stage/SplitTitle';
+import { StageActions } from '@/src/shared/components/stage/StageActions';
 
 import styles from './landing-hero.module.css';
 
@@ -19,59 +16,34 @@ type LandingHeroProps = {
   namespace: string;
   demoUrl: string;
   secondaryHref: string;
+  icon: IconDefinition;
 };
 
-const LandingHero = ({
-  t,
-  namespace,
-  demoUrl,
-  secondaryHref,
-}: LandingHeroProps): JSX.Element => {
+/** Hero of an audience page: the stack of its door in the home, now large. Its
+ *  plates keep lifting while the hero scrolls away. */
+const LandingHero = ({ t, namespace, demoUrl, secondaryHref, icon }: LandingHeroProps): JSX.Element => {
+  const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const lift = useTransform(scrollYProgress, [0, 0.8], reduce ? [0.7, 0.7] : [0.7, 1.5], { clamp: true });
 
   return (
-    <section className={styles.hero}>
-      <div className={styles.orbs} aria-hidden="true">
-        <motion.span
-          className={`${styles.orb} ${styles.orbCyan}`}
-          animate={reduce ? undefined : { x: [0, 24, 0], y: [0, -16, 0] }}
-          transition={{ duration: 14, ease: 'easeInOut', repeat: Infinity }}
-        />
-        <motion.span
-          className={`${styles.orb} ${styles.orbTeal}`}
-          animate={reduce ? undefined : { x: [0, -28, 0], y: [0, 20, 0] }}
-          transition={{ duration: 18, ease: 'easeInOut', repeat: Infinity }}
-        />
-      </div>
-
-      <Container className={styles.container}>
-        <div className={styles.content}>
-          <HeroItem as="p" className={styles.eyebrow} order={0}>
-            <span className="gl-dot" aria-hidden="true" />
-            {t('hero.eyebrow') as string}
-          </HeroItem>
-          <RiseTitle as="h1" className={styles.title} heroOrder={1}>
-            {t('hero.title') as string}
-          </RiseTitle>
-          <HeroItem as="p" className={styles.description} order={2}>
+    <section ref={ref} className={styles.hero}>
+      <HumanikaBackdrop className={styles.pieces} />
+      <div className={styles.inner}>
+        <div className={styles.copy}>
+          <SplitTitle text={t('hero.title') as string} accent={t('hero.titleAccent') as string} />
+          <HeroItem as="p" order={2} className={styles.description}>
             {t('hero.description') as string}
           </HeroItem>
-          <HeroItem className={styles.actions} order={3}>
-            <Button
-              text={t('hero.primaryCta') as string}
-              style="primary"
-              type="button"
-              iconRight={faWhatsapp}
-              redirectTo={demoUrl}
-              onClick={() => pushDataLayer({ event: 'demo_request_click', page: namespace })}
-            />
-            <CustomLink to={secondaryHref} className={styles.secondaryLink}>
-              {t('hero.secondaryCta') as string}
-              <FontAwesomeIcon icon={faArrowRightLong} aria-hidden="true" />
-            </CustomLink>
+          <HeroItem order={3}>
+            <StageActions t={t} namespace={namespace} demoUrl={demoUrl} secondaryHref={secondaryHref} />
           </HeroItem>
         </div>
-      </Container>
+        <HeroItem order={2} className={styles.visual}>
+          <IsoTile icon={icon} progress={lift} />
+        </HeroItem>
+      </div>
     </section>
   );
 };

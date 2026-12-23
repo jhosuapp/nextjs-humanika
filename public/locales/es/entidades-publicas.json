@@ -5,7 +5,8 @@
   },
   "hero": {
     "eyebrow": "Entidades públicas",
-    "title": "Inteligencia artificial al servicio de la ciudadanía y de sus equipos",
+    "title": "Inteligencia artificial para entidades públicas, al servicio de la ciudadanía",
+    "titleAccent": "al servicio de la ciudadanía",
     "description": "Humanika ayuda a alcaldías, gobernaciones y entidades del Estado a atender mejor, tramitar con menos reprocesos y decidir con información. Cada agente usa la información autorizada por la entidad y deja las decisiones en manos de sus funcionarios.",
     "primaryCta": "Solicitar una demostración",
     "secondaryCta": "Ver las 18 soluciones"
@@ -13,8 +14,7 @@
   "moreLabel": "Ver soluciones",
   "sections": {
     "families": {
-      "eyebrow": "Soluciones",
-      "title": "Agentes para cada frente de la gestión pública",
+      "title": "Agentes para cada frente de la *gestión pública*",
       "description": "Seis familias de soluciones que puede implementar por separado o combinar según las prioridades de su entidad.",
       "items": [
         {
@@ -44,8 +44,7 @@
       ]
     },
     "principles": {
-      "eyebrow": "Cómo trabajamos",
-      "title": "IA confiable para el sector público",
+      "title": "IA confiable para el *sector público*",
       "description": "Cuatro principios que aplicamos en cada implementación.",
       "items": [
         {
@@ -68,7 +67,6 @@
     }
   },
   "cta": {
-    "eyebrow": "Demostración",
     "title": "Conozca cómo funcionaría en su entidad",
     "description": "Cuéntenos qué trámite o servicio quiere mejorar y le mostramos un agente configurado con un caso real de su entidad.",
     "button": "Solicitar una demostración",
