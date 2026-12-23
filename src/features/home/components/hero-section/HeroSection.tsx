@@ -2,7 +2,6 @@ import type { JSX } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { BotEmbed } from '../bot-embed/BotEmbed';
 import { Text } from '@/src/shared/components/text/Text';
-import { HumanikaBackdrop } from '@/src/shared/components/stage/HumanikaBackdrop';
 import { Container } from '../container/Container';
 import { Button } from '@/src/shared/components/button/Button';
 import { WrapperMotion } from '@/src/shared/components/wrapper-motion/WrapperMotion';
@@ -35,7 +34,6 @@ const HeroSection = ({ t, tbot }: HeroSectionProps):JSX.Element => {
           transition={{ duration: 18, ease: 'easeInOut', repeat: Infinity }}
         />
       </div>
-      <HumanikaBackdrop className={ styles.heroSection__pieces } />
       {/* Copy first, as phones show it: slow ones paint the page while it is
           still arriving, and the frame would jump down when the copy lands. */}
       <Container className={ styles.heroSection__wrapper } padding='md'>

@@ -16,27 +16,6 @@
   }
 }
 
-/* Keeps the copy readable over the pieces. */
-.heroSection__pieces::after {
-  content: "";
-  @apply absolute inset-0;
-  background: radial-gradient(
-    ellipse 130% 24rem at 40% 11rem,
-    rgba(246, 248, 252, 0.94) 62%,
-    rgba(246, 248, 252, 0) 100%
-  );
-}
-
-@media (min-width: 1024px) {
-  .heroSection__pieces::after {
-    background: radial-gradient(
-      ellipse 31rem 20rem at 69% 44%,
-      rgba(246, 248, 252, 0.97) 62%,
-      rgba(246, 248, 252, 0) 100%
-    );
-  }
-}
-
 .heroSection__bot {
   @apply w-full md:w-1/2 lg:w-full lg:col-start-1 lg:row-start-1;
 }
