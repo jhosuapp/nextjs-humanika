@@ -1,6 +1,7 @@
 import {
   motion,
   useAnimationFrame,
+  useInView,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -38,6 +39,7 @@ const Marquee = ({
   const baseX = useMotionValue(0);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const hoveredRef = useRef(false);
+  const isInView = useInView(trackRef);
 
   const { scrollY } = useScroll();
   const scrollVelocity = useVelocity(scrollY);
@@ -49,14 +51,16 @@ const Marquee = ({
   const wrap = useTransform(baseX, (latest) => {
     const node = trackRef.current;
     if (!node) return `translate3d(0px, 0, 0)`;
-    const halfWidth = node.scrollWidth / 2;
+    // From the first item to its copy, gap included: no jump when it restarts.
+    const [first, copy] = [node.children[0], node.children[node.children.length / 2]] as HTMLElement[];
+    const halfWidth = first ? copy.offsetLeft - first.offsetLeft : 0;
     if (halfWidth === 0) return `translate3d(0px, 0, 0)`;
     const wrapped = ((latest % halfWidth) + halfWidth) % halfWidth;
     return `translate3d(${-wrapped}px, 0, 0)`;
   });
 
   useAnimationFrame((_t, delta) => {
-    if (reduce) return;
+    if (reduce || !isInView) return;
     if (pauseOnHover && hoveredRef.current) return;
     const dir = direction === 'left' ? 1 : -1;
     const baseMove = (speed * dir * delta) / 1000;
