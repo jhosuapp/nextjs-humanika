@@ -44,16 +44,44 @@ const HERO = {
   duration: 1,
 } as const;
 
+/** Lists that arrive as a pile and spread downwards, card by card. */
+const DECK = {
+  step: 118, // % of its own height each card is tucked up, per place
+  shrink: 0.035, // the cards below look further away
+  duration: 1.25,
+  ease: [0.65, 0, 0.12, 1] as [number, number, number, number],
+  delay: 0.18, // the pile is seen before it opens
+  stagger: 0.045,
+  amount: 0.3,
+  layers: 10,
+} as const;
+
+/** Content that replaces other content in the same place (tabs): the old text
+ *  leaves upwards, the new one follows, and the new picture wipes over the old. */
+const SWAP = {
+  out: 0.32,
+  easeOut: [0.7, 0, 0.84, 0] as [number, number, number, number],
+  delay: 0.24, // the new text waits for the old one to clear
+  in: 0.95,
+  word: 0.028, // gap between words
+  step: 0.055, // gap between blocks
+  y: 30,
+  media: 1.05,
+  easeMedia: [0.76, 0, 0.18, 1] as [number, number, number, number],
+} as const;
+
 /** Cascade delay (seconds) for the Nth revealed element in a header, 0-based. */
 const revealDelay = (index: number): number =>
   Number((index * REVEAL.step).toFixed(2));
 
 export {
+  DECK,
   EASE,
   EASE_ENTER,
   DURATION,
   HERO,
   REVEAL,
+  SWAP,
   WORDS,
   revealDelay,
 };

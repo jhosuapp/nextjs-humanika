@@ -1,0 +1,15 @@
+@reference "tailwindcss";
+
+.frame {
+  @apply relative overflow-hidden;
+}
+
+/* Taller than the frame, so the drift never shows an edge. */
+.drift {
+  @apply absolute inset-x-0;
+  inset-block: -10%;
+}
+
+.photo {
+  @apply object-cover;
+}

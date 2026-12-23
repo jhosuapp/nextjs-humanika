@@ -32,6 +32,9 @@
   --border-subtle: rgba(11, 16, 36, 0.08);
   --border-soft: rgba(11, 16, 36, 0.05);
 
+  /* One size for every section title of the home and the audience pages. */
+  --section-title-size: clamp(1.65rem, 2.5vw, 2.5rem);
+
   --danger: #e7000b;
   --success: #16a34a;
   --success-soft: #22c55e;

@@ -7,7 +7,7 @@
 
 .stack {
   @apply relative block;
-  --size: clamp(8.5rem, 17vw, 15rem);
+  --size: var(--iso-size, clamp(8.5rem, 17vw, 15rem));
   width: var(--size);
   height: var(--size);
   margin-top: 18%;

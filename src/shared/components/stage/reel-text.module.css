@@ -1,0 +1,51 @@
+@reference "tailwindcss";
+
+.name {
+  @apply block whitespace-nowrap;
+}
+
+.space {
+  @apply inline-block;
+  width: 0.26em;
+}
+
+/* The box is one line tall and masks its reel; it is what moves on hover.
+   Timings measured on the reference: quick out, and back with the curve
+   reversed, first letter first. */
+.letter {
+  @apply inline-block overflow-hidden align-top;
+  height: 1.2em;
+  transition: transform 0.4s cubic-bezier(0.7, 0, 0.84, 0) calc(var(--i) * 5ms);
+}
+
+.reel {
+  @apply flex flex-col;
+  transition: transform 1.15s cubic-bezier(0.72, 0, 0.12, 1) calc(var(--jitter) * 28ms);
+}
+
+.reel > span {
+  @apply block;
+  height: 1.2em;
+  line-height: 1.2;
+}
+
+.name[data-shown='false'] .reel {
+  transform: translateY(-400%);
+  transition-duration: 0s;
+  transition-delay: 0s;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :global([data-roll]):hover .letter {
+    transform: translateX(1.5em);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)
+      calc((var(--count) - var(--i)) * 7ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter,
+  .reel {
+    transition: none;
+  }
+}

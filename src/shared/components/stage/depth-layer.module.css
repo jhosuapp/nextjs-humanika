@@ -1,0 +1,6 @@
+@reference "tailwindcss";
+
+/* Shown by the scene itself once its first frame matches the photo. */
+.canvas {
+  @apply pointer-events-none invisible absolute inset-0 h-full w-full;
+}

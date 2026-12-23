@@ -1,0 +1,9 @@
+@reference "tailwindcss";
+
+.mask {
+  @apply relative overflow-hidden rounded-2xl;
+}
+
+.zoom {
+  @apply absolute inset-0;
+}

@@ -1,0 +1,148 @@
+import { FRAGMENT, VERTEX } from './shaders';
+
+/**
+ * Photo with real depth: a small WebGL2 layer drawn over an <img>. The near
+ * figures travel further than the background and whatever is not at the depth
+ * under the pointer goes out of focus while it moves.
+ * Loaded with a dynamic import by <DepthLayer>, only on the first hover.
+ */
+type DepthPhoto = {
+  /** Pointer inside the frame, 0…1 on both axes. */
+  move: (x: number, y: number) => void;
+  leave: () => void;
+  destroy: () => void;
+};
+
+const SHIFT = 0.021;
+const ZOOM = 0.035;
+const BLUR = 0.011;
+
+const loadImage = async (src: string): Promise<HTMLImageElement> => {
+  const image = new Image();
+  image.src = src;
+  await image.decode();
+  return image;
+};
+
+const createDepthPhoto = async (
+  canvas: HTMLCanvasElement,
+  photo: HTMLImageElement,
+  depthSrc: string,
+): Promise<DepthPhoto | null> => {
+  const [depth] = await Promise.all([loadImage(depthSrc), photo.decode()]);
+  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false });
+  if (!gl) return null;
+
+  const program = gl.createProgram();
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, VERTEX],
+    [gl.FRAGMENT_SHADER, FRAGMENT],
+  ] as const) {
+    const shader = gl.createShader(type);
+    if (!shader) return null;
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    gl.attachShader(program, shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+  gl.useProgram(program);
+
+  [photo, depth].forEach((image, unit) => {
+    gl.activeTexture(gl.TEXTURE0 + unit);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  });
+  const uniform = (name: string) => gl.getUniformLocation(program, name);
+  gl.uniform1i(uniform('uPhoto'), 0);
+  gl.uniform1i(uniform('uDepth'), 1);
+  const u = {
+    cover: uniform('uCover'),
+    shift: uniform('uShift'),
+    pointer: uniform('uPointer'),
+    zoom: uniform('uZoom'),
+    blur: uniform('uBlur'),
+    aspect: uniform('uAspect'),
+  };
+
+  const target = { x: 0.5, y: 0.5, on: 0 };
+  const now = { x: 0.5, y: 0.5, on: 0, blur: 0 };
+  let frame = 0;
+  let last = 0;
+
+  const draw = () => {
+    const ratio = Math.min(window.devicePixelRatio, 2);
+    const width = Math.round(canvas.clientWidth * ratio);
+    const height = Math.round(canvas.clientHeight * ratio);
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+      gl.viewport(0, 0, width, height);
+    }
+    const aspect = width / height;
+    const photoAspect = photo.naturalWidth / photo.naturalHeight;
+    gl.uniform2f(u.cover, Math.min(1, aspect / photoAspect), Math.min(1, photoAspect / aspect));
+    gl.uniform2f(u.shift, (now.x - 0.5) * 2 * SHIFT, (now.y - 0.5) * 2 * SHIFT);
+    gl.uniform2f(u.pointer, now.x, now.y);
+    gl.uniform1f(u.zoom, 1 + now.on * ZOOM);
+    gl.uniform1f(u.blur, now.blur * BLUR);
+    gl.uniform1f(u.aspect, photoAspect);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+
+  const tick = (time: number) => {
+    const dt = Math.min(0.05, (time - last) / 1000);
+    last = time;
+    const ease = 1 - Math.exp(-5 * dt);
+    const dx = (target.x - now.x) * ease;
+    const dy = (target.y - now.y) * ease;
+    now.x += dx;
+    now.y += dy;
+    now.on += (target.on - now.on) * ease;
+    // Out of focus while the view travels, sharp again when it settles.
+    const travel = dt > 0 ? Math.min(1, (Math.hypot(dx, dy) / dt) * 0.9) : 0;
+    now.blur += (travel - now.blur) * (1 - Math.exp((travel > now.blur ? -9 : -3.5) * dt));
+    draw();
+
+    const isResting =
+      Math.abs(target.x - now.x) + Math.abs(target.y - now.y) + Math.abs(target.on - now.on) < 0.002 &&
+      now.blur < 0.01;
+    if (!isResting) {
+      frame = requestAnimationFrame(tick);
+      return;
+    }
+    frame = 0;
+    // Back at rest the photo underneath is the same picture.
+    if (!target.on) canvas.style.visibility = 'hidden';
+  };
+
+  const wake = () => {
+    if (frame) return;
+    last = performance.now();
+    canvas.style.visibility = 'visible';
+    frame = requestAnimationFrame(tick);
+  };
+
+  draw();
+
+  return {
+    move: (x, y) => {
+      Object.assign(target, { x, y, on: 1 });
+      wake();
+    },
+    leave: () => {
+      Object.assign(target, { x: 0.5, y: 0.5, on: 0 });
+      wake();
+    },
+    destroy: () => {
+      cancelAnimationFrame(frame);
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+    },
+  };
+};
+
+export { createDepthPhoto };
+export type { DepthPhoto };

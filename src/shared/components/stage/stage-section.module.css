@@ -1,0 +1,17 @@
+@reference "tailwindcss";
+
+.section {
+  @apply w-full py-16 lg:py-28;
+  /* `clip`, not `hidden`: sticky children keep working. */
+  overflow-x: clip;
+  background: var(--background);
+}
+
+.section[data-tone='soft'] {
+  background: var(--bg-section);
+}
+
+.inner {
+  @apply mx-auto w-[90%];
+  max-width: var(--limit-width);
+}

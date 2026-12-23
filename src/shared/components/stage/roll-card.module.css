@@ -88,3 +88,78 @@
     aspect-ratio: auto;
   }
 }
+
+/* Showcase: larger title, capitals over it and the text over the photo. */
+.card[data-showcase='true'] .link {
+  @apply relative gap-6;
+}
+
+.card[data-showcase='true'] .body {
+  @apply gap-3;
+}
+
+.card[data-showcase='true'] .meta {
+  @apply text-xs font-medium uppercase;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+}
+
+.card[data-showcase='true'] .title {
+  @apply pr-[1.6em] font-medium;
+  font-size: clamp(1.4rem, 1.9vw, 1.85rem);
+  line-height: 1.2;
+}
+
+.card[data-showcase='true'] .arrow {
+  top: 0.22em;
+  height: 0.78em;
+  width: 0.9em;
+  color: inherit;
+  transition: transform 0.35s cubic-bezier(0.7, 0, 0.84, 0);
+}
+
+.description {
+  @apply m-0 text-base leading-relaxed;
+  text-wrap: pretty;
+  color: var(--text-muted);
+}
+
+@media (hover: hover) {
+  .card[data-showcase='true'] .arrow {
+    transition-delay: 0s;
+  }
+
+  .card[data-showcase='true']:hover .arrow {
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.07s;
+  }
+
+  /* Same box as the photo, so the text can sit on its lower edge. */
+  .description {
+    @apply pointer-events-none absolute inset-x-3 rounded-xl p-4 lg:p-5;
+    bottom: calc(100% - (100cqw / var(--photo-ratio)) + 0.75rem);
+    background: var(--surface-elevated);
+    color: var(--text-secondary);
+    opacity: 0;
+    clip-path: inset(100% 0 0 0 round 12px);
+    transform: translateY(1.25rem);
+    transition:
+      opacity 0.25s ease,
+      clip-path 0.45s cubic-bezier(0.7, 0, 0.84, 0),
+      transform 0.45s cubic-bezier(0.7, 0, 0.84, 0);
+  }
+
+  .card[data-showcase='true'] .link {
+    container-type: inline-size;
+  }
+
+  .card:hover .description,
+  .link:focus-visible .description {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round 12px);
+    transform: none;
+    transition:
+      opacity 0.2s ease 0.08s,
+      clip-path 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.08s,
+      transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.08s;
+  }
+}

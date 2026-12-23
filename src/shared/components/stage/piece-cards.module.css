@@ -1,0 +1,52 @@
+@reference "tailwindcss";
+
+.grid {
+  @apply m-0 grid list-none gap-4 p-0 md:grid-cols-2 lg:gap-5;
+  perspective: 1300px;
+}
+
+.grid[data-columns='3'] {
+  @apply lg:grid-cols-3;
+}
+
+.item {
+  @apply h-full;
+}
+
+.card {
+  @apply flex h-full flex-col gap-3 rounded-2xl p-7 no-underline lg:p-10;
+  min-height: 15rem;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  color: var(--text-secondary);
+}
+
+.icon {
+  @apply mb-8 text-3xl lg:mb-12;
+  color: var(--primary);
+}
+
+.title {
+  @apply m-0 text-2xl font-semibold;
+  letter-spacing: -0.025em;
+}
+
+.text {
+  @apply m-0 leading-relaxed;
+  text-wrap: pretty;
+  color: var(--text-muted);
+}
+
+.more {
+  @apply inline-flex items-center mt-auto gap-2 pt-2 text-sm font-semibold;
+}
+
+.more svg {
+  width: 0.9em;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .more svg {
+  transform: translateX(4px);
+}

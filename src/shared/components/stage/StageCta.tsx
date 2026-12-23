@@ -24,6 +24,8 @@ type StageCtaProps = {
 const StageCta = ({ t, namespace, demoUrl, copy = 'cta' }: StageCtaProps): JSX.Element => {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] });
+  /* Optional: some pages leave it out of their texts. */
+  const eyebrow = t(`${copy}.eyebrow`, { defaultValue: '' }) as string;
   const spread = useTransform(scrollYProgress, [0, 1], [0, 0.25]);
 
   return (
@@ -31,9 +33,11 @@ const StageCta = ({ t, namespace, demoUrl, copy = 'cta' }: StageCtaProps): JSX.E
       <HumanikaScene formation="cluster" progress={spread} offsetX={0.5} />
       <div className={styles.inner}>
         <div className={styles.copy}>
-          <Reveal>
-            <p className={styles.eyebrow}>{t(`${copy}.eyebrow`) as string}</p>
-          </Reveal>
+          {eyebrow ? (
+            <Reveal>
+              <p className={styles.eyebrow}>{eyebrow}</p>
+            </Reveal>
+          ) : null}
           <RiseTitle className={styles.title}>{t(`${copy}.title`) as string}</RiseTitle>
           <Reveal>
             <p className={styles.description}>{t(`${copy}.description`) as string}</p>
