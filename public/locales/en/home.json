@@ -162,8 +162,7 @@
     "ctaSuccess": "Success register"
   },
   "faq": {
-    "eyebrow": "Frequently asked",
-    "title": "Everything you need to know.",
+    "title": "Everything you *need to know*.",
     "description": "Common questions about 150% — and if something is missing, our team replies in under a business day.",
     "contactCta": "Talk to our team",
     "stillHaveQuestion": "Still have a question?",
