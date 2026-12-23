@@ -16,36 +16,29 @@ import { ThemeTransitionOverlay } from "@/src/shared/components/theme-transition
 import { Toast } from "@/src/shared/components/toast/Toast";
 import { Footer } from "@/src/shared/layouts/footer/Footer";
 import { Header } from "@/src/shared/layouts/header/Header";
-import { useLoaderStore } from "@/src/shared/stores/loader.store";
 import { useLenisStore } from "@/src/shared/stores/lenis.store";
 
 import "@/src/styles/globals.css";
 
 config.autoAddCss = false;
 
+/** Jumps, no animation. */
+const scrollToTop = () => {
+  useLenisStore.getState().lenis?.scrollTo(0, { immediate: true, force: true });
+};
+
 function App({ Component, pageProps }: AppProps) {
   const router = useRouter();
   const { t } = useTranslation("common");
-  const setIsLoading = useLoaderStore((state) => state.setIsLoading);
-
-  useEffect(() => {
-    setIsLoading();
-  }, [setIsLoading, router.asPath]);
 
   useEffect(() => {
     document.documentElement.lang = router.locale ?? "es";
   }, [router.locale]);
 
   useEffect(() => {
-    const scrollToTop = () => {
-      useLenisStore.getState().lenis?.scrollTo(0, { immediate: true });
-    };
-    router.events.on("routeChangeStart", scrollToTop);
-    return () => router.events.off("routeChangeStart", scrollToTop);
-  }, [router.events]);
-
-  useEffect(() => {
-    useLenisStore.getState().lenis?.scrollTo(0, { immediate: true });
+    // Going back or forward must not move the page that is still in view.
+    window.history.scrollRestoration = "manual";
+    scrollToTop();
   }, []);
 
   return (
@@ -56,7 +49,8 @@ function App({ Component, pageProps }: AppProps) {
       <SmoothScroll />
       <CustomScrollbar />
       <Header t={t} />
-      <AnimatePresence mode="wait">
+      {/* New pages start at the top, once the curtain hides the old one. */}
+      <AnimatePresence mode="wait" onExitComplete={scrollToTop}>
         <motion.div key={router.asPath}>
           <Component {...pageProps} />
         </motion.div>

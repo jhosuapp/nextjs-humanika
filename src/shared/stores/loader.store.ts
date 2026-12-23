@@ -1,45 +1,23 @@
-import { create, type StateCreator } from "zustand";
+import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 
 interface LoaderState {
-  isLoading: boolean;
-  isLoadingDelay: boolean;
-  delayLoading: number;
+  /** False only while the first-load intro covers the page. */
+  isReady: boolean;
+  setReady: () => void;
 }
 
-interface Actions {
-  setIsLoading: () => void;
-}
-
-const storeAPI: StateCreator<
-  LoaderState & Actions,
-  [["zustand/devtools", never]]
-> = (set, get) => ({
-  isLoading: true,
-  isLoadingDelay: true,
-  delayLoading: 2000,
-
-  setIsLoading: () => {
-    const delay = get().delayLoading;
-
-    const runTimeouts = () => {
-      setTimeout(() => {
-        set({ isLoading: false }, false, "setIsLoading");
-      }, delay);
-
-      setTimeout(() => {
-        set({ isLoadingDelay: false }, false, "setIsLoading");
-      }, delay + 1500);
-    };
-
-    if (document.readyState === "complete") {
-      runTimeouts();
-    } else {
-      window.addEventListener("load", runTimeouts);
-    }
-  },
-});
-
-export const useLoaderStore = create<LoaderState & Actions>()(
-  devtools(storeAPI, { name: "loader-store" }),
+/**
+ * Set once per visit by <PageTransition>, right before the "H" window
+ * opens. Page heroes wait for it, so their entrance is not wasted behind the
+ * intro. On later navigations it is already true.
+ */
+export const useLoaderStore = create<LoaderState>()(
+  devtools(
+    (set) => ({
+      isReady: false,
+      setReady: () => set({ isReady: true }, false, "setReady"),
+    }),
+    { name: "loader-store" },
+  ),
 );

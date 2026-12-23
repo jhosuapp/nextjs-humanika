@@ -3,10 +3,10 @@ import { useRouter } from 'next/router';
 import type { JSX, MouseEvent, ReactNode } from 'react';
 
 import { useLenisStore } from '@/src/shared/stores/lenis.store';
-import { navigateToHash } from '@/src/shared/helpers/hash-navigation';
+import { navigateTo } from '@/src/shared/helpers/navigation';
 
 type CustomLinkProps = {
-  /** Internal route ("/blog/slug"), hash ("/#section" or "#section") or URL. */
+  /** Internal route ("/blog/slug"), section ("/page#section", "#section") or URL. */
   to: string;
   children: ReactNode;
   className?: string;
@@ -15,18 +15,13 @@ type CustomLinkProps = {
   external?: boolean;
   /** Fires once navigation is triggered — e.g. to close the mobile menu. */
   onNavigate?: () => void;
-  /** Lenis scroll-to-top duration for page changes, in seconds. */
-  scrollDuration?: number;
   'aria-current'?: 'page' | 'true' | undefined;
 };
 
 /**
  * Internal navigation link. Renders a real `<a href>` (via next/link) so the
  * link stays crawlable, focusable and openable in a new tab, while intercepting
- * left clicks to drive a Lenis smooth scroll before routing:
- *   - hash links smooth-scroll to the section, routing to home first if needed
- *     (see `navigateToHash`);
- *   - page links scroll to the top, then push the route.
+ * left clicks to scroll smoothly before routing (see `navigateTo`).
  * Modified clicks (cmd/ctrl/middle/…) fall through to the browser.
  */
 const CustomLink = ({
@@ -36,7 +31,6 @@ const CustomLink = ({
   ariaLabel,
   external = false,
   onNavigate,
-  scrollDuration = 0.7,
   'aria-current': ariaCurrent,
 }: CustomLinkProps): JSX.Element => {
   const router = useRouter();
@@ -70,14 +64,7 @@ const CustomLink = ({
     }
 
     e.preventDefault();
-
-    if (navigateToHash(to, router, lenis, onNavigate)) return;
-
-    lenis?.scrollTo(0, { duration: scrollDuration });
-    setTimeout(() => {
-      router.push(to);
-      onNavigate?.();
-    }, scrollDuration * 1000);
+    navigateTo(to, router, lenis, onNavigate);
   };
 
   return (

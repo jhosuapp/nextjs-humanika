@@ -2,7 +2,7 @@ import { motion, useReducedMotion, type Variants } from 'framer-motion';
 
 import { DURATION, EASE } from '@/src/shared/helpers/motion-variants';
 import { useLenisStore } from '@/src/shared/stores/lenis.store';
-import { navigateToHash } from '@/src/shared/helpers/hash-navigation';
+import { navigateTo } from '@/src/shared/helpers/navigation';
 import { useRouter } from 'next/router';
 
 import { NavDropdown, type NavLink } from './NavDropdown';
@@ -41,15 +41,7 @@ const HeaderNavList = ({
   const router = useRouter();
   const currentPath = router.asPath.split(/[?#]/)[0];
 
-  const navigate = (href: string) => {
-    if (navigateToHash(href, router, lenis, onItemClick)) return;
-
-    lenis?.scrollTo(0, { duration: 0.7 });
-    setTimeout(() => {
-      router.push(href);
-      onItemClick?.();
-    }, 700);
-  };
+  const navigate = (href: string) => navigateTo(href, router, lenis, onItemClick);
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();

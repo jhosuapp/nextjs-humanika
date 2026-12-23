@@ -7,6 +7,8 @@ import { zoomInMotion } from '../../motion/zoomIn.motion';
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 
 import styles from './button.module.css';
+import { navigateTo } from '@/src/shared/helpers/navigation';
+import { useLenisStore } from '@/src/shared/stores/lenis.store';
 
 type NativeProps = ButtonHTMLAttributes<HTMLButtonElement>;
 
@@ -33,11 +35,11 @@ const Button = ({ text, style, className, icon, iconRight, isLoad = false, redir
         props.onClick?.(event);
         if (!redirectTo) return;
         // URLs absolutas (WhatsApp, redes, etc.) se abren en una pestaña nueva;
-        // las rutas internas navegan con el router de Next.
+        // las rutas internas navegan como cualquier enlace del sitio.
         if (/^https?:\/\//.test(redirectTo)) {
             window.open(redirectTo, '_blank', 'noopener,noreferrer');
         } else {
-            router.push(redirectTo);
+            navigateTo(redirectTo, router, useLenisStore.getState().lenis);
         }
     };
 

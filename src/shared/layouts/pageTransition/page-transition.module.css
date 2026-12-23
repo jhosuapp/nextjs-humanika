@@ -1,0 +1,56 @@
+@reference "tailwindcss";
+
+.page {
+  @apply relative;
+  /* The page turns a little while it moves away. */
+  overflow-x: clip;
+}
+
+.overlay {
+  @apply pointer-events-none fixed inset-0 z-[9998] overflow-hidden;
+  /* Safety net: if the scripts never run, the page still shows up.
+     `usePageCurtain` turns it off as soon as it takes over. */
+  animation: curtain-failsafe 0s linear 9s forwards;
+}
+
+@keyframes curtain-failsafe {
+  to {
+    visibility: hidden;
+  }
+}
+
+.svg {
+  @apply absolute inset-0 block h-full w-full;
+}
+
+/* Digits are painted from attributes, so they are not text of the page. */
+.counter {
+  @apply absolute bottom-0 left-0 flex px-5 pb-2 text-white lg:px-8 lg:pb-4;
+  font-size: clamp(4rem, 11vw, 9rem);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.wheel {
+  @apply block overflow-hidden;
+  height: 1.1em;
+}
+
+.leave,
+.strip,
+.strip > span {
+  @apply block;
+}
+
+.leave {
+  @apply overflow-hidden;
+  height: 1.1em;
+}
+
+.strip > span::before {
+  @apply block;
+  height: 1.1em;
+  content: attr(data-digit);
+}
