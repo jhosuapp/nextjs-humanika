@@ -59,3 +59,4 @@ const Logo = ({
 };
 
 export { Logo };
+export type { LogoProps };

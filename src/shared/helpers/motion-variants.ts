@@ -70,6 +70,17 @@ const SWAP = {
   easeMedia: [0.76, 0, 0.18, 1] as [number, number, number, number],
 } as const;
 
+/** The living "H" of the header logo: every few seconds the picture tears and
+ *  the letter comes back in another typeface. */
+const GLITCH = {
+  first: 2.6, // the "H" of the brand stays a little longer
+  hold: 1.75, // the rest
+  step: 0.05, // the picture jumps from one step to the next, it does not glide
+  calm: 3, // steps of quiet between the first twitch and the tear
+  tear: 12, // steps of the tear
+  landing: 4, // steps the colours take to fold back into the new letter
+} as const;
+
 /** Cascade delay (seconds) for the Nth revealed element in a header, 0-based. */
 const revealDelay = (index: number): number =>
   Number((index * REVEAL.step).toFixed(2));
@@ -79,6 +90,7 @@ export {
   EASE,
   EASE_ENTER,
   DURATION,
+  GLITCH,
   HERO,
   REVEAL,
   SWAP,

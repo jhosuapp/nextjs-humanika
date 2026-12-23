@@ -18,6 +18,14 @@ const playFrames = (onFrame: (dt: number) => boolean, signal: AbortSignal): Prom
     requestAnimationFrame(step);
   });
 
+/** Like the rest of this file: once aborted, it never resolves. */
+const wait = (seconds: number, signal: AbortSignal): Promise<void> =>
+  new Promise((resolve) => {
+    setTimeout(() => {
+      if (!signal.aborted) resolve();
+    }, seconds * 1000);
+  });
+
 type TweenOptions = { duration: number; ease?: [number, number, number, number] };
 
 /**
@@ -42,4 +50,4 @@ const playTween = (
   }, signal);
 };
 
-export { playFrames, playTween };
+export { playFrames, playTween, wait };

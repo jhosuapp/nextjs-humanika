@@ -1,0 +1,10 @@
+@reference "tailwindcss";
+
+.root {
+  @apply relative inline-flex;
+}
+
+/* Hides the "H" of the file (it ends before the "u", at 11.5% of the width). */
+.root[data-alive] .wordmark {
+  clip-path: inset(0 0 0 10.9%);
+}

@@ -1,0 +1,19 @@
+@reference "tailwindcss";
+
+/* Same scale as the file of the logo (366 × 42): 40 units hold the "H". */
+.letter {
+  @apply pointer-events-none absolute left-0 top-0 h-full overflow-visible;
+  width: calc(100% * 40 / 366);
+}
+
+.ink {
+  fill: var(--primary);
+}
+
+.light {
+  fill: var(--tertiary);
+}
+
+.deep {
+  fill: var(--secondary);
+}

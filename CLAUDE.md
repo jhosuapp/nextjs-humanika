@@ -83,10 +83,19 @@ All timings live in `src/shared/helpers/motion-variants.ts` (`REVEAL`, `WORDS`, 
 
 Glossy 3D "H", each in a different typeface, drawn with plain WebGL2 (no three.js). Use it through `HumanikaScene` (or `HumanikaBackdrop` behind a hero); it is imported when the browser is idle and never reaches the main bundle.
 
-- `letters/` — models each "H" from its outline (`libs/h-glyphs.ts`), in a worker and once per visit (`load-letters.ts`). To add one: paste the path data of a font with an open licence in `h-glyphs.ts`, its thickness and edge in `build-letter.ts`, three `bones` that follow its strokes in `letterforms.ts`, and give it a role in `sim/layout.ts`. `earcut` fills the faces. No font is loaded by the site.
+- `letters/` — models each "H" from its outline (`libs/h-glyphs.ts`, shared with the logo), in a worker and once per visit (`load-letters.ts`). To add one: paste the path data of a font with an open licence in `h-glyphs.ts`, its thickness and edge in `build-letter.ts`, three `bones` that follow its strokes in `letterforms.ts`, and give it a role in `sim/layout.ts`. `earcut` fills the faces. No font is loaded by the site.
 - `sim/` — where letters live and how they move: springs, contacts, pointer and the wave of a click. `cluster` fills the stage, `drift` leaves a few behind a hero, `assemble` builds the big "H".
 - `render/` — the photo studio: finishes and brand palettes (`finishes.ts`), softboxes (`rig.ts`), shadows, reflections between letters, frosted glass and the liquid trail of the pointer.
 - Slow devices walk down `LEVELS` in `create-h-scene.ts` and, if that is not enough, end in a still picture (`freeze`). Without a graphics card, or with `prefers-reduced-motion`, it is still from the start.
+
+### Living logo (`src/shared/components/logo`)
+
+The header uses `GlitchLogo`: the plain `Logo` file plus an SVG "H" that takes the place of the drawn one and keeps changing typeface with a glitch. The rest of the site keeps the still `Logo`.
+
+- Pace and length of the glitch: `GLITCH` in `motion-variants.ts`.
+- Typefaces, their order and their place in the wordmark: `glitch/letter-faces.ts` (outlines in `libs/h-glyphs.ts`). A new "H" must read well at 24px (look at it) and fit before the "u" (`glitch-logo.test.ts` checks it).
+- It is loaded when the browser is idle and never runs with reduced motion.
+- If the logo file changes, the letter has to be fitted again (the test fails).
 
 ## State management
 
