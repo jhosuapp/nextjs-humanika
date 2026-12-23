@@ -6,8 +6,8 @@ import { HumanikaScene } from './HumanikaScene';
 
 type HumanikaBackdropProps = { className?: string };
 
-/** Loose 3D "H" pieces floating behind a hero, like the ones of /nosotros. They
- *  start to gather while the hero scrolls away. The parent must be positioned. */
+/** A few 3D "H", each in its own typeface, floating behind a hero. They gather
+ *  while the hero scrolls away. The parent must be positioned. */
 const HumanikaBackdrop = ({ className = '' }: HumanikaBackdropProps): JSX.Element => {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -16,7 +16,7 @@ const HumanikaBackdrop = ({ className = '' }: HumanikaBackdropProps): JSX.Elemen
 
   return (
     <div ref={ref} className={`${styles.backdrop} ${className}`} aria-hidden="true">
-      <HumanikaScene formation="assemble" progress={gather} />
+      <HumanikaScene formation="drift" progress={gather} />
     </div>
   );
 };

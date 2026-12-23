@@ -79,6 +79,15 @@ All timings live in `src/shared/helpers/motion-variants.ts` (`REVEAL`, `WORDS`, 
 - **3D scenes:** never animate `opacity` on an element that contains `preserve-3d` children (it flattens them); avoid `backdrop-filter` / `filter: blur()` inside 3D stacks (iOS Safari crashes).
 - **Bespoke motion** (ProductDemo 3D, ProcessSteps, Parallax, Marquee, AnimatedCounter, PageTransition) is allowed, but still uses `EASE` / `REVEAL.amount` where it has a scroll trigger.
 
+### 3D "H" stage (`src/shared/libs/h-scene`)
+
+Glossy 3D "H", each in a different typeface, drawn with plain WebGL2 (no three.js). Use it through `HumanikaScene` (or `HumanikaBackdrop` behind a hero); it is imported when the browser is idle and never reaches the main bundle.
+
+- `letters/` — models each "H" from its outline (`libs/h-glyphs.ts`), in a worker and once per visit (`load-letters.ts`). To add one: paste the path data of a font with an open licence in `h-glyphs.ts`, its thickness and edge in `build-letter.ts`, three `bones` that follow its strokes in `letterforms.ts`, and give it a role in `sim/layout.ts`. `earcut` fills the faces. No font is loaded by the site.
+- `sim/` — where letters live and how they move: springs, contacts, pointer and the wave of a click. `cluster` fills the stage, `drift` leaves a few behind a hero, `assemble` builds the big "H".
+- `render/` — the photo studio: finishes and brand palettes (`finishes.ts`), softboxes (`rig.ts`), shadows, reflections between letters, frosted glass and the liquid trail of the pointer.
+- Slow devices walk down `LEVELS` in `create-h-scene.ts` and, if that is not enough, end in a still picture (`freeze`). Without a graphics card, or with `prefers-reduced-motion`, it is still from the start.
+
 ## State management
 
 Zustand v5 is the only store solution. Place stores in `src/shared/stores/` if global, or `src/features/<feature>/stores/` if scoped to one feature.
