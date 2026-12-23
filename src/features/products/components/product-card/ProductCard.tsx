@@ -4,6 +4,8 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRightLong } from '@fortawesome/free-solid-svg-icons';
 
 import { CustomLink } from '@/src/shared/components/custom-link/CustomLink';
+import { DepthLayer } from '@/src/shared/components/stage/DepthLayer';
+import { depthMapOf } from '@/src/shared/helpers/depth-map';
 
 import styles from './product-card.module.css';
 
@@ -35,6 +37,7 @@ const ProductCard = ({
         sizes="(max-width: 768px) 100vw, 26rem"
         className={styles.image}
       />
+      <DepthLayer src={depthMapOf(image)} />
       <span className={styles.overlay} aria-hidden="true" />
       <span className={styles.category}>{category}</span>
     </figure>

@@ -14,6 +14,8 @@ import type { ITranslations } from "@/src/shared/interfaces/i18n.interface";
 import type { CaseStudyEntry } from "@/src/features/case-studies/types/case-study.types";
 import { HeroItem } from "@/src/shared/components/motion/HeroItem";
 import { SplitTitle } from "@/src/shared/components/stage/SplitTitle";
+import { DepthLayer } from "@/src/shared/components/stage/DepthLayer";
+import { depthMapOf } from "@/src/shared/helpers/depth-map";
 import { CustomLink } from "@/src/shared/components/custom-link/CustomLink";
 
 import styles from "./cases-gallery.module.css";
@@ -67,6 +69,7 @@ const Card = ({
               sizes="(max-width: 1023px) 90vw, 32rem"
               className={styles.image}
             />
+            <DepthLayer src={depthMapOf(item.cover)} />
           </motion.span>
           <span className={styles.logo} data-plate={ns}>
             <Image

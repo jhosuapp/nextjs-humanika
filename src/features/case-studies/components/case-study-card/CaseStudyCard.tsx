@@ -5,6 +5,8 @@ import { faArrowRightLong } from '@fortawesome/free-solid-svg-icons';
 
 import { CustomLink } from '@/src/shared/components/custom-link/CustomLink';
 import { Text } from '@/src/shared/components/text/Text';
+import { DepthLayer } from '@/src/shared/components/stage/DepthLayer';
+import { depthMapOf } from '@/src/shared/helpers/depth-map';
 
 import styles from './case-study-card.module.css';
 
@@ -41,7 +43,8 @@ const CaseStudyCard = ({
           sizes="(max-width: 700px) 100vw, 22rem"
           className={styles.image}
         />
-        <span className={styles.overlay} aria-hidden="true" />
+        <DepthLayer src={depthMapOf(cover)} />
+      <span className={styles.overlay} aria-hidden="true" />
         <span className={styles.logoBadge}>
           <Image
             src={logo}

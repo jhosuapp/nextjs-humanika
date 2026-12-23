@@ -37,10 +37,8 @@ const AudienceDoors = ({ t }: AudienceDoorsProps): JSX.Element => (
             titleTag="h3"
             side={index % 2 ? 1 : -1}
             sizes="(max-width: 767px) 90vw, 40rem"
-            showcase={{
-              depth: `/images/depth/${door.photo}.webp`,
-              description: t(`doors.items.${door.key}.text`) as string,
-            }}
+            depth={`/images/depth/${door.photo}.webp`}
+            showcase={{ description: t(`doors.items.${door.key}.text`) as string }}
           />
         </li>
       ))}

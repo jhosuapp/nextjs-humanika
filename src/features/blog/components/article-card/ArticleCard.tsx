@@ -2,6 +2,7 @@ import type { JSX } from 'react';
 
 import type { ITranslations } from '@/src/shared/interfaces/i18n.interface';
 import type { ArticleEntry } from '@/src/features/article/data/articles.registry';
+import { depthMapOf } from '@/src/shared/helpers/depth-map';
 import { RollCard, type Side } from '@/src/shared/components/stage/RollCard';
 
 type ArticleCardProps = {
@@ -21,6 +22,7 @@ const ArticleCard = ({ t, article, side, isFeatured }: ArticleCardProps): JSX.El
       href={`/blog/${article.slug}`}
       image={article.cover}
       imageAlt={read('imageAlt')}
+      depth={depthMapOf(article.cover)}
       meta={['eyebrow', 'meta.date', 'meta.readingTime'].map(read).join(' • ')}
       title={['titleLead', 'titleAccent', 'titleTrail'].map(read).join('')}
       side={side}

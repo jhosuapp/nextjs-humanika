@@ -28,9 +28,11 @@ type RollCardProps = {
   sizes?: string;
   /** Wide card above the fold that fills its section. */
   isFeatured?: boolean;
-  /** Full version of the reference: depth in the photo, reels in the title and
-   *  a text that comes up over the photo on hover (under the title on touch). */
-  showcase?: { depth: string; description: string };
+  /** Depth map of the photo: it gains depth under the pointer. */
+  depth?: string;
+  /** Full version of the reference: reels in the title and a text that comes up
+   *  over the photo on hover (under the title on touch). */
+  showcase?: { description: string };
 };
 
 /** The first card waits for the page curtain to open. */
@@ -51,6 +53,7 @@ const RollCard = ({
   side = 0,
   sizes = '(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 26rem',
   isFeatured = false,
+  depth,
   showcase,
 }: RollCardProps): JSX.Element => {
   const cardRef = useRef<HTMLElement>(null);
@@ -108,7 +111,7 @@ const RollCard = ({
                 sizes={sizes}
                 className={styles.image}
               />
-              {showcase ? <DepthLayer src={showcase.depth} card={cardRef} /> : null}
+              {depth ? <DepthLayer src={depth} card={cardRef} /> : null}
             </motion.div>
           </motion.div>
         </div>

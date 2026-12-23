@@ -8,6 +8,7 @@ import type { ProductCategoryId } from '@/src/features/products/types/product.ty
 import { DragCarousel } from '@/src/shared/components/drag-carousel/DragCarousel';
 import { Marquee } from '@/src/shared/components/motion/Marquee';
 import { Reveal } from '@/src/shared/components/motion/Reveal';
+import { depthMapOf } from '@/src/shared/helpers/depth-map';
 import { RollCard, type Side } from '@/src/shared/components/stage/RollCard';
 
 import styles from './product-family.module.css';
@@ -80,6 +81,7 @@ const ProductFamily = ({ t, family, order }: ProductFamilyProps): JSX.Element =>
                 title={t(`items.${entry.slug}.shortTitle`) as string}
                 titleTag="h3"
                 side={((index % 3) - 1) as Side}
+                depth={depthMapOf(entry.image)}
               />
             </li>
           ))}

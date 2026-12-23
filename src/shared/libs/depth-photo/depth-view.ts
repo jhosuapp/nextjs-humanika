@@ -1,35 +1,29 @@
 import { FRAGMENT, VERTEX } from './shaders';
 
 /**
- * Photo with real depth: a small WebGL2 layer drawn over an <img>. The near
+ * Photo with real depth: a small WebGL2 canvas drawn over an <img>. The near
  * figures travel further than the background and whatever is not at the depth
  * under the pointer goes out of focus while it moves.
- * Loaded with a dynamic import by <DepthLayer>, only on the first hover.
+ * One view is moved from photo to photo: see depth-pool.ts.
  */
-type DepthPhoto = {
+type DepthView = {
+  /** Box the canvas is in now; `null` when it is free. */
+  layer: HTMLElement | null;
+  usedAt: number;
+  isLost: boolean;
+  load: (layer: HTMLElement, photo: HTMLImageElement, depth: HTMLImageElement) => void;
   /** Pointer inside the frame, 0…1 on both axes. */
   move: (x: number, y: number) => void;
   leave: () => void;
-  destroy: () => void;
+  release: () => void;
 };
 
 const SHIFT = 0.021;
 const ZOOM = 0.035;
 const BLUR = 0.011;
 
-const loadImage = async (src: string): Promise<HTMLImageElement> => {
-  const image = new Image();
-  image.src = src;
-  await image.decode();
-  return image;
-};
-
-const createDepthPhoto = async (
-  canvas: HTMLCanvasElement,
-  photo: HTMLImageElement,
-  depthSrc: string,
-): Promise<DepthPhoto | null> => {
-  const [depth] = await Promise.all([loadImage(depthSrc), photo.decode()]);
+const createDepthView = (): DepthView | null => {
+  const canvas = document.createElement('canvas');
   const gl = canvas.getContext('webgl2', { alpha: false, antialias: false });
   if (!gl) return null;
 
@@ -48,13 +42,14 @@ const createDepthPhoto = async (
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
   gl.useProgram(program);
 
-  [photo, depth].forEach((image, unit) => {
+  const textures = [0, 1].map((unit) => {
+    const texture = gl.createTexture();
     gl.activeTexture(gl.TEXTURE0 + unit);
-    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    return texture;
   });
   const uniform = (name: string) => gl.getUniformLocation(program, name);
   gl.uniform1i(uniform('uPhoto'), 0);
@@ -70,6 +65,7 @@ const createDepthPhoto = async (
 
   const target = { x: 0.5, y: 0.5, on: 0 };
   const now = { x: 0.5, y: 0.5, on: 0, blur: 0 };
+  let photoAspect = 1;
   let frame = 0;
   let last = 0;
 
@@ -83,7 +79,6 @@ const createDepthPhoto = async (
       gl.viewport(0, 0, width, height);
     }
     const aspect = width / height;
-    const photoAspect = photo.naturalWidth / photo.naturalHeight;
     gl.uniform2f(u.cover, Math.min(1, aspect / photoAspect), Math.min(1, photoAspect / aspect));
     gl.uniform2f(u.shift, (now.x - 0.5) * 2 * SHIFT, (now.y - 0.5) * 2 * SHIFT);
     gl.uniform2f(u.pointer, now.x, now.y);
@@ -126,23 +121,52 @@ const createDepthPhoto = async (
     frame = requestAnimationFrame(tick);
   };
 
-  draw();
+  const stop = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    canvas.style.visibility = 'hidden';
+  };
 
-  return {
+  const view: DepthView = {
+    layer: null,
+    usedAt: 0,
+    isLost: false,
+    load: (layer, photo, depth) => {
+      stop();
+      Object.assign(target, { x: 0.5, y: 0.5, on: 0 });
+      Object.assign(now, { x: 0.5, y: 0.5, on: 0, blur: 0 });
+      [photo, depth].forEach((image, unit) => {
+        gl.activeTexture(gl.TEXTURE0 + unit);
+        gl.bindTexture(gl.TEXTURE_2D, textures[unit]);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+      });
+      photoAspect = photo.naturalWidth / photo.naturalHeight;
+      layer.append(canvas);
+      view.layer = layer;
+      view.usedAt = performance.now();
+      draw();
+    },
     move: (x, y) => {
       Object.assign(target, { x, y, on: 1 });
+      view.usedAt = performance.now();
       wake();
     },
     leave: () => {
       Object.assign(target, { x: 0.5, y: 0.5, on: 0 });
       wake();
     },
-    destroy: () => {
-      cancelAnimationFrame(frame);
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
+    release: () => {
+      stop();
+      canvas.remove();
+      view.layer = null;
     },
   };
+  canvas.addEventListener('webglcontextlost', () => {
+    view.isLost = true;
+    view.release();
+  });
+  return view;
 };
 
-export { createDepthPhoto };
-export type { DepthPhoto };
+export { createDepthView };
+export type { DepthView };
