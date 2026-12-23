@@ -1,26 +1,16 @@
-import { useScroll, useTransform } from 'framer-motion';
 import Image from 'next/image';
-import { useRef, type JSX } from 'react';
+import type { JSX } from 'react';
 
 import { Container } from '@/src/features/home/components/container/Container';
-import { HumanikaScene } from '@/src/shared/components/stage/HumanikaScene';
 
 import { Text } from '../text/Text';
 import { WrapperMotion } from '../wrapper-motion/WrapperMotion';
 import styles from './meta-partner.module.css';
 
-/** Meta partnership on a translucent card: the floating "H" fill the section
- *  behind it and show through while they drift. */
+/** Meta partnership on the brand blue card. */
 const MetaPartner = (): JSX.Element => {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const gather = useTransform(scrollYProgress, [0, 1], [0.02, 0.34]);
-
   return (
-    <section ref={ref} className={styles.section}>
-      <div className={styles.stage} aria-hidden="true">
-        <HumanikaScene formation="assemble" progress={gather} />
-      </div>
+    <section className={styles.section}>
       <WrapperMotion>
         <Container padding="xl">
           <article className={styles.metaPartner}>
