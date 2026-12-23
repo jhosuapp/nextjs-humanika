@@ -1,106 +1,44 @@
-import { useRef, type JSX, type ReactNode } from 'react';
+import type { JSX } from 'react';
 
 import type { ITranslations } from '@/src/shared/interfaces/i18n.interface';
-import { Container } from '@/src/features/home/components/container/Container';
-import { Text } from '@/src/shared/components/text/Text';
-import { WrapperMotion } from '@/src/shared/components/wrapper-motion/WrapperMotion';
-import { revealDelay } from '@/src/shared/helpers/motion-variants';
 import { getSortedArticles } from '@/src/features/article/data/articles.registry';
-import { ArticleCard } from '@/src/features/blog/components/article-card/ArticleCard';
-import { useColumnCount } from '@/src/features/blog/hooks/useColumnCount';
+import { HeroItem } from '@/src/shared/components/motion/HeroItem';
+import { SplitTitle } from '@/src/shared/components/stage/SplitTitle';
+import { MainContent } from '@/src/shared/components/main-content/MainContent';
+import { ContactStage } from '@/src/shared/components/stage/ContactStage';
+import type { Side } from '@/src/shared/components/stage/RollCard';
 
+import { ArticleCard } from '../components/article-card/ArticleCard';
 import styles from './blog.module.css';
-import { MetaPartner } from '@/src/shared/components/meta-partner/MetaPartner';
 
 type BlogViewProps = { t: ITranslations };
 
-// Cards are built from the registry; every visible string is resolved from the
-// matching article namespace (loaded by pages/blog/index.tsx), so the listing
-// stays in sync with each article's own copy automatically.
+// Built from the registry; every visible string is resolved from the matching
+// article namespace (loaded by pages/blog/index.tsx), so the listing stays in
+// sync with each article's own copy. The newest article opens the page.
 const BlogView = ({ t }: BlogViewProps): JSX.Element => {
-  const articles = getSortedArticles();
-  const readMore = t('card.readMore') as string;
-
-  const gridRef = useRef<HTMLDivElement>(null);
-  const columnCount = useColumnCount(gridRef);
-
-  // Each card keeps its natural height; cards are dealt round-robin across the
-  // columns so the newest-first order still reads left-to-right, top-to-bottom.
-  const columns: ReactNode[][] = Array.from({ length: columnCount }, () => []);
-
-  articles.forEach((article, index) => {
-    const ns = article.slug;
-    const lead = t(`${ns}:hero.lead`, { returnObjects: true }) as string[];
-
-    columns[index % columnCount].push(
-      <WrapperMotion
-        key={ns}
-        className={styles.gridItem}
-        delay={revealDelay(index % columnCount)}
-      >
-        <ArticleCard
-          href={`/blog/${ns}`}
-          eyebrow={t(`${ns}:hero.eyebrow`) as string}
-          titleLead={t(`${ns}:hero.titleLead`) as string}
-          titleAccent={t(`${ns}:hero.titleAccent`) as string}
-          titleTrail={t(`${ns}:hero.titleTrail`) as string}
-          excerpt={lead[0] ?? ''}
-          readingTime={t(`${ns}:hero.meta.readingTime`) as string}
-          date={t(`${ns}:hero.meta.date`) as string}
-          cover={article.cover}
-          coverAlt={t(`${ns}:hero.imageAlt`) as string}
-          readMore={readMore}
-        />
-      </WrapperMotion>,
-    );
-  });
+  const [featured, ...rest] = getSortedArticles();
 
   return (
-    <div className={styles.page}>
-      <Container padding="xl">
-        <header className={styles.heading}>
-          <Text
-            tag="p"
-            variant="description_xs"
-            color="primary"
-            weight="semibold"
-            heroOrder={0}
-          >
-            {t('hero.eyebrow') as string}
-          </Text>
-
-          <Text
-            tag="h1"
-            variant="title"
-            color="secondary"
-            weight="bold"
-            heroOrder={1}
-          >
-            {t('hero.title') as string}
-          </Text>
-
-          <Text
-            tag="p"
-            variant="description"
-            color="muted"
-            weight="normal"
-            heroOrder={2}
-          >
-            {t('hero.description') as string}
-          </Text>
-        </header>
-
-        <div ref={gridRef} className={styles.grid}>
-          {columns.map((column, columnIndex) => (
-            <div key={columnIndex} className={styles.column}>
-              {column}
-            </div>
+    <MainContent>
+      <div className={styles.container}>
+        <section className={styles.hero}>
+          <header className={styles.head}>
+            <SplitTitle text={t('hero.title') as string} accentWords={1} />
+            <HeroItem as="p" order={2} className={styles.description}>
+              {t('hero.description') as string}
+            </HeroItem>
+          </header>
+          <ArticleCard t={t} article={featured} isFeatured />
+        </section>
+        <div className={styles.grid}>
+          {rest.map((article, index) => (
+            <ArticleCard key={article.slug} t={t} article={article} side={((index % 3) - 1) as Side} />
           ))}
         </div>
-      </Container>
-
-      <MetaPartner />
-    </div>
+      </div>
+      <ContactStage t={t} page="blog" />
+    </MainContent>
   );
 };
 

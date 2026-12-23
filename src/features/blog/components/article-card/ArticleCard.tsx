@@ -1,102 +1,32 @@
 import type { JSX } from 'react';
-import Image from 'next/image';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowRightLong } from '@fortawesome/free-solid-svg-icons';
 
-import { CustomLink } from '@/src/shared/components/custom-link/CustomLink';
-
-import styles from './article-card.module.css';
-import { Text } from '@/src/shared/components/text/Text';
+import type { ITranslations } from '@/src/shared/interfaces/i18n.interface';
+import type { ArticleEntry } from '@/src/features/article/data/articles.registry';
+import { RollCard, type Side } from '@/src/shared/components/stage/RollCard';
 
 type ArticleCardProps = {
-  href: string;
-  eyebrow: string;
-  titleLead: string;
-  titleAccent: string;
-  titleTrail: string;
-  excerpt: string;
-  readingTime: string;
-  date: string;
-  cover: string;
-  coverAlt: string;
-  readMore: string;
+  t: ITranslations;
+  article: ArticleEntry;
+  side?: Side;
+  /** Newest article: wide, above the fold. */
+  isFeatured?: boolean;
 };
 
-const ArticleCard = ({
-  href,
-  eyebrow,
-  titleLead,
-  titleAccent,
-  titleTrail,
-  excerpt,
-  readingTime,
-  date,
-  cover,
-  coverAlt,
-  readMore,
-}: ArticleCardProps): JSX.Element => {
+/** Blog card; its copy lives in the namespace of the article. */
+const ArticleCard = ({ t, article, side, isFeatured }: ArticleCardProps): JSX.Element => {
+  const read = (key: string) => t(`${article.slug}:hero.${key}`) as string;
+
   return (
-    <CustomLink to={href} className={`${styles.card} gl-gradient-box gl-card`}>
-      <figure className={styles.media}>
-        <Image
-          src={cover}
-          alt={coverAlt}
-          fill
-          sizes="(max-width: 700px) 100vw, 22rem"
-          className={styles.image}
-        />
-        <span className={styles.overlay} aria-hidden="true" />
-      </figure>
-
-      <div className={styles.body}>
-        <Text
-          tag="p"
-          variant="description_xs"
-          color="primary"
-          weight="semibold"
-          noMotion
-        >
-          {eyebrow}
-        </Text>
-
-        <Text
-          className={styles.title}
-          tag="h2"
-          variant="subtitle_small"
-          color="secondary"
-          weight="normal"
-          noMotion
-        >
-          {titleLead}
-          <strong className="gl-degradete-text font-bold">{titleAccent}</strong>
-          {titleTrail}
-        </Text>
-
-        <Text
-          className={ styles.excerpt }
-          tag="p"
-          variant="description_small"
-          color="muted"
-          weight="normal"
-          noMotion
-        >
-          {excerpt}
-        </Text>
-
-        <div className={styles.footer}>
-          <p className={styles.meta}>
-            <span>{date}</span>
-            <span className={styles.dot} aria-hidden="true" />
-            <span>{readingTime}</span>
-          </p>
-
-          <span className={styles.readMore}>
-            {readMore}
-            <FontAwesomeIcon icon={faArrowRightLong} aria-hidden="true" />
-          </span>
-        </div>
-      </div>
-    </CustomLink>
+    <RollCard
+      href={`/blog/${article.slug}`}
+      image={article.cover}
+      imageAlt={read('imageAlt')}
+      meta={['eyebrow', 'meta.date', 'meta.readingTime'].map(read).join(' • ')}
+      title={['titleLead', 'titleAccent', 'titleTrail'].map(read).join('')}
+      side={side}
+      isFeatured={isFeatured}
+      sizes={isFeatured ? '(max-width: 1023px) 90vw, 80rem' : undefined}
+    />
   );
 };
 

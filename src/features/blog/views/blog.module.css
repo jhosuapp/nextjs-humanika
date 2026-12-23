@@ -1,23 +1,34 @@
 @reference "tailwindcss";
 
-.page {
-  @apply w-full;
-  background: var(--background);
+.container {
+  @apply mx-auto w-[90%];
+  max-width: var(--limit-width);
 }
 
-.heading {
-  @apply flex flex-col items-center text-center gap-5 mx-auto;
-  max-width: 44rem;
+/* One screen: title on top, newest article filling the rest. */
+.hero {
+  @apply flex flex-col gap-7 pt-9 lg:gap-8 lg:pt-10;
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    height: calc(100svh - var(--h-header));
+    min-height: 40rem;
+    max-height: 62rem;
+  }
+}
+
+.head {
+  @apply grid shrink-0 gap-3 lg:grid-cols-2 lg:items-center lg:gap-16;
+  color: var(--text-secondary);
+}
+
+.description {
+  @apply m-0 max-w-xl text-base leading-relaxed lg:justify-self-end;
+  text-wrap: balance;
+  color: var(--text-muted);
 }
 
 .grid {
-  @apply flex items-start gap-6 list-none p-0 mt-12 lg:mt-16;
-}
-
-.column {
-  @apply flex flex-1 flex-col gap-6 min-w-0;
-}
-
-.gridItem {
-  @apply w-full;
+  @apply grid gap-x-7 gap-y-12 py-14 md:grid-cols-2 lg:grid-cols-3 lg:py-24;
 }
