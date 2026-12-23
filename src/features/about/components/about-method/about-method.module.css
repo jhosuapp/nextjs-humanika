@@ -1,102 +1,66 @@
 @reference "tailwindcss";
 
-.section {
-  @apply w-full py-20 lg:py-32;
-  background: var(--bg-section);
+.grid {
+  @apply m-0 grid list-none gap-4 p-0 lg:grid-cols-2 lg:gap-5;
+  perspective: 1300px;
 }
 
-.inner {
-  @apply mx-auto w-[90%];
-  max-width: 1400px;
+.item {
+  @apply h-full;
 }
 
-.columns {
-  @apply mt-8 grid lg:mt-10 lg:grid-cols-2 lg:gap-16;
+.card {
+  @apply grid h-full rounded-3xl p-3 sm:grid-cols-2;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
 }
 
-.pin {
-  @apply sticky hidden items-center justify-center lg:flex;
-  top: var(--h-header);
-  height: calc(100svh - var(--h-header));
-  perspective: 1500px;
+.media {
+  @apply relative overflow-hidden rounded-2xl;
+  aspect-ratio: 16 / 10;
 }
 
-.prism {
-  @apply relative;
-  --size: clamp(15rem, 25vw, 24rem);
-  width: var(--size);
-  height: var(--size);
-  transform-style: preserve-3d;
+.photo {
+  @apply object-cover;
 }
 
-.face {
-  @apply absolute inset-0 flex flex-col items-start justify-between rounded-3xl p-8;
-  font-size: calc(var(--size) * 0.3);
-  backface-visibility: hidden;
-}
-
-.face b {
-  @apply self-end font-semibold;
-  font-size: calc(var(--size) * 0.5);
-  line-height: 0.8;
-  letter-spacing: -0.06em;
-}
-
-.face[data-face='0'] {
-  background: linear-gradient(140deg, #00b1d7, #0077b8);
-  color: #ffffff;
-  transform: rotateY(0deg) translateZ(calc(var(--size) / 2));
-}
-
-.face[data-face='1'] {
-  background: linear-gradient(140deg, #ffffff, #dfe8f5);
-  color: #0099d6;
-  transform: rotateY(90deg) translateZ(calc(var(--size) / 2));
-}
-
-.face[data-face='2'] {
-  background: linear-gradient(140deg, #7ff8e6, #17f1d1);
-  color: #001643;
-  transform: rotateY(180deg) translateZ(calc(var(--size) / 2));
-}
-
-.face[data-face='3'] {
-  background: linear-gradient(140deg, #0b7fd0, #0b63c4);
-  color: #ffffff;
-  transform: rotateY(270deg) translateZ(calc(var(--size) / 2));
-}
-
-.steps {
-  @apply m-0 list-none p-0;
-}
-
-.step {
-  @apply flex flex-col justify-center gap-3 border-0 border-t border-solid py-10 lg:border-t-0;
-  border-color: var(--border-subtle);
-}
-
-@media (min-width: 1024px) {
-  .step {
-    min-height: 62svh;
-  }
+.copy {
+  @apply flex flex-col p-4 pt-6 sm:p-6 lg:p-7;
 }
 
 .number {
-  @apply text-5xl font-semibold lg:hidden;
-  letter-spacing: -0.05em;
-  color: var(--primary);
+  @apply w-fit font-bold;
+  font-size: clamp(2.75rem, 4vw, 3.75rem);
+  line-height: 0.95;
+  padding-bottom: 1.25rem;
 }
 
 .title {
   @apply m-0 font-semibold;
-  font-size: clamp(1.7rem, 3.2vw, 3rem);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+  font-size: clamp(1.2rem, 1.55vw, 1.45rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
   color: var(--text-secondary);
 }
 
 .text {
-  @apply m-0 max-w-lg text-base leading-relaxed lg:text-lg;
+  @apply m-0 mt-2.5 text-base leading-relaxed;
   text-wrap: pretty;
   color: var(--text-muted);
+}
+
+@media (min-width: 640px) {
+  .card {
+    min-height: 20.5rem;
+  }
+
+  .number {
+    @apply mb-auto;
+  }
+
+  .media {
+    aspect-ratio: auto;
+  }
 }

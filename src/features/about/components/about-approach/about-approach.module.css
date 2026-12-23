@@ -1,31 +1,48 @@
 @reference "tailwindcss";
 
-.section {
-  @apply mx-auto w-[90%] py-20 lg:py-36;
-  max-width: 1400px;
+.grid {
+  @apply m-0 grid list-none gap-x-6 gap-y-12 p-0 md:grid-cols-3 lg:gap-x-8;
 }
 
-.list {
-  @apply m-0 mt-14 list-none p-0 lg:mt-28;
+.card {
+  @apply flex min-w-0 flex-col gap-6;
 }
 
-.item {
-  @apply grid gap-5 border-0 border-t border-solid py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] lg:gap-16 lg:py-20;
-  border-color: var(--border-subtle);
+/* Takes the scroll bend from its top-left corner; the plane is the mask. */
+.media {
+  @apply relative w-full;
+  aspect-ratio: 6 / 5;
+  transform-origin: 0 0;
+}
+
+.plane {
+  @apply absolute inset-0 overflow-hidden rounded-[20px];
+  background: var(--stage-solid);
+}
+
+.zoom {
+  @apply absolute inset-0;
+}
+
+.photo {
+  @apply object-cover;
+}
+
+.copy {
+  @apply flex flex-col gap-3;
 }
 
 .title {
-  @apply m-0 text-xl font-semibold lg:text-2xl;
-  letter-spacing: -0.02em;
+  @apply m-0 font-medium;
+  font-size: clamp(1.3rem, 1.7vw, 1.6rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
   text-wrap: balance;
   color: var(--text-secondary);
 }
 
 .text {
-  @apply m-0 font-medium;
-  font-size: clamp(1.5rem, 3.1vw, 2.9rem);
-  line-height: 1.22;
-  letter-spacing: -0.03em;
+  @apply m-0 text-base leading-relaxed;
   text-wrap: pretty;
-  color: var(--text-secondary);
+  color: var(--text-muted);
 }

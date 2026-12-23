@@ -13,44 +13,49 @@
   },
   "sections": {
     "approach": {
-      "eyebrow": "Cómo pensamos",
-      "title": "Más que un chatbot",
+      "title": "Más que un *chatbot*",
       "description": "Tres ideas guían cada proyecto que hacemos.",
       "items": [
         {
-          "title": "Agentes conectados a su operación",
-          "text": "Un colaborador digital trabaja con los documentos, sistemas, procesos, permisos y canales de su organización, no solo con un guion de preguntas."
+          "title": "Agentes conectados a su *operación*",
+          "text": "Un colaborador digital trabaja con los documentos, sistemas, procesos, permisos y canales de su organización, no solo con un guion de preguntas.",
+          "alt": "Una funcionaria camina junto a un colaborador digital en una entidad"
         },
         {
-          "title": "Las personas deciden",
-          "text": "La IA prepara, responde y sugiere. Su equipo revisa, aprueba y atiende los casos que necesitan criterio humano."
+          "title": "Las *personas* deciden",
+          "text": "La IA prepara, responde y sugiere. Su equipo revisa, aprueba y atiende los casos que necesitan criterio humano.",
+          "alt": "Una ingeniera revisa unos planos con un colaborador digital antes de aprobarlos"
         },
         {
-          "title": "Resultados que se miden",
-          "text": "Cada agente tiene métricas de uso, resolución y escalamiento para saber qué funciona y qué ajustar."
+          "title": "*Resultados* que se miden",
+          "text": "Cada agente tiene métricas de uso, resolución y escalamiento para saber qué funciona y qué ajustar.",
+          "alt": "Vista de un edificio con el flujo de personas medido en tiempo real"
         }
       ]
     },
     "method": {
-      "eyebrow": "Método",
-      "title": "Cómo llevamos un agente a producción",
+      "title": "Cómo llevamos un *agente a producción*",
       "description": "Un proceso en cuatro etapas, del primer caso de uso a la operación diaria.",
       "items": [
         {
           "title": "Entendemos el desafío",
-          "text": "Definimos con su equipo el proceso, las personas que atiende y el resultado que se quiere lograr."
+          "text": "Definimos con su equipo el proceso, las personas que atiende y el resultado que se quiere lograr.",
+          "alt": "Una persona explica su caso a un colaborador digital en una oficina"
         },
         {
           "title": "Organizamos el conocimiento",
-          "text": "Reunimos los documentos, fuentes y reglas que el agente puede usar, y lo que no debe responder."
+          "text": "Reunimos los documentos, fuentes y reglas que el agente puede usar, y lo que no debe responder.",
+          "alt": "Una persona revisa documentos junto a un colaborador digital"
         },
         {
           "title": "Configuramos y probamos",
-          "text": "Diseñamos el agente, lo conectamos a sus canales y sistemas y lo probamos con casos reales antes de abrirlo."
+          "text": "Diseñamos el agente, lo conectamos a sus canales y sistemas y lo probamos con casos reales antes de abrirlo.",
+          "alt": "Una persona prueba una conversación con un colaborador digital"
         },
         {
           "title": "Operamos y mejoramos",
-          "text": "Supervisamos conversaciones y métricas, y ajustamos el agente a medida que su organización cambia."
+          "text": "Supervisamos conversaciones y métricas, y ajustamos el agente a medida que su organización cambia.",
+          "alt": "Una supervisora escucha y evalúa las conversaciones de un agente de IA"
         }
       ]
     }
