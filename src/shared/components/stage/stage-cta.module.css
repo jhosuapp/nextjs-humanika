@@ -1,0 +1,50 @@
+@reference "tailwindcss";
+
+.section {
+  @apply relative flex w-full items-end overflow-hidden lg:items-center;
+  min-height: min(86svh, 44rem);
+  background: var(--stage-bg);
+  color: var(--stage-ink);
+}
+
+/* Keeps the copy readable over the 3D pieces. */
+.section::after {
+  content: '';
+  @apply absolute inset-0 pointer-events-none;
+  background: var(--stage-veil-up);
+}
+
+@media (min-width: 1024px) {
+  .section::after {
+    background: var(--stage-veil);
+  }
+}
+
+.inner {
+  @apply relative z-10 mx-auto w-[90%] pb-12 lg:py-16;
+  max-width: var(--limit-width);
+}
+
+.copy {
+  @apply flex flex-col items-start gap-5;
+  max-width: 43rem;
+}
+
+.eyebrow {
+  @apply m-0 text-sm font-semibold;
+  color: var(--stage-muted);
+}
+
+.title {
+  @apply m-0 font-semibold;
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.description {
+  @apply m-0 max-w-lg text-base leading-relaxed lg:text-lg;
+  text-wrap: balance;
+  color: var(--stage-muted);
+}

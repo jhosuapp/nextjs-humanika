@@ -36,6 +36,30 @@
   --success: #16a34a;
   --success-soft: #22c55e;
 
+  /* 3D stages: soft grey panels, the same in both themes. */
+  --stage-ink: #001643;
+  --stage-muted: #4a5874;
+  --stage-solid: #e9eef7;
+  --stage-bg:
+    radial-gradient(60% 90% at 88% 0%, rgba(0, 177, 215, 0.2), transparent 65%),
+    radial-gradient(50% 80% at 8% 100%, rgba(23, 241, 209, 0.18), transparent 65%),
+    #e9eef7;
+  --stage-veil: linear-gradient(
+    90deg,
+    rgba(233, 238, 247, 0.96) 22%,
+    rgba(233, 238, 247, 0.6) 46%,
+    rgba(233, 238, 247, 0) 66%
+  );
+  --stage-veil-up: linear-gradient(
+    0deg,
+    rgba(233, 238, 247, 0.97) 42%,
+    rgba(233, 238, 247, 0.5) 62%,
+    rgba(233, 238, 247, 0) 80%
+  );
+  /* Neutral graphite (not navy) for the one stage with white text. */
+  --stage-graphite: #141416;
+  --stage-graphite-muted: #c4c6cc;
+
   --gradient-brand: linear-gradient(
     135deg,
     var(--primary) 0%,

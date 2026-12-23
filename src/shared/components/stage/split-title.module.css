@@ -1,0 +1,9 @@
+@reference "tailwindcss";
+
+.title {
+  @apply m-0 font-semibold;
+  font-size: clamp(1.95rem, 3.5vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}

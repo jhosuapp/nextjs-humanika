@@ -117,5 +117,12 @@
       "products": "Ver productos",
       "blog": "Leer artículos"
     }
+  },
+  "cta": {
+    "eyebrow": "Contacto",
+    "title": "Hablemos de su próximo colaborador digital",
+    "description": "Escríbanos por WhatsApp y le respondemos con una propuesta para el proceso que quiere mejorar.",
+    "button": "Hablar con el equipo",
+    "whatsappMessage": "Hola, quiero conocer más sobre Humanika y hablar con el equipo."
   }
 }

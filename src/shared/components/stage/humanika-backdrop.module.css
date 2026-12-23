@@ -1,0 +1,5 @@
+@reference "tailwindcss";
+
+.backdrop {
+  @apply pointer-events-none absolute inset-0 overflow-hidden;
+}

@@ -1,0 +1,32 @@
+@reference "tailwindcss";
+
+.groups {
+  @apply flex flex-col;
+}
+
+.row {
+  @apply grid gap-4 border-0 border-t border-solid py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:gap-10 lg:py-10;
+  border-color: var(--border-subtle);
+}
+
+.title {
+  @apply m-0 text-base font-semibold lg:pt-3;
+  color: var(--text-muted);
+}
+
+.items {
+  @apply m-0 flex list-none flex-wrap items-baseline gap-x-8 gap-y-1 p-0 lg:gap-x-12 lg:gap-y-2;
+}
+
+.item {
+  @apply font-semibold;
+  font-size: clamp(1.6rem, 3.7vw, 3.4rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  color: var(--text-secondary);
+  transition: color 0.3s ease;
+}
+
+.item:hover {
+  color: var(--primary);
+}

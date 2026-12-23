@@ -1,0 +1,45 @@
+@reference "tailwindcss";
+
+.name {
+  @apply block;
+}
+
+.word {
+  @apply inline-block whitespace-nowrap;
+}
+
+/* The box clips the vertical roll and is the part that slides on hover. */
+.letter {
+  @apply inline-block overflow-hidden align-top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) calc(min(var(--i) * 8ms, 300ms));
+}
+
+.letter > span {
+  @apply relative inline-block;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(min(var(--i) * 14ms, 600ms));
+}
+
+.letter > span::after {
+  content: attr(data-letter);
+  @apply absolute left-0;
+  top: 118%;
+}
+
+.name[data-shown='false'] .letter > span {
+  transform: translateY(118%);
+  transition-duration: 0s;
+  transition-delay: 0s;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :global([data-roll]):hover .letter {
+    transform: translateX(1.15em);
+  }
+
+  :global([data-roll]):hover .name[data-shown='true'] .letter > span {
+    transform: translateY(-118%);
+    transition-duration: 0.55s;
+  }
+}

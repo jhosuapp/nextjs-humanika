@@ -117,5 +117,12 @@
       "products": "View products",
       "blog": "Read articles"
     }
+  },
+  "cta": {
+    "eyebrow": "Contact",
+    "title": "Let's talk about your next digital coworker",
+    "description": "Message us on WhatsApp and we will reply with a proposal for the process you want to improve.",
+    "button": "Talk to the team",
+    "whatsappMessage": "Hi, I would like to know more about Humanika and talk to the team."
   }
 }

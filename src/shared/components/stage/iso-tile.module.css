@@ -1,0 +1,40 @@
+@reference "tailwindcss";
+
+.scene {
+  @apply flex h-full w-full items-center justify-center;
+  perspective: 1400px;
+}
+
+.stack {
+  @apply relative block;
+  --size: clamp(8.5rem, 17vw, 15rem);
+  width: var(--size);
+  height: var(--size);
+  margin-top: 18%;
+  transform-style: preserve-3d;
+}
+
+.plate {
+  @apply absolute inset-0 flex items-center justify-center;
+  border-radius: 22%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.plate[data-layer='0'] {
+  background: #0b63c4;
+  box-shadow: 0 0 60px 6px rgba(0, 60, 130, 0.28);
+}
+
+.plate[data-layer='1'] {
+  background: linear-gradient(135deg, #0b7fd0, #0099d6);
+}
+
+.plate[data-layer='2'] {
+  background: linear-gradient(135deg, #00b1d7, #4fd3ec);
+}
+
+.plate[data-layer='3'] {
+  background: linear-gradient(135deg, #17f1d1, #7ff8e6);
+  color: #001643;
+  font-size: calc(var(--size) * 0.36);
+}
