@@ -1,0 +1,179 @@
+@reference "tailwindcss";
+
+.section {
+  @apply relative w-full;
+  background: var(--bg-section);
+}
+
+.viewport {
+  @apply pb-14 pt-9;
+}
+
+.head {
+  @apply mx-auto mb-9 grid w-[90%] gap-3 lg:mb-0 lg:grid-cols-2 lg:items-center lg:gap-16;
+  max-width: var(--limit-width);
+  color: var(--text-secondary);
+}
+
+.description {
+  @apply m-0 max-w-xl text-base leading-relaxed lg:justify-self-end lg:text-lg;
+  text-wrap: balance;
+  color: var(--text-muted);
+}
+
+.track {
+  @apply m-0 mx-auto flex w-[90%] list-none flex-col gap-6 p-0;
+}
+
+.cell {
+  @apply m-0;
+}
+
+.card {
+  @apply flex h-full w-full flex-col overflow-hidden rounded-3xl no-underline;
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-floating);
+  color: var(--text-secondary);
+}
+
+.card:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 4px;
+}
+
+.media {
+  @apply relative m-0 aspect-[4/3] w-full shrink-0 overflow-hidden;
+  background: var(--stage-solid);
+}
+
+.mediaInner {
+  @apply absolute inset-y-0 -left-[14%] block w-[128%];
+}
+
+.image {
+  @apply object-cover;
+}
+
+.logo {
+  @apply absolute bottom-4 left-4 flex items-center justify-center rounded-2xl p-4;
+  width: 9rem;
+  height: 5.5rem;
+  background: #ffffff;
+}
+
+.logo[data-plate='festival-pollo'],
+.logo[data-plate='pepsico'] {
+  background: linear-gradient(140deg, #0099d6, #0b63c4);
+}
+
+.logo img {
+  @apply h-full w-full object-contain;
+}
+
+.body {
+  @apply flex min-w-0 flex-1 flex-col gap-3.5 p-6 md:p-10;
+}
+
+.eyebrow {
+  @apply m-0 text-sm font-semibold;
+  color: var(--text-muted);
+}
+
+.title {
+  @apply m-0 font-semibold;
+  font-size: clamp(1.6rem, 2.4vw, 2.3rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.excerpt {
+  @apply m-0 text-base leading-relaxed;
+  text-wrap: pretty;
+  color: var(--text-muted);
+}
+
+.tags {
+  @apply m-0 flex list-none flex-wrap gap-2 p-0 text-sm;
+}
+
+.tags li {
+  @apply rounded-full px-3.5 py-1;
+  border: 1px solid var(--border-subtle);
+}
+
+.more {
+  @apply mt-auto inline-flex items-center gap-3 pt-3 font-semibold;
+}
+
+.more svg {
+  @apply transition-transform duration-300;
+}
+
+.card:hover .more svg {
+  transform: translateX(6px);
+}
+
+.progress {
+  @apply hidden;
+}
+
+@media (min-width: 1024px) {
+  .track {
+    max-width: var(--limit-width);
+  }
+
+  .card {
+    @apply flex-row;
+    min-height: 32rem;
+  }
+
+  .media {
+    @apply aspect-auto h-auto w-[43%];
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .section {
+    height: calc(var(--count) * 78svh);
+  }
+
+  .viewport {
+    @apply sticky flex flex-col justify-between py-7;
+    top: var(--h-header);
+    height: calc(100svh - var(--h-header));
+    overflow: clip;
+  }
+
+  .stage {
+    perspective: 1700px;
+  }
+
+  .track {
+    @apply mx-0 w-max flex-row gap-10;
+    max-width: none;
+    --card-w: min(80vw, 66rem);
+    padding-inline: calc((100vw - var(--card-w)) / 2);
+    transform-style: preserve-3d;
+  }
+
+  .cell {
+    width: var(--card-w);
+    height: min(60svh, 34rem);
+  }
+
+  .card {
+    min-height: 0;
+  }
+
+  .progress {
+    @apply mx-auto block h-1 overflow-hidden rounded-full;
+    width: 14rem;
+    background: var(--border-subtle);
+  }
+
+  .progress span {
+    @apply block h-full w-full origin-left;
+    background: var(--primary);
+  }
+}
