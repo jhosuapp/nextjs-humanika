@@ -24,15 +24,23 @@
   );
 }
 
+/* The stops draw a blurred light without `filter: blur()` (see AmbientOrbs). */
 .orb {
   @apply pointer-events-none absolute rounded-full;
-  width: 360px;
-  height: 360px;
-  right: -120px;
-  bottom: -180px;
-  filter: blur(60px);
-  opacity: 0.55;
-  background: radial-gradient(circle, rgba(23, 241, 209, 0.5), transparent 70%);
+  width: 558px;
+  height: 558px;
+  right: -219px;
+  bottom: -279px;
+  background: radial-gradient(
+    closest-side,
+    rgba(23, 241, 209, 0.159) 0%,
+    rgba(23, 241, 209, 0.152) 11%,
+    rgba(23, 241, 209, 0.125) 25%,
+    rgba(23, 241, 209, 0.045) 56%,
+    rgba(23, 241, 209, 0.02) 69%,
+    rgba(23, 241, 209, 0.005) 86%,
+    transparent 100%
+  );
 }
 
 .copy {

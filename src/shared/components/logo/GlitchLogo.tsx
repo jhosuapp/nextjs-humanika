@@ -2,7 +2,7 @@ import { useReducedMotion } from 'framer-motion';
 import { useEffect, useState, type ComponentType, type JSX } from 'react';
 
 import { whenIdle } from '@/src/shared/helpers/when-idle';
-import { useLoaderStore } from '@/src/shared/stores/loader.store';
+import { useHasOpened } from '@/src/shared/hooks/useHasOpened';
 import { useThemeStore } from '@/src/shared/stores/theme.store';
 
 import { Logo, type LogoProps } from './Logo';
@@ -16,11 +16,11 @@ import styles from './glitch-logo.module.css';
  */
 const GlitchLogo = (props: LogoProps): JSX.Element => {
   const reduce = useReducedMotion();
-  const isPageOpen = useLoaderStore((state) => state.isReady);
+  const hasOpened = useHasOpened();
   // The letter is fitted to the light version of the file.
   const isLight = useThemeStore((state) => state.theme === 'light');
   const [Letter, setLetter] = useState<ComponentType | null>(null);
-  const isAlive = isPageOpen && isLight && !reduce;
+  const isAlive = hasOpened && isLight && !reduce;
 
   useEffect(() => {
     if (!isAlive) return;

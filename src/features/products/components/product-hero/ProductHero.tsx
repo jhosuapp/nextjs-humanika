@@ -1,6 +1,5 @@
 import type { JSX, MouseEvent } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import { faArrowDown } from "@fortawesome/free-solid-svg-icons";
@@ -8,6 +7,7 @@ import { faArrowDown } from "@fortawesome/free-solid-svg-icons";
 import type { ITranslations } from "@/src/shared/interfaces/i18n.interface";
 import type { ProductEntry } from "@/src/features/products/types/product.types";
 import { Container } from "@/src/features/home/components/container/Container";
+import { AmbientOrbs } from "@/src/shared/components/ambient-orbs/AmbientOrbs";
 import { Button } from "@/src/shared/components/button/Button";
 import { useLenisStore } from "@/src/shared/stores/lenis.store";
 import { HeroItem } from "@/src/shared/components/motion/HeroItem";
@@ -33,7 +33,6 @@ const ProductHero = ({
   demoUrl,
   useCaseId,
 }: ProductHeroProps): JSX.Element => {
-  const reduce = useReducedMotion();
   const lenis = useLenisStore((state) => state.lenis);
   const category = t(`categories.${entry.category}`) as string;
 
@@ -46,18 +45,7 @@ const ProductHero = ({
 
   return (
     <section className={styles.hero}>
-      <div className={styles.orbs} aria-hidden="true">
-        <motion.span
-          className={`${styles.orb} ${styles.orbCyan}`}
-          animate={reduce ? undefined : { x: [0, 24, 0], y: [0, -16, 0] }}
-          transition={{ duration: 14, ease: "easeInOut", repeat: Infinity }}
-        />
-        <motion.span
-          className={`${styles.orb} ${styles.orbTeal}`}
-          animate={reduce ? undefined : { x: [0, -28, 0], y: [0, 20, 0] }}
-          transition={{ duration: 18, ease: "easeInOut", repeat: Infinity }}
-        />
-      </div>
+      <AmbientOrbs />
 
       {/* Layout lives on an inner div: classes merged onto Container's own
           `.container` (flex) would depend on CSS load order between routes. */}

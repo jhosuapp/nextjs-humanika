@@ -13,6 +13,7 @@ import type { ReactNode } from 'react';
 import { Children, useRef } from 'react';
 
 import { cn } from '@/src/shared/libs/cn';
+import { useLoaderStore } from '@/src/shared/stores/loader.store';
 
 import styles from './marquee.module.css';
 
@@ -60,7 +61,8 @@ const Marquee = ({
   });
 
   useAnimationFrame((_t, delta) => {
-    if (reduce || !isInView) return;
+    // Still behind the curtain: nobody would see it move.
+    if (reduce || !isInView || !useLoaderStore.getState().isOpen) return;
     if (pauseOnHover && hoveredRef.current) return;
     const dir = direction === 'left' ? 1 : -1;
     const baseMove = (speed * dir * delta) / 1000;

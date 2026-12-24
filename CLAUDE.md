@@ -79,6 +79,14 @@ All timings live in `src/shared/helpers/motion-variants.ts` (`REVEAL`, `WORDS`, 
 - **3D scenes:** never animate `opacity` on an element that contains `preserve-3d` children (it flattens them); avoid `backdrop-filter` / `filter: blur()` inside 3D stacks (iOS Safari crashes).
 - **Bespoke motion** (ProductDemo 3D, ProcessSteps, Parallax, Marquee, AnimatedCounter, PageTransition) is allowed, but still uses `EASE` / `REVEAL.amount` where it has a scroll trigger.
 
+### First-load intro (`src/shared/layouts/pageTransition/intro`)
+
+The counter, the bar and the "H" of the first load play **without the main thread**, so a phone busy with hydration can't slow them down. Keep it that way:
+
+- Only `transform` and `opacity` move, in `em` (percentages leave the compositor). No `filter`, no sizes, and never frame by frame from JavaScript.
+- `intro-timeline.ts` simulates the count, `intro-tracks.ts` turns it into keyframes. The waiting part travels in the server HTML and plays from the first paint; when the page loads, `play-intro.ts` swaps it for a score that finishes sooner.
+- Whatever costs work on a page (videos, endless animations, 3D) waits for `useHasOpened()`. Soft lights are gradients (`AmbientOrbs`), not `blur()`.
+
 ### 3D "H" stage (`src/shared/libs/h-scene`)
 
 Glossy 3D "H", each in a different typeface, drawn with plain WebGL2 (no three.js). Use it through `HumanikaScene` (or `HumanikaBackdrop` behind a hero); it is imported when the browser is idle and never reaches the main bundle.

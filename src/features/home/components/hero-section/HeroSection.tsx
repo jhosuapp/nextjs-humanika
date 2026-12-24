@@ -1,6 +1,6 @@
 import type { JSX } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { BotEmbed } from '../bot-embed/BotEmbed';
+import { AmbientOrbs } from '@/src/shared/components/ambient-orbs/AmbientOrbs';
 import { Text } from '@/src/shared/components/text/Text';
 import { Container } from '../container/Container';
 import { Button } from '@/src/shared/components/button/Button';
@@ -18,22 +18,9 @@ type HeroSectionProps = {
 };
 
 const HeroSection = ({ t, tbot }: HeroSectionProps):JSX.Element => {
-  const reduce = useReducedMotion();
-
   return (
     <section className={ styles.heroSection }>
-      <div className={styles.heroSection__orbs} aria-hidden="true">
-        <motion.span
-          className={`${styles.heroSection__orb} ${styles.heroSection__orbCyan}`}
-          animate={reduce ? undefined : { x: [0, 24, 0], y: [0, -16, 0] }}
-          transition={{ duration: 14, ease: 'easeInOut', repeat: Infinity }}
-        />
-        <motion.span
-          className={`${styles.heroSection__orb} ${styles.heroSection__orbTeal}`}
-          animate={reduce ? undefined : { x: [0, -28, 0], y: [0, 20, 0] }}
-          transition={{ duration: 18, ease: 'easeInOut', repeat: Infinity }}
-        />
-      </div>
+      <AmbientOrbs />
       {/* Copy first, as phones show it: slow ones paint the page while it is
           still arriving, and the frame would jump down when the copy lands. */}
       <Container className={ styles.heroSection__wrapper } padding='md'>

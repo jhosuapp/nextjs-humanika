@@ -45,17 +45,33 @@ const letterPath = (open: number, { turn = open, inset = 0 } = {}): string => {
   return toPath(outline(inset).map(([x, y]) => [x * cos - y * sin, x * sin + y * cos]));
 };
 
+/** Full curtain with the letter cut out of it: the window to the page. */
+const windowPath = (open: number): string => `${CURTAIN}${letterPath(open)}`;
+
+/** How much later than the window its white border opens, and how far it reaches
+ *  under the curtain (letter units), so no seam shows between the two. */
+const BORDER = { lag: 0.12, overlap: 0.4 } as const;
+
 /**
- * Full curtain with the letter cut out of it. With `lag` the cut starts later,
- * from the inside of the strokes, and catches up at the end: stacked layers
- * leave even borders around the page.
+ * White border of the window. It starts as the whole letter, opens from the
+ * inside of the strokes and gets thinner until it leaves with the window.
  */
-const windowPath = (open: number, lag: number): string => {
-  if (open < 0) return CURTAIN;
-  if (!lag) return `${CURTAIN}${letterPath(open)}`;
-  const cut = clamp01((open - lag) / (1 - lag));
-  if (cut <= 0) return CURTAIN;
-  return `${CURTAIN}${letterPath(open, { inset: HALF.bar * (1 - cut) ** 1.6 })}`;
+const borderPath = (open: number): string => {
+  const outer = letterPath(open, { inset: -BORDER.overlap });
+  const cut = clamp01((open - BORDER.lag) / (1 - BORDER.lag));
+  if (!cut) return outer;
+  return `${outer}${letterPath(open, { inset: HALF.bar * (1 - cut) ** 1.6 })}`;
+};
+
+/** Where the pieces of the flat bar are while it folds into the letter. */
+type FoldPose = {
+  /** Centre of one stem; the other one mirrors it. */
+  x: number;
+  y: number;
+  /** Turn of both stems, in degrees. */
+  angle: number;
+  /** Thickness of the crossbar, from the one of the flat bar (1) to its own. */
+  thickness: number;
 };
 
 /**
@@ -63,34 +79,18 @@ const windowPath = (open: number, lag: number): string => {
  * end of the crossbar (one up, one down) and slides along it to its place, so
  * the three pieces never come apart. At 1 it matches `letterPath(0)` exactly.
  */
-const foldPath = (fold: number): string => {
+const foldPose = (fold: number): FoldPose => {
   const turn = easeInOut(clamp01(fold / 0.78));
   const slide = easeInOut(clamp01((fold - 0.22) / 0.78));
   const angle = (Math.PI / 2) * turn;
-  const along: Point = [Math.cos(angle), -Math.sin(angle)];
-  const across: Point = [Math.sin(angle), Math.cos(angle)];
-  const halfLength = STEM.height / 2;
-  const halfWidth = STEM.width / 2;
-  const cx = BAR.width / 2 + along[0] * halfLength * (1 - slide) + across[0] * halfWidth * turn;
-  const cy = along[1] * halfLength * (1 - slide) + across[1] * halfWidth * turn;
-
-  const stem: Point[] = ([[-1, -1], [1, -1], [1, 1], [-1, 1]] as Point[]).map(([a, b]) => [
-    cx + along[0] * halfLength * a + across[0] * halfWidth * b,
-    cy + along[1] * halfLength * a + across[1] * halfWidth * b,
-  ]);
-  const opposite = stem.map(([x, y]): Point => [-x, -y]);
-  const halfBar = (STEM.width + (BAR.height - STEM.width) * turn) / 2;
-  const x = BAR.width / 2 + 0.3; // hairline overlap: no seams between pieces
-  const bar: Point[] = [[-x, -halfBar], [x, -halfBar], [x, halfBar], [-x, halfBar]];
-  return [stem, bar, opposite].map(toPath).join("");
+  const along = (STEM.height / 2) * (1 - slide);
+  const across = (STEM.width / 2) * turn;
+  return {
+    x: BAR.width / 2 + Math.cos(angle) * along + Math.sin(angle) * across,
+    y: -Math.sin(angle) * along + Math.cos(angle) * across,
+    angle: (-angle * 180) / Math.PI,
+    thickness: 1 + (BAR.height / STEM.width - 1) * turn,
+  };
 };
 
-/** The loading bar filled up to `fill` 0…1 (from the left). */
-const fillPath = (fill: number): string => {
-  const left = -FLAT_WIDTH / 2;
-  const right = left + FLAT_WIDTH * clamp01(fill);
-  const half = STEM.width / 2;
-  return toPath([[left, -half], [right, -half], [right, half], [left, half]]);
-};
-
-export { clamp01, fillPath, foldPath, letterPath, windowPath };
+export { BAR, FLAT_WIDTH, STEM, borderPath, clamp01, foldPose, letterPath, windowPath };

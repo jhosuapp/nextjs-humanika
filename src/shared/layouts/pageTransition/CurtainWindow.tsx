@@ -1,34 +1,48 @@
-import { motion, useTransform } from 'framer-motion';
+import { motion, useTransform, type MotionValue } from 'framer-motion';
 import type { JSX } from 'react';
 
-import { windowPath } from './h-window';
+import { borderPath, clamp01, letterPath, windowPath } from './h-window';
+import { LIGHT_AT_REST } from './intro/intro-tracks';
+import styles from './page-transition.module.css';
 import type { CurtainValues } from './usePageCurtain';
 
-/** Bottom → top. The top one opens first and the white one follows it, so the
- *  page shows up from inside the strokes of a white letter. */
-const LAYERS = [
-  { fill: '#ffffff', lag: 0.12 },
-  { fill: 'url(#curtain)', lag: 0 },
-] as const;
+/** Degrees the light turns while the window opens. */
+const LIGHT_OPENING = 60;
 
-type LayerProps = (typeof LAYERS)[number] & Pick<CurtainValues, 'open'>;
+type EchoProps = { echo: MotionValue<number>; delay: number };
 
-const Layer = ({ fill, lag, open }: LayerProps): JSX.Element => {
-  const d = useTransform(open, (value) => windowPath(value, lag));
-  return <motion.path d={d} fill={fill} fillRule="evenodd" />;
+/** Outline of the letter that grows and fades when the "H" locks. */
+const Echo = ({ echo, delay }: EchoProps): JSX.Element => {
+  const progress = useTransform(echo, (value) => clamp01((value - delay) / (1 - delay)));
+  const d = useTransform(progress, (value) => letterPath(value * 0.42, { turn: 0 }));
+  const strokeOpacity = useTransform(progress, (value) => (value > 0 ? 0.7 * (1 - value) ** 2 : 0));
+  return <motion.path d={d} fill="none" stroke="#ffffff" strokeWidth="1.5" strokeOpacity={strokeOpacity} />;
 };
 
-/** The curtain itself, with the "H" cut out as a window to the page. */
-const CurtainWindow = ({ fill, fold, open }: CurtainValues): JSX.Element => {
-  // The light travels across the gradient while the page loads and opens.
+type CurtainWindowProps = Pick<CurtainValues, 'open' | 'echo'> & {
+  /** The first load: the letter sends out two echoes when it locks. */
+  hasEcho: boolean;
+};
+
+/** The curtain with the "H" cut out as a window to the page. It opens inside a
+ *  white letter, so the page shows up from inside its strokes. */
+const CurtainWindow = ({ open, echo, hasEcho }: CurtainWindowProps): JSX.Element => {
+  // Closed for good while <Intro> plays: nothing to draw yet.
+  const visibility = useTransform(open, (value) => (value < 0 ? 'hidden' : 'inherit'));
+  const curtain = useTransform(open, (value) => windowPath(Math.max(0, value)));
+  const border = useTransform(open, (value) => borderPath(Math.max(0, value)));
   const gradientTransform = useTransform(
-    [fill, fold, open],
-    ([loaded, folded, opened]: number[]) =>
-      `rotate(${loaded * 70 + folded * 50 + Math.max(0, opened) * 60})`,
+    open,
+    (value) => `rotate(${LIGHT_AT_REST + Math.max(0, value) * LIGHT_OPENING})`,
   );
 
   return (
-    <>
+    <motion.svg
+      className={styles.svg}
+      style={{ visibility }}
+      viewBox="-500 -500 1000 1000"
+      preserveAspectRatio="xMidYMid slice"
+    >
       <defs>
         <motion.linearGradient
           id="curtain"
@@ -44,10 +58,15 @@ const CurtainWindow = ({ fill, fold, open }: CurtainValues): JSX.Element => {
           <stop offset="1" stopColor="var(--fifth)" />
         </motion.linearGradient>
       </defs>
-      {LAYERS.map((layer) => (
-        <Layer key={layer.fill} {...layer} open={open} />
-      ))}
-    </>
+      <motion.path d={border} fill="#ffffff" fillRule="evenodd" />
+      <motion.path d={curtain} fill="url(#curtain)" fillRule="evenodd" />
+      {hasEcho ? (
+        <>
+          <Echo echo={echo} delay={0} />
+          <Echo echo={echo} delay={0.16} />
+        </>
+      ) : null}
+    </motion.svg>
   );
 };
 

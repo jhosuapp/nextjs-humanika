@@ -150,28 +150,3 @@
   @apply hidden sm:block text-xs;
   color: var(--text-muted);
 }
-
-/* Ambient orbs (same treatment as the home hero) */
-.orbs {
-  @apply absolute inset-0 z-0 pointer-events-none overflow-hidden;
-}
-
-.orb {
-  @apply absolute rounded-full opacity-65;
-  filter: blur(60px);
-  will-change: transform;
-}
-
-.orbCyan {
-  @apply h-[420px] w-[420px] top-[-80px] right-[-60px];
-  background: radial-gradient(circle, rgba(0, 190, 255, 0.55), transparent 70%);
-}
-
-.orbTeal {
-  @apply h-[480px] w-[480px] bottom-[-120px] left-[-120px];
-  background: radial-gradient(
-    circle,
-    rgba(23, 241, 209, 0.45),
-    transparent 70%
-  );
-}

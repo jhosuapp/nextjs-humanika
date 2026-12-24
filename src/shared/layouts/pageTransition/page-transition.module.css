@@ -16,6 +16,8 @@
 
 .overlay {
   @apply pointer-events-none fixed inset-0 z-[9998] overflow-hidden;
+  /* The curtain measures everything against its own longest side (`cqmax`). */
+  container-type: size;
   /* Safety net: if the scripts never run, the page still shows up.
      `usePageCurtain` turns it off as soon as it takes over. */
   animation: curtain-failsafe 0s linear 9s forwards;
@@ -29,38 +31,4 @@
 
 .svg {
   @apply absolute inset-0 block h-full w-full;
-}
-
-/* Digits are painted from attributes, so they are not text of the page. The
-   masks are as tall as the figures, flush with the corner of the screen. */
-.counter {
-  --figure: 0.78em;
-  @apply absolute bottom-0 left-0 flex text-white;
-  font-size: clamp(5rem, 8.4vw, 10rem);
-  line-height: var(--figure);
-  font-weight: 400;
-  letter-spacing: 0;
-  font-variant-numeric: tabular-nums;
-}
-
-.wheel {
-  @apply block overflow-hidden;
-  height: var(--figure);
-}
-
-.leave,
-.strip,
-.strip > span {
-  @apply block;
-}
-
-.leave {
-  @apply overflow-hidden;
-  height: var(--figure);
-}
-
-.strip > span::before {
-  @apply block;
-  height: var(--figure);
-  content: attr(data-digit);
 }

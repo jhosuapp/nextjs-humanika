@@ -1,0 +1,88 @@
+@reference "tailwindcss";
+
+/* Opaque on purpose: browsers skip whatever is behind it. */
+.intro {
+  @apply absolute inset-0 overflow-hidden;
+  background: var(--primary);
+}
+
+/* The gradient of the curtain (`CurtainWindow`), same colours and length, on a
+   square that covers the screen at any angle. Only its angle moves. */
+.light {
+  --side: 142vmax;
+  @apply absolute left-1/2 top-1/2 max-w-none;
+  width: var(--side);
+  height: var(--side);
+  margin: calc(var(--side) / -2);
+  will-change: transform;
+}
+
+/* 1em = 100 units of the curtain: a tenth of the longest side of the screen. */
+.mark {
+  @apply absolute left-1/2 top-1/2;
+  font-size: 10vmax;
+}
+
+@supports (width: 1cqmax) {
+  .light {
+    --side: 142cqmax;
+  }
+
+  .mark {
+    /* With decimals: `left` and `top` would lose them. */
+    left: 0;
+    top: 0;
+    transform: translate(50cqw, 50cqh);
+    font-size: 10cqmax;
+  }
+}
+
+.mark span {
+  @apply absolute left-0 top-0 block bg-white;
+}
+
+.mark .track {
+  opacity: 0.28;
+}
+
+.mark .fill {
+  transform-origin: left;
+}
+
+.letter {
+  opacity: 0;
+}
+
+/* Digits are painted from attributes, so they are not text of the page. The
+   masks are as tall as the figures, flush with the corner of the screen. */
+.counter {
+  --figure: 0.78em;
+  @apply absolute bottom-0 left-0 flex text-white;
+  font-size: clamp(5rem, 8.4vw, 10rem);
+  line-height: var(--figure);
+  font-weight: 400;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.wheel {
+  @apply block overflow-hidden;
+  height: var(--figure);
+}
+
+.leave,
+.strip,
+.strip > span {
+  @apply block;
+}
+
+.leave {
+  @apply overflow-hidden;
+  height: var(--figure);
+}
+
+.strip > span::before {
+  @apply block;
+  height: var(--figure);
+  content: attr(data-digit);
+}

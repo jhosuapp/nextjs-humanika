@@ -1,5 +1,6 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPlay } from '@fortawesome/free-solid-svg-icons';
+import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useEffect, useRef, useState, type JSX } from 'react';
 
@@ -9,8 +10,12 @@ import { BotStage } from '@/src/features/bot/views/BotStage';
 import { ChatPanel } from '@/src/features/bot/components/chat-panel/ChatPanel';
 import { useBotEngine } from '@/src/features/bot/hooks/useBotEngine';
 import { useMicPermission } from '@/src/features/bot/hooks/useMicPermission';
+import { useHasOpened } from '@/src/shared/hooks/useHasOpened';
 
 import styles from './bot-embed.module.css';
+
+/** First frame of the video, light enough to paint the hero before it loads. */
+const POSTER = '/images/bot-poster.webp';
 
 interface Props {
   t: ITranslations;
@@ -51,27 +56,22 @@ const BotEmbedInner = ({ t }: Props): JSX.Element => {
 
 const BotEmbed = ({ t }: Props): JSX.Element => {
   const [armed, setArmed] = useState(false);
-  const [isVideoReady, setIsVideoReady] = useState(false);
 
-  // The poster paints first; the looping video (~470 KB) waits for the page load.
-  useEffect(() => {
-    const showVideo = () => setIsVideoReady(true);
-    if (document.readyState === 'complete') {
-      const id = setTimeout(showVideo, 0);
-      return () => clearTimeout(id);
-    }
-    window.addEventListener('load', showVideo, { once: true });
-    return () => window.removeEventListener('load', showVideo);
-  }, []);
+  // The poster paints first; the looping video (~470 KB) waits until the page is
+  // open: phones cannot decode it and move the curtain at the same time.
+  const isVideoReady = useHasOpened();
 
   return (
     <div className={styles.wrapper}>
+      {/* The largest image of the first screen: ahead of the rest. */}
+      <Head>
+        <link key="poster" rel="preload" as="image" href={POSTER} fetchPriority="high" />
+      </Head>
       <div className={`${styles.frame} gl-gradient-box`}>
         <video
           className={styles.previewVideo}
           src={isVideoReady ? VIDEOS.defaultWait : undefined}
-          // First frame as a light WebP so the hero paints before the video loads.
-          poster="/images/bot-poster.webp"
+          poster={POSTER}
           autoPlay
           muted
           loop
