@@ -8,14 +8,16 @@ import {
   getProductBySlug,
   getProductSlugs,
 } from "@/src/features/products/data/products.registry";
+import { relatedToProduct } from "@/src/features/related/helpers/resolve-related";
+import type { RelatedLink } from "@/src/features/related/types/related.types";
 import { buildProductJsonLd } from "@/src/features/products/helpers/build-product-json-ld";
 import { SITE_URL } from "@/src/config/site";
 import { PageLayout } from "@/src/shared/layouts/page-layout/PageLayout";
 import { PageTransition } from "@/src/shared/layouts/pageTransition/PageTransition";
 
-type ProductPageProps = { slug: string };
+type ProductPageProps = { slug: string; related: RelatedLink[] };
 
-export default function ProductPage({ slug }: ProductPageProps) {
+export default function ProductPage({ slug, related }: ProductPageProps) {
   const { t } = useTranslation("products");
   const { locale } = useRouter();
   const entry = getProductBySlug(slug);
@@ -41,7 +43,7 @@ export default function ProductPage({ slug }: ProductPageProps) {
       jsonLd={jsonLd}
     >
       <PageTransition>
-        <ProductDetailView t={t} entry={entry} />
+        <ProductDetailView t={t} entry={entry} related={related} />
       </PageTransition>
     </PageLayout>
   );
@@ -63,6 +65,7 @@ export async function getStaticProps({
   return {
     props: {
       slug,
+      related: relatedToProduct(slug, locale),
       ...(await serverSideTranslations(locale ?? "es", ["common", "products"])),
     },
   };

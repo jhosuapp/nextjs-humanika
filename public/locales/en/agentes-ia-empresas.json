@@ -131,7 +131,7 @@
     "eyebrow": "Education sector",
     "title": "Use cases in education",
     "paragraphs": [
-      "In educational institutions, AI agents can support high-volume processes such as:"
+      "In [educational institutions](/casos-de-exito/cundinamarca), AI agents can support high-volume processes such as:"
     ],
     "useCases": [
       "Admissions.",
@@ -156,7 +156,7 @@
     "eyebrow": "Business sector",
     "title": "Use cases in companies",
     "paragraphs": [
-      "In medium and large companies, AI agents can support processes such as:"
+      "In [medium and large companies](/empresas), AI agents can support processes such as:"
     ],
     "useCases": [
       "Onboarding.",
@@ -199,7 +199,7 @@
     "eyebrow": "Our take",
     "title": "How Humanika approaches it",
     "paragraphs": [
-      "Humanika designs, implements and operates digital coworkers powered by artificial intelligence. These coworkers connect to each organization's knowledge, systems, channels and rules to help resolve real processes.",
+      "Humanika designs, implements and operates [digital coworkers powered by artificial intelligence](/plataforma). These coworkers connect to each organization's knowledge, systems, channels and rules to help resolve real processes.",
       "They can operate on channels like WhatsApp, web, Microsoft Teams, voice or digital interfaces, and can integrate with systems such as CRM, LMS, calendars, corporate APIs or internal platforms."
     ],
     "highlightLead": "The goal is not to build another chatbot. The goal is to turn knowledge and processes into ",
@@ -212,7 +212,7 @@
     "quote": "The question is no longer whether your company should use artificial intelligence.",
     "quoteAccent": "The question is: which processes could operate better if they had digital coworkers connected to your organization's knowledge and systems?",
     "closing": [
-      "Humanika helps identify, design and implement those use cases through diagnosis, implementation and functional pilots."
+      "Humanika helps identify, design and implement those use cases through [diagnosis, implementation and functional pilots](/nosotros)."
     ]
   },
   "takeaways": {

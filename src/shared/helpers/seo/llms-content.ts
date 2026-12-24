@@ -1,9 +1,7 @@
-import fs from "node:fs";
-import path from "node:path";
-
 import { getSortedArticles } from "@/src/features/article/data/articles.registry";
 import { getSortedCaseStudies } from "@/src/features/case-studies/data/case-studies.registry";
 import { productsStaticData } from "@/src/features/products/data/products.registry";
+import { readNamespace } from "@/src/shared/helpers/read-namespace";
 import type { LlmsTxtInput } from "@/src/shared/helpers/seo/build-llms-txt";
 
 import products from "@/public/locales/es/products.json";
@@ -24,10 +22,7 @@ type ProductCopy = { title: string; cardLine: string };
  * only (called from getServerSideProps); the locale files are shipped with
  * the deploy through `outputFileTracingIncludes` in next.config.ts.
  */
-const readNamespace = (slug: string): SeoCopy =>
-  JSON.parse(
-    fs.readFileSync(path.join(process.cwd(), "public/locales/es", `${slug}.json`), "utf8"),
-  );
+const readSeo = (slug: string) => readNamespace<SeoCopy>(slug).seo;
 
 const stripBrand = (title: string) => title.replace(/\s*\|\s*Humanika$/, "");
 
@@ -72,15 +67,15 @@ const buildLlmsContent = (): LlmsTxtInput => {
         links: getSortedCaseStudies().map((c) => ({
           title: c.client,
           path: `/casos-de-exito/${c.slug}`,
-          description: readNamespace(c.slug).seo.description,
+          description: readSeo(c.slug).description,
         })),
       },
       {
         title: "Artículos",
         links: getSortedArticles().map((a) => ({
-          title: stripBrand(readNamespace(a.slug).seo.title),
+          title: stripBrand(readSeo(a.slug).title),
           path: `/blog/${a.slug}`,
-          description: readNamespace(a.slug).seo.description,
+          description: readSeo(a.slug).description,
         })),
       },
     ],

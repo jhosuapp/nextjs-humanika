@@ -266,6 +266,26 @@ body {
   );
 }
 
+/* Link inside a paragraph: the words keep the text colour (contrast) and the
+   brand goes in the underline. */
+.gl-text-link {
+  @apply font-medium underline underline-offset-4;
+  color: var(--text-strong);
+  text-decoration-color: var(--primary);
+  text-decoration-thickness: 1.5px;
+  transition: text-decoration-thickness 0.2s ease;
+}
+
+.gl-text-link:hover {
+  text-decoration-thickness: 3px;
+}
+
+.gl-text-link:focus-visible {
+  @apply rounded-sm;
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
 .gl-dot {
   @apply inline-block h-2 w-2 rounded-full;
   background: var(--tertiary);

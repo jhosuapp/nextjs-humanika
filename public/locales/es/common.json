@@ -106,6 +106,14 @@
     "relatedTitle": "Otros casos de éxito",
     "readMore": "Ver caso"
   },
+  "related": {
+    "articles": "Otros artículos",
+    "kinds": {
+      "article": "Artículo",
+      "case": "Caso de éxito",
+      "product": "Producto"
+    }
+  },
   "notFound": {
     "seoTitle": "Página no encontrada | Humanika",
     "seoDescription": "La página que busca no existe o cambió de dirección. Vuelva al inicio de Humanika o explore el catálogo de soluciones y los artículos del blog.",

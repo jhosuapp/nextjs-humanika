@@ -105,6 +105,11 @@ The header uses `GlitchLogo`: the plain `Logo` file plus an SVG "H" that takes t
 - It is loaded when the browser is idle and never runs with reduced motion.
 - If the logo file changes, the letter has to be fitted again (the test fails).
 
+## Internal links
+
+- `src/features/related/data/related.map.ts` says which product, case and article each page recommends. A new article, case or product needs its entry there and to be recommended by others (`related.test.ts` checks it). `resolve-related.ts` reads their copy in `getStaticProps`, so a page never ships the namespaces of the others.
+- Inside a text: `[words](/route)` in the translations, painted by `linkText`. It works in the `paragraphs` and `emphasis` blocks of articles and cases.
+
 ## State management
 
 Zustand v5 is the only store solution. Place stores in `src/shared/stores/` if global, or `src/features/<feature>/stores/` if scoped to one feature.

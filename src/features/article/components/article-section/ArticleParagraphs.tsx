@@ -1,5 +1,6 @@
 import type { JSX } from 'react';
 
+import { linkText } from '@/src/shared/helpers/link-text';
 import { Text } from '@/src/shared/components/text/Text';
 import { RevealGroup, RevealItem } from '@/src/shared/components/motion/Reveal';
 
@@ -10,7 +11,7 @@ const ArticleParagraphs = ({ items }: ArticleParagraphsProps): JSX.Element => (
     {items.map((paragraph, index) => (
       <RevealItem key={index}>
         <Text tag="p" variant="description" color="muted" noMotion>
-          {paragraph}
+          {linkText(paragraph)}
         </Text>
       </RevealItem>
     ))}

@@ -70,7 +70,7 @@ const CaseStudyCard = ({
 
         <Text
           className={styles.title}
-          tag="h2"
+          tag="h3"
           variant="subtitle_small"
           color="secondary"
           weight="normal"

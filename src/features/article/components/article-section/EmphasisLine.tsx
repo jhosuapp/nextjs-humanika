@@ -1,5 +1,6 @@
 import type { JSX } from 'react';
 
+import { linkText } from '@/src/shared/helpers/link-text';
 import { Text } from '@/src/shared/components/text/Text';
 import { Reveal } from '@/src/shared/components/motion/Reveal';
 
@@ -17,7 +18,7 @@ const EmphasisLine = ({ text }: EmphasisLineProps): JSX.Element => (
       weight="semibold"
       noMotion
     >
-      {text}
+      {linkText(text)}
     </Text>
   </Reveal>
 );

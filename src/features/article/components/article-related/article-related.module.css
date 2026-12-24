@@ -1,0 +1,14 @@
+@reference "tailwindcss";
+
+.section {
+  @apply w-full overflow-x-clip;
+  background: var(--bg-section);
+}
+
+.title {
+  @apply mb-10;
+}
+
+.grid {
+  @apply mb-9 grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-3;
+}

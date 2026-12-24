@@ -1,24 +1,18 @@
 import type { JSX } from 'react';
 
 import type { ITranslations } from '@/src/shared/interfaces/i18n.interface';
-import type { CaseStudyEntry } from '@/src/features/case-studies/types/case-study.types';
+import type { RelatedToCase } from '@/src/features/related/types/related.types';
+import { RelatedLinks } from '@/src/features/related/components/related-links/RelatedLinks';
 import { Container } from '@/src/features/home/components/container/Container';
 import { Text } from '@/src/shared/components/text/Text';
-import { getFeaturedCaseStudies } from '@/src/features/case-studies/data/case-studies.registry';
 import { CaseStudyCard } from '@/src/features/case-studies/components/case-study-card/CaseStudyCard';
 
 import styles from './case-related.module.css';
 import { Reveal } from '@/src/shared/components/motion/Reveal';
 
-type Props = { t: ITranslations; entry: CaseStudyEntry };
+type Props = { t: ITranslations; related: RelatedToCase };
 
-const CaseRelated = ({ t, entry }: Props): JSX.Element | null => {
-  const related = getFeaturedCaseStudies()
-    .filter((item) => item.slug !== entry.slug)
-    .slice(0, 3);
-
-  if (related.length === 0) return null;
-
+const CaseRelated = ({ t, related }: Props): JSX.Element => {
   const readMore = t('common:caseStudy.readMore') as string;
 
   return (
@@ -50,27 +44,13 @@ const CaseRelated = ({ t, entry }: Props): JSX.Element | null => {
         </header>
 
         <div className={styles.grid}>
-          {related.map((item) => (
-            <Reveal
-              key={item.slug}
-              className={styles.cell}
-            >
-              <CaseStudyCard
-                href={`/casos-de-exito/${item.slug}`}
-                eyebrow={t(`${item.slug}:hero.eyebrow`) as string}
-                title={t(`${item.slug}:hero.title`) as string}
-                excerpt={t(`${item.slug}:card.excerpt`) as string}
-                categories={
-                  t(`${item.slug}:categories`, { returnObjects: true }) as string[]
-                }
-                cover={item.cover}
-                coverAlt={t(`${item.slug}:hero.imageAlt`) as string}
-                logo={item.logo}
-                readMore={readMore}
-              />
+          {related.cases.map((item) => (
+            <Reveal key={item.href} className={styles.cell}>
+              <CaseStudyCard {...item} readMore={readMore} />
             </Reveal>
           ))}
         </div>
+        <RelatedLinks items={related.links} />
       </Container>
     </section>
   );

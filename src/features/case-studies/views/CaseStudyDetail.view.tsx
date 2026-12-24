@@ -3,6 +3,7 @@ import Image from 'next/image';
 
 import type { ITranslations } from '@/src/shared/interfaces/i18n.interface';
 import type { CaseStudyEntry } from '@/src/features/case-studies/types/case-study.types';
+import type { RelatedToCase } from '@/src/features/related/types/related.types';
 import { Container } from '@/src/features/home/components/container/Container';
 import { Text } from '@/src/shared/components/text/Text';
 import { WrapperMotion } from '@/src/shared/components/wrapper-motion/WrapperMotion';
@@ -16,6 +17,7 @@ import { CaseRelated } from '../components/detail/CaseRelated';
 type CaseStudyDetailViewProps = {
   t: ITranslations;
   entry: CaseStudyEntry;
+  related: RelatedToCase;
 };
 
 const HIGHLIGHT_KEYS = ['challenge', 'solution', 'result'] as const;
@@ -23,6 +25,7 @@ const HIGHLIGHT_KEYS = ['challenge', 'solution', 'result'] as const;
 const CaseStudyDetailView = ({
   t,
   entry,
+  related,
 }: CaseStudyDetailViewProps): JSX.Element => {
   // Rich cases carry a block schema and render with the article renderer
   // (blog-style layout); the related-cases section is appended below it.
@@ -30,7 +33,7 @@ const CaseStudyDetailView = ({
     return (
       <main id="main-content">
         <ArticleRenderer t={t} content={entry.content} />
-        <CaseRelated t={t} entry={entry} />
+        <CaseRelated t={t} related={related} />
       </main>
     );
   }
@@ -144,7 +147,7 @@ const CaseStudyDetailView = ({
         </div>
       </Container>
 
-      <CaseRelated t={t} entry={entry} />
+      <CaseRelated t={t} related={related} />
     </main>
   );
 };

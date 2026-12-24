@@ -1,0 +1,60 @@
+@reference "tailwindcss";
+
+.list {
+  @apply m-0 mt-6 grid list-none grid-cols-1 gap-5 p-0 lg:grid-cols-2 lg:gap-6;
+}
+
+.item {
+  @apply h-full min-w-0;
+}
+
+.link {
+  @apply flex h-full items-center gap-4 rounded-2xl p-3 pr-5 no-underline lg:gap-5 lg:pr-6;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+.photo {
+  @apply relative w-24 shrink-0 self-stretch overflow-hidden rounded-xl lg:w-36;
+  min-height: 5.5rem;
+  background: var(--stage-solid);
+}
+
+.image {
+  @apply object-cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link:hover .image {
+  transform: scale(1.05);
+}
+
+.copy {
+  @apply flex min-w-0 flex-1 flex-col gap-1.5 py-2;
+}
+
+.meta {
+  @apply text-xs lg:text-sm;
+  color: var(--text-muted);
+}
+
+.title {
+  @apply text-base font-semibold lg:text-lg;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  color: var(--text-secondary);
+}
+
+.arrow {
+  @apply shrink-0;
+  color: var(--primary);
+  transition: transform 0.3s ease;
+}
+
+.link:hover .arrow {
+  transform: translateX(4px);
+}

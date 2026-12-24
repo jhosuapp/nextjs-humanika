@@ -16,13 +16,15 @@ import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 
 /** Content nodes that live *inside* a section (rendered in order). */
 
-// A run of plain paragraphs. `key` points at an array (returnObjects).
+// A run of plain paragraphs. `key` points at an array (returnObjects). Links
+// go inside the text: `[words](/route)`.
 type ParagraphsContent = { kind: 'paragraphs'; key: string };
 
 // Check-marked list shown as a responsive grid. `key` points at an array.
 type ListContent = { kind: 'list'; key: string };
 
-// A single emphasised line with an accent left border. `key` is one string.
+// A single emphasised line with an accent left border. `key` is one string and
+// takes links too.
 type EmphasisContent = { kind: 'emphasis'; key: string };
 
 // A paragraph with one highlighted term in the middle: lead + <term> + trail.

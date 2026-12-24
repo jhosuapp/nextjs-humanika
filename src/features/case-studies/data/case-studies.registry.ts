@@ -21,6 +21,8 @@ import { pepsicoContent } from "@/src/features/case-studies/data/pepsico.content
  *   1. public/locales/<locale>/<slug>.json  — the copy.
  *   2. add one entry here. The /casos-de-exito listing, the /casos-de-exito/<slug>
  *      route and the home section pick it up automatically — no new page file.
+ *   3. src/features/related/data/related.map.ts — the cases, the product and the
+ *      article it recommends, and which pages recommend it.
  *
  * NOTE: `corona`, `aguila`, `stella` and `michelob` are real WhatsApp-bot cases.
  * To add another, drop its copy in public/locales/<locale>/<slug>.json and add
@@ -88,8 +90,8 @@ const getSortedCaseStudies = (): ReadonlyArray<CaseStudyEntry> =>
 
 /**
  * Newest-first list of the "destacados" only (`featured !== false`). Used by the
- * home section and the related-cases rail, so unfeatured cases like `aguila`
- * stay reachable by URL/listing without being surfaced there.
+ * home section, so unfeatured cases stay reachable by URL/listing without being
+ * surfaced there.
  */
 const getFeaturedCaseStudies = (): ReadonlyArray<CaseStudyEntry> =>
   getSortedCaseStudies().filter((c) => c.featured !== false);

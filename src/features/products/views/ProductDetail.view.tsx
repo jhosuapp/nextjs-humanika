@@ -2,6 +2,7 @@ import type { JSX } from 'react';
 
 import type { ITranslations } from '@/src/shared/interfaces/i18n.interface';
 import type { ProductEntry } from '@/src/features/products/types/product.types';
+import type { RelatedLink } from '@/src/features/related/types/related.types';
 import { MainContent } from '@/src/shared/components/main-content/MainContent';
 import { buildDemoWhatsappUrl } from '@/src/features/products/helpers/build-demo-whatsapp-url';
 
@@ -18,6 +19,7 @@ import styles from './product-detail.module.css';
 type ProductDetailViewProps = {
   t: ITranslations;
   entry: ProductEntry;
+  related: RelatedLink[];
 };
 
 const USE_CASE_ID = 'caso-de-uso';
@@ -26,6 +28,7 @@ const BRAND_PREFIX = /^Humanika\s*[–-]\s*/;
 const ProductDetailView = ({
   t,
   entry,
+  related,
 }: ProductDetailViewProps): JSX.Element => {
   const title = t(`items.${entry.slug}.title`) as string;
   const shortTitle = t(`items.${entry.slug}.shortTitle`) as string;
@@ -55,7 +58,7 @@ const ProductDetailView = ({
         shortTitle={shortTitle}
         demoUrl={demoUrl}
       />
-      <ProductRelated t={t} entry={entry} />
+      <ProductRelated t={t} entry={entry} links={related} />
     </MainContent>
   );
 };

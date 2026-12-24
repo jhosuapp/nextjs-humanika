@@ -2,6 +2,8 @@ import type { JSX } from 'react';
 
 import type { ITranslations } from '@/src/shared/interfaces/i18n.interface';
 import type { ProductEntry } from '@/src/features/products/types/product.types';
+import type { RelatedLink } from '@/src/features/related/types/related.types';
+import { RelatedLinks } from '@/src/features/related/components/related-links/RelatedLinks';
 import { getProductBySlug } from '@/src/features/products/data/products.registry';
 import { Container } from '@/src/features/home/components/container/Container';
 import { SectionHeader } from '@/src/shared/components/section-header/SectionHeader';
@@ -14,9 +16,11 @@ import styles from './product-related.module.css';
 type ProductRelatedProps = {
   t: ITranslations;
   entry: ProductEntry;
+  /** A success story and an article about the same subject. */
+  links: RelatedLink[];
 };
 
-const ProductRelated = ({ t, entry }: ProductRelatedProps): JSX.Element => {
+const ProductRelated = ({ t, entry, links }: ProductRelatedProps): JSX.Element => {
   const related = entry.related
     .map((slug) => getProductBySlug(slug))
     .filter((item): item is ProductEntry => Boolean(item));
@@ -46,6 +50,8 @@ const ProductRelated = ({ t, entry }: ProductRelatedProps): JSX.Element => {
             </StaggerItem>
           ))}
         </StaggerGroup>
+
+        <RelatedLinks items={links} />
       </Container>
     </div>
   );

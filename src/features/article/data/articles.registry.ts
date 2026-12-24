@@ -19,6 +19,8 @@ import { agentesIaEmpresasContent } from "./agentes-ia-empresas.content";
  *   2. src/features/article/data/<slug>.content.ts — the `ArticleContent` schema.
  *   3. add one entry here. The /blog listing and /blog/<slug> route pick it up
  *      automatically — no new page file required.
+ *   4. src/features/related/data/related.map.ts — the product and the case it
+ *      recommends, and which pages recommend it.
  */
 
 type ArticleEntry = {
@@ -26,7 +28,7 @@ type ArticleEntry = {
   slug: string;
   /** Structural block schema rendered by `ArticleRenderer`. */
   content: ArticleContent;
-  /** Cover image used on the listing card. */
+  /** Cover image used on the listing card; the hero shows the same one. */
   cover: string;
   /** ISO publish date, used to order the listing (newest first). */
   publishedAt: string;

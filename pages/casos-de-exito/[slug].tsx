@@ -7,15 +7,17 @@ import {
   getCaseStudyBySlug,
   getCaseStudySlugs,
 } from "@/src/features/case-studies/data/case-studies.registry";
+import { relatedToCase } from "@/src/features/related/helpers/resolve-related";
+import type { RelatedToCase } from "@/src/features/related/types/related.types";
 import { PageLayout } from "@/src/shared/layouts/page-layout/PageLayout";
 import { SITE_URL } from "@/src/config/site";
 import { buildArticleJsonLd } from "@/src/shared/helpers/seo/build-article-json-ld";
 import { buildBreadcrumbJsonLd } from "@/src/shared/helpers/seo/build-breadcrumb-json-ld";
 import { PageTransition } from "@/src/shared/layouts/pageTransition/PageTransition";
 
-type CaseStudyPageProps = { slug: string };
+type CaseStudyPageProps = { slug: string; related: RelatedToCase };
 
-export default function CaseStudyPage({ slug }: CaseStudyPageProps) {
+export default function CaseStudyPage({ slug, related }: CaseStudyPageProps) {
   // The case's namespace matches its slug; loaded in getStaticProps below.
   const { t } = useTranslation(slug);
   const entry = getCaseStudyBySlug(slug);
@@ -53,7 +55,7 @@ export default function CaseStudyPage({ slug }: CaseStudyPageProps) {
       jsonLd={jsonLd}
     >
       <PageTransition>
-        <CaseStudyDetailView t={t} entry={entry} />
+        <CaseStudyDetailView t={t} entry={entry} related={related} />
       </PageTransition>
     </PageLayout>
   );
@@ -76,13 +78,8 @@ export async function getStaticProps({
   return {
     props: {
       slug,
-      // Load every case namespace too, so the "related cases" section can read
-      // each card's copy cross-namespace (same pattern as the listing page).
-      ...(await serverSideTranslations(locale ?? "es", [
-        "common",
-        slug,
-        ...getCaseStudySlugs(),
-      ])),
+      related: relatedToCase(slug, locale),
+      ...(await serverSideTranslations(locale ?? "es", ["common", slug])),
     },
   };
 }

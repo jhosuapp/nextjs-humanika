@@ -7,15 +7,18 @@ import {
   getArticleBySlug,
   getArticleSlugs,
 } from "@/src/features/article/data/articles.registry";
+import { ArticleRelated } from "@/src/features/article/components/article-related/ArticleRelated";
+import { relatedToArticle } from "@/src/features/related/helpers/resolve-related";
+import type { RelatedToArticle } from "@/src/features/related/types/related.types";
 import { PageLayout } from "@/src/shared/layouts/page-layout/PageLayout";
 import { buildArticleJsonLd } from "@/src/shared/helpers/seo/build-article-json-ld";
 import { buildBreadcrumbJsonLd } from "@/src/shared/helpers/seo/build-breadcrumb-json-ld";
 import { SITE_URL } from "@/src/config/site";
 import { PageTransition } from "@/src/shared/layouts/pageTransition/PageTransition";
 
-type ArticlePageProps = { slug: string };
+type ArticlePageProps = { slug: string; related: RelatedToArticle };
 
-export default function ArticlePage({ slug }: ArticlePageProps) {
+export default function ArticlePage({ slug, related }: ArticlePageProps) {
   // The article's namespace matches its slug; loaded in getStaticProps below.
   const { t } = useTranslation(slug);
   const article = getArticleBySlug(slug);
@@ -59,6 +62,7 @@ export default function ArticlePage({ slug }: ArticlePageProps) {
       <PageTransition>
         <main id="main-content">
           <ArticleRenderer t={t} content={article.content} />
+          <ArticleRelated title={t("common:related.articles") as string} related={related} />
         </main>
       </PageTransition>
     </PageLayout>
@@ -82,6 +86,7 @@ export async function getStaticProps({
   return {
     props: {
       slug,
+      related: relatedToArticle(slug, locale),
       ...(await serverSideTranslations(locale ?? "es", ["common", slug])),
     },
   };

@@ -141,7 +141,7 @@ const ArticleRenderer = ({ t, content }: ArticleRendererProps): JSX.Element => {
   const hasToc = tocItems.length > 0;
 
   return (
-    <div className={styles.page}>
+    <article className={styles.page}>
       <ReadingProgress />
       {heroBlock
         ? renderBlock(heroBlock, t, blocks.indexOf(heroBlock))
@@ -158,7 +158,7 @@ const ArticleRenderer = ({ t, content }: ArticleRendererProps): JSX.Element => {
           </div>
         </div>
       </Container>
-    </div>
+    </article>
   );
 };
 
